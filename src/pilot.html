@@ -46,14 +46,14 @@
 <div class="shell">
 <aside>
   <div class="brand"><img src="data:image/png;base64,__LOGO__" alt="SVT Fleet Solutions"></div>
-  <div class="project"><span class="eyebrow">SVT team view</span><h3>ONT42 / ONT43<br>Pilot Launch</h3><span class="pill">INTERNAL · NOT FOR AMAZON</span></div>
+  <div class="project"><span class="eyebrow">SVT Team View</span><h3>ONT Pilot</h3><span class="pill">INTERNAL · NOT FOR AMAZON</span></div>
   <nav id="nav" aria-label="Pilot views"></nav>
   <div class="sidebottom"><div class="live">SVT team view</div><p id="sync">Connecting…</p><p>Everyone with access sees edits as they happen.</p><small>For the SVT and VVG team. Amazon has its own view.</small></div>
 </aside>
 <main>
   <header class="top"><div>SVT Fleet Solutions <span>/ ONT pilot · SVT team</span></div></header>
   <section class="content">
-    <div class="between title"><div><div class="eyebrow red">Middle mile pilot / Ontario, CA</div><h1 id="view-title">SVT team view</h1><p>Launch checklist, owners, blockers and team updates for the ONT42 / ONT43 pilot.</p></div><button class="primary" id="add" hidden>＋ Add item</button></div>
+    <div class="between title"><div><div class="eyebrow red">Middle mile pilot / Ontario, CA</div><h1 id="view-title">SVT Team View</h1><p>Launch checklist, owners, blockers and team updates for the ONT pilot sites (ONT42, ONT43, ONT45).</p></div><button class="primary" id="add" hidden>＋ Add item</button></div>
     <div id="view"></div>
     <footer>SVT Fleet Solutions · ONT pilot · SVT team view<span>Internal to SVT and VVG · Never share Exhibit A, incentive or compensation details here</span></footer>
   </section>
@@ -297,7 +297,7 @@ function reportCfg(){
   if(by("rd01").st!=="done") extra.push({lv:"high",t:`Reach agreement isn't signed. Activation, location setup and training all wait on it, and setup details must reach Amazon by ${R.fmt(cut)} to hold ${R.fmt(GO_LIVE)}.`});
   if(by("rd07").st!=="done") extra.push({lv:"high",t:`Location details for Reach (hours, users, roles) are still outstanding${by("rd07").owner?" with "+by("rd07").owner:""}. They gate the Amazon connection.`});
   if(by("rd24").st==="todo") extra.push({lv:"med",t:"Operating model (off site nearby, ONT43, or mobile plus off site) isn't decided after the Nov 17 visit. Amazon is waiting on SVT's recommendation."});
-  return {id:"rp-team",logo:LOGO_SRC,eyebrow:"SVT Fleet Solutions · Internal team report",title:"ONT42 / ONT43 Pilot Launch · Progress Report",subtitle:"Launch checklist status, owners and blockers for the SVT and VVG team",
+  return {id:"rp-team",logo:LOGO_SRC,eyebrow:"SVT Fleet Solutions · Internal team report",title:"ONT Pilot · Progress Report",subtitle:"Launch checklist status, owners and blockers for the SVT and VVG team",
     items:it,goLive:GO_LIVE,goLiveConfirmed:false,range:["2026-11-02","2027-01-10"],
     phases:[{label:"Scope & site visit",start:"2026-11-06",end:"2026-11-17",ids:["rd13","rd14"]},
       {label:"Reach agreement & onboarding",start:"2026-11-16",end:"2026-11-25",ids:["rd01","rd02","rd04","rd05","rd06"]},
@@ -319,7 +319,7 @@ function vReport(){return `<div class="rp-tools"><button class="primary" id="rp-
 
 function render(){
   $("#nav").innerHTML=TABS.map(([n,i,k])=>`<button data-tab="${k}"${tab===k?' aria-current="page"':""}><span aria-hidden="true">${i}</span>${n}</button>`).join("");
-  $("#view-title").textContent=tab==="overview"?"SVT team view":TABS.find(x=>x[2]===tab)[0];
+  $("#view-title").textContent=tab==="overview"?"SVT Team View":TABS.find(x=>x[2]===tab)[0];
   $("#add").hidden=!(db&&canWrite)||!["overview","checklist"].includes(tab);
   const focusQ=document.activeElement&&document.activeElement.id==="q",pos=focusQ?document.activeElement.selectionStart:0;
   const draft=$("#up-text")?$("#up-text").value:"";
