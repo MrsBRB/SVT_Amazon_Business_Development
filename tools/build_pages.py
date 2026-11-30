@@ -12,6 +12,7 @@ Markers replaced in each src/*.html:
   /*@INVENTORY*/null shared/asset-inventory.json (Amazon ATS tractor inventory, ONT42/ONT43)
   __LOGO__         shared/svt-logo.png as base64
   __PLAN__         shared/ont42-plan.jpg as base64 (ONT42 repair area plan, Rev D)
+  __PLAN43__ / __PLAN45__  shared/ont43-plan.jpg, ont45-plan.jpg (draft site layouts, Nov 30)
 """
 import base64, json, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -27,6 +28,8 @@ parts = {
     "/*@INVENTORY*/null": (SH / "asset-inventory.json").read_text(),
     "/*@DEMAND*/null": json.dumps(json.loads((SH / "work-demand.json").read_text()), separators=(",", ":")),
     "__PLAN__": base64.b64encode((SH / "ont42-plan.jpg").read_bytes()).decode(),
+    "__PLAN43__": base64.b64encode((SH / "ont43-plan.jpg").read_bytes()).decode(),
+    "__PLAN45__": base64.b64encode((SH / "ont45-plan.jpg").read_bytes()).decode(),
     "__LOGO__": base64.b64encode((SH / "svt-logo.png").read_bytes()).decode(),
 }
 for src, dst in OUT.items():
