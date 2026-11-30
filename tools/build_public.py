@@ -13,7 +13,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 PAGES = {
     "amazon": {"src": "amazon/ont-pilot-amazon-status.html", "data": ["tasks", "activity", "meta"], "live": "https://claude.ai/artifact/FVQgNvfAAnkuC6uZiwc668", "title": "ONT Pilot · Amazon View"},
-    "team":   {"src": "pilot/ont42-pilot-launch.html", "data": ["readiness", "updates", "ecovadis"], "dir": "pilot", "live": "https://claude.ai/artifact/57pZLpxJVW2gb8xTgxj77H", "title": "ONT Pilot · SVT Team"},
+    "team":   {"src": "pilot/ont42-pilot-launch.html", "data": ["readiness", "updates", "ecovadis", "ecows"], "dir": "pilot", "live": "https://claude.ai/artifact/57pZLpxJVW2gb8xTgxj77H", "title": "ONT Pilot · SVT Team"},
 }
 SHIM = r"""<script>
 window.__SNAPSHOT = __SNAP__;

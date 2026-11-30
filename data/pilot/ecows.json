@@ -1,0 +1,134 @@
+[
+  {
+    "code": "W0",
+    "depends": "",
+    "id": "w00",
+    "order": 0,
+    "owner": "Brooke",
+    "status": "Done",
+    "updatedAt": "2026-11-30T23:45:00Z",
+    "updatedBy": "Brooke",
+    "what": "Review the questionnaire and map every answer option to evidence"
+  },
+  {
+    "code": "W1",
+    "depends": "",
+    "id": "w01",
+    "order": 1,
+    "owner": "Mike (headcount), Brooke (EcoVadis)",
+    "status": "Waiting",
+    "updatedAt": "2026-11-30T23:45:00Z",
+    "updatedBy": "Brooke",
+    "what": "Confirm SVT headcount, then ask EcoVadis to correct the company size"
+  },
+  {
+    "code": "W2",
+    "depends": "Mike's pick of who helps",
+    "id": "w02",
+    "order": 2,
+    "owner": "Brooke",
+    "status": "Not started",
+    "updatedAt": "2026-11-30T23:45:00Z",
+    "updatedBy": "Brooke",
+    "what": "Add contributors to the EcoVadis team"
+  },
+  {
+    "code": "W3",
+    "depends": "",
+    "id": "w03",
+    "order": 3,
+    "owner": "HR",
+    "status": "Not started",
+    "updatedAt": "2026-11-30T23:45:00Z",
+    "updatedBy": "Brooke",
+    "what": "HR and labor documents: handbook, harassment training records, benefits summary, OSHA 300/300A logs 2024-2025"
+  },
+  {
+    "code": "W4",
+    "depends": "",
+    "id": "w04",
+    "order": 4,
+    "owner": "Lon / shop ops",
+    "status": "Not started",
+    "updatedAt": "2026-11-30T23:45:00Z",
+    "updatedBy": "Brooke",
+    "what": "Shop safety and waste: safety program and training records, emergency action plans, recycler contracts and manifests (used oil, filters, coolant, batteries, tires)"
+  },
+  {
+    "code": "W5",
+    "depends": "",
+    "id": "w05",
+    "order": 5,
+    "owner": "Accounting",
+    "status": "Not started",
+    "updatedAt": "2026-11-30T23:45:00Z",
+    "updatedBy": "Brooke",
+    "what": "Energy data: 2024-2025 electricity, natural gas and service-truck fuel by site in one tracking sheet"
+  },
+  {
+    "code": "W6",
+    "depends": "",
+    "id": "w06",
+    "order": 6,
+    "owner": "VVG / VVG IT",
+    "status": "Not started",
+    "updatedAt": "2026-11-30T23:45:00Z",
+    "updatedBy": "Brooke",
+    "what": "Ethics and IT: code of conduct, anti-bribery, IT security and data privacy policies, security training records"
+  },
+  {
+    "code": "W7",
+    "depends": "",
+    "id": "w07",
+    "order": 7,
+    "owner": "Purchasing",
+    "status": "Not started",
+    "updatedAt": "2026-11-30T23:45:00Z",
+    "updatedBy": "Brooke",
+    "what": "Purchasing: vendor terms, supplier onboarding forms, any supplier code of conduct"
+  },
+  {
+    "code": "W8",
+    "depends": "After W3-W7",
+    "id": "w08",
+    "order": 8,
+    "owner": "Mike",
+    "status": "Not started",
+    "updatedAt": "2026-11-30T23:45:00Z",
+    "updatedBy": "Brooke",
+    "what": "Decide how to handle gaps, mainly policies with measurable targets"
+  },
+  {
+    "code": "W9",
+    "depends": "After W1, W3-W8",
+    "id": "w09",
+    "order": 9,
+    "owner": "Brooke",
+    "status": "Not started",
+    "updatedAt": "2026-11-30T23:45:00Z",
+    "updatedBy": "Brooke",
+    "what": "Upload documents, link each to its answer, answer all 15 questions"
+  },
+  {
+    "code": "W10",
+    "depends": "After W9",
+    "id": "w10",
+    "order": 10,
+    "owner": "Brooke, Mike review",
+    "status": "Not started",
+    "updatedAt": "2026-11-30T23:45:00Z",
+    "updatedBy": "Brooke",
+    "what": "Final review and submit (by Jan 8, 5:59 PM CT)"
+  },
+  {
+    "code": "W11",
+    "depends": "Phil out through Dec 5",
+    "id": "w11",
+    "order": 11,
+    "owner": "Brooke → Phil Hines",
+    "status": "Waiting",
+    "updatedAt": "2026-11-30T23:45:00Z",
+    "updatedBy": "Brooke",
+    "what": "Confirm with Amazon what else SVT needs to finish onboarding for the ONT pilot work"
+  }
+]
