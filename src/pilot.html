@@ -81,7 +81,7 @@ const STAT=["Not started","In progress","Waiting","Blocked","Ready"];
 const SITES=["ONT42 + ONT43","ONT42","ONT43","ONT45"];
 const FIELDS=[["item","Item","text",true],["area","Area","select",false,AREAS],["status","Status","select",false,STAT],["gate","Blocks go-live?","select",false,["Gate","Nice to have"]],
   ["site","Site","select",false,SITES],["owner","Owner","text"],["due","Due","date"],["evidence","Evidence / where it stands","textarea"],["order","Order","number"]];
-const TABS=[["Overview","◫","overview"],["Launch checklist","☑","checklist"],["Sites & readiness","◎","sites"],["Weekly standup","◷","standup"],["Updates","≡","updates"],["Team","◉","team"],["EcoVadis","✓","ecovadis"],["Progress report","▤","report"]];
+const TABS=[["Team","◉","team"],["Overview","◫","overview"],["Launch checklist","☑","checklist"],["Sites & readiness","◎","sites"],["Weekly standup","◷","standup"],["Updates","≡","updates"],["EcoVadis","✓","ecovadis"],["Progress report","▤","report"]];
 const LOGO_SRC="data:image/png;base64,__LOGO__";
 const S={readiness:[],updates:[],notes:[],ecovadis:[],ecows:[]};
 let db=null,user=null,canWrite=false,ready=false,viewerName="",tab="overview",rdFilter="open";
