@@ -803,7 +803,7 @@
     "amazon": "Hide",
     "area": "Contract & terms",
     "due": "2026-12-18",
-    "evidence": "Proposed date. Item-by-item list with owners on the EcoVadis tab (59 evidence items). Start with GEN800: headcount by site and a fix to the XS company size. EcoVadis only credits answers backed by documents.",
+    "evidence": "Nov 30, 5:11 PM CT: Brooke asked Mike (cc Lon) for existing HR, shop operations, accounting, VVG and purchasing documents and for SVT's current headcount (EcoVadis company size). Waiting on Mike. Item-by-item list on the EcoVadis tab.",
     "gate": "Nice to have",
     "id": "rd49",
     "item": "EcoVadis supporting documents gathered (HR and labor, health and safety, environmental, ethics, supplier code of conduct)",
@@ -812,8 +812,8 @@
     "party": "SVT + Amazon",
     "ref": "ecovadis",
     "site": "ONT42 + ONT43",
-    "status": "Not started",
-    "updatedAt": "2026-11-30T23:00:00Z",
+    "status": "Waiting",
+    "updatedAt": "2026-12-01T14:58:00Z",
     "updatedBy": "Brooke"
   },
   {
