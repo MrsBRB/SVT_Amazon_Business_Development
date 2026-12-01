@@ -8,7 +8,7 @@
 Each public page is the same dashboard code with a read-only data shim in place of the live
 claude.ai database: same layout, views and PDF report; no editing. Brooke's hub is never published.
 """
-import json, pathlib, datetime, html
+import json, re, pathlib, datetime, html
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 PAGES = {
@@ -44,6 +44,8 @@ def main():
         data = {c: json.loads((ROOT / "data" / dash / f"{c}.json").read_text()) for c in cfg["data"] if (ROOT / "data" / dash / f"{c}.json").exists()}
         snap = json.dumps({"at": at, "live": cfg["live"], "data": data}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
         page = (ROOT / cfg["src"]).read_text()
+        # Internal-only bio notes ("Working with ...") never go to the public copy.
+        page = re.sub(r',?\s*"tips":\s*"(?:[^"\\]|\\.)*"', "", page)
         out = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
                '<meta name="robots" content="noindex,nofollow">' + SHIM.replace("__SNAP__", snap) + '</head><body>' + page + '</body></html>')
         (DOCS / slug).mkdir(exist_ok=True)
