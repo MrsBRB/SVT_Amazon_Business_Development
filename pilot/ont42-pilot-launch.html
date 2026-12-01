@@ -184,6 +184,15 @@ nav .navsep{border-top:1px solid #5b6b7f;margin:14px 10px}
 .area{margin-bottom:16px}.area .between{margin-bottom:6px}
 .rdrow{display:grid;grid-template-columns:150px 1fr auto;gap:14px;align-items:start;padding:12px 0;border-top:1px solid var(--line-2)}
 .rdrow:first-of-type{border-top:0}.rdrow .t{font-weight:600;color:var(--ink);background:none;border:0;padding:0;text-align:left;font-size:15px}
+.nt{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.nt li{display:grid;grid-template-columns:92px 1fr;gap:10px;font-size:13px;line-height:1.5;color:var(--muted)}
+.nt-d{font-size:11px;font-weight:700;color:var(--ink);background:var(--chip);border-radius:4px;padding:2px 7px;align-self:start;white-space:nowrap;text-align:center}
+.nt li.nt-new .nt-t{color:var(--ink)}.nt li.nt-next .nt-d{background:#fdf0d9;color:#8a5200}.nt li.nt-next .nt-t{color:var(--ink);font-weight:600}
+.nt-more{margin-top:6px}.nt-more summary{cursor:pointer;font-size:12px;font-weight:600;color:var(--steel)}.nt-more[open] summary{margin-bottom:4px}
+.nt-wrap{margin:14px 0;border:1px solid var(--line);border-radius:6px;padding:12px 14px}.nt-h{font-size:12px;font-weight:700;color:var(--ink)}
+.nt-edit{margin:6px 0 12px}.nt-edit summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--steel)}.nt-edit textarea{min-height:160px}
+.task .nt-cd{color:var(--ink);font-weight:700;margin-right:4px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .nt li.nt-next .nt-d{background:#4a3410;color:#f5c97a}}
+@media(max-width:700px){.nt li{grid-template-columns:1fr;gap:2px}.nt-d{justify-self:start}}
 .rdrow .m{font-size:12px;color:var(--muted);margin-top:2px}.rdrow .e{font-size:13px;color:var(--muted);margin-top:4px}
 .inline-sel{padding:6px 8px;font-size:13px;width:100%}
 .overdue{color:var(--red);font-weight:700}
@@ -478,7 +487,36 @@ function toast(m){$("#toast-root").innerHTML=`<div class="toast" role="status">$
 const items=()=>S.readiness.slice().sort((a,b)=>(+a.order||99)-(+b.order||99));
 const gates=()=>S.readiness.filter(isGate);
 
-function card(r){const dd=days(r.due);return `<button class="task" data-open="${esc(r.id)}"><div class="between"><span class="eyebrow">${esc(r.area)}</span>${isGate(r)?'<span class="gate">LAUNCH GATE</span>':""}</div><h3>${esc(r.item)}</h3>${r.status==="Blocked"?`<p class="blk"><b>Blocked by:</b> ${r.blockedBy?esc((S.readiness.find(x=>x.id===r.blockedBy)||{}).item||"Item unavailable"):"not chosen yet. Open to choose it."}</p>`:""}<p>${esc(r.evidence||"No evidence recorded yet.")}</p><div class="tags"><span class="status ${stCls(r.status)}">${esc(r.status)}</span><span>${esc(r.site)}</span></div><div class="taskfoot"><span>${esc(r.owner||"Owner not set")}</span><small class="${dd!==null&&dd<0&&r.status!=="Ready"?"overdue":""}">${r.due?"Due "+esc(fmtD(r.due)):"Date unconfirmed"}</small></div></button>`}
+
+// Notes: the evidence field is a run of dated updates ("Nov 30, 2:57 PM CT: ..."). Split it into entries, newest first, and pull out "Next:".
+const MON={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+const DRX=/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2})\b(?:,?\s+(\d{1,2}:\d{2}\s?[AP]M)(?:\s+(?:CT|ET|PT))?)?/;
+function notes(ev){
+  ev=String(ev||"").trim();if(!ev)return{list:[],next:""};
+  const parts=ev.split(/(?<=[.!?]["”’)]?)\s+(?=["“(A-Z0-9])/);const list=[];let cur=null,next="";
+  const key=m=>{if(!m)return -1;const mo=MON[m[1]],y=mo>=6?2026:2027;let t=0;if(m[3]){const [h,mi]=m[3].replace(/\s?[AP]M/,"").split(":").map(Number);t=(h%12+(/PM/.test(m[3])?12:0))*60+mi}return ((y*12+mo)*31+(+m[2]))*1440+t};
+  const lab=m=>m[1]+" "+(+m[2])+(m[3]?" · "+m[3].replace(/\s?([AP]M)/," $1"):"");
+  for(let s of parts){s=s.trim();if(!s)continue;
+    const nx=s.match(/^Next(?: steps?)?:\s*/i);if(nx){next={text:s.slice(nx[0].length),e:cur};continue}
+    if(/^Earlier:\s*/i.test(s)){cur={k:-2,label:"Earlier",text:s.replace(/^Earlier:\s*/i,""),i:list.length};list.push(cur);continue}
+    const m=s.match(DRX);const end=m?m.index+m[0].length:0;
+    const head=m&&m.index<=45&&/:/.test(s.slice(end,end+70).replace(/\d:\d/g,""));
+    if(head||!cur){let text=s;
+      if(m&&m.index===0)text=s.slice(end).replace(/^\s*\(([^)]*)\)\s*:\s*/,"$1: ").replace(/^\s*[:,]\s*/,"");
+      else if(head)text=(s.slice(0,m.index)+s.slice(end)).replace(/\(\s*(?:CT|ET|PT)?\s*\)/g,"").replace(/\(\s*,\s*/g,"(").replace(/,\s*(?:CT|ET|PT)?\s*\)/g,")").replace(/\s*,\s*(?=[,:])/g,"").replace(/\s+,/g,",").replace(/,\s*\(/g," (").replace(/\s+:/g,":").replace(/\s{2,}/g," ");
+      cur={k:m?key(m):-1,label:m?lab(m):"Note",text,i:list.length};list.push(cur)}
+    else cur.text+=" "+s}
+  list.forEach(e=>{e.text=e.text.charAt(0).toUpperCase()+e.text.slice(1)});
+  list.sort((a,b)=>b.k-a.k||b.i-a.i);
+  if(next&&next.e&&next.e!==list[0]){next.e.text+=" Next: "+next.text;next=null}
+  return{list,next:next?next.text:""}}
+const ntRow=(e,cls)=>`<li class="${cls||""}"><span class="nt-d">${esc(e.label)}</span><span class="nt-t">${esc(e.text)}</span></li>`;
+function notesBlock(ev,full){const N=notes(ev);if(!N.list.length&&!N.next)return"";const [top,...rest]=N.list;
+  const nx=N.next?ntRow({label:"Next",text:N.next},"nt-next"):"";
+  if(full)return `<ol class="nt">${nx}${N.list.map((e,i)=>ntRow(e,i?"":"nt-new")).join("")}</ol>`;
+  return `<ol class="nt">${top?ntRow(top,"nt-new"):""}${nx}</ol>${rest.length?`<details class="nt-more"><summary>Earlier updates (${rest.length})</summary><ol class="nt">${rest.map(e=>ntRow(e)).join("")}</ol></details>`:""}`}
+const todayLabel=()=>new Date().toLocaleDateString("en-US",{month:"short",day:"numeric"});
+function card(r){const dd=days(r.due);return `<button class="task" data-open="${esc(r.id)}"><div class="between"><span class="eyebrow">${esc(r.area)}</span>${isGate(r)?'<span class="gate">LAUNCH GATE</span>':""}</div><h3>${esc(r.item)}</h3>${r.status==="Blocked"?`<p class="blk"><b>Blocked by:</b> ${r.blockedBy?esc((S.readiness.find(x=>x.id===r.blockedBy)||{}).item||"Item unavailable"):"not chosen yet. Open to choose it."}</p>`:""}${(()=>{const N=notes(r.evidence),t=N.list[0];return t?`<p><b class="nt-cd">${esc(t.label)}</b> ${esc(t.text)}</p>`:`<p>No notes yet.</p>`})()}<div class="tags"><span class="status ${stCls(r.status)}">${esc(r.status)}</span><span>${esc(r.site)}</span></div><div class="taskfoot"><span>${esc(r.owner||"Owner not set")}</span><small class="${dd!==null&&dd<0&&r.status!=="Ready"?"overdue":""}">${r.due?"Due "+esc(fmtD(r.due)):"Date unconfirmed"}</small></div></button>`}
 function sel(r){return `<select class="inline-sel" aria-label="Status for ${esc(r.item)}" data-inline="${esc(r.id)}">${STAT.map(o=>`<option${o===r.status?" selected":""}>${o}</option>`).join("")}</select>`}
 
 function siteDemand(){return `<section aria-label="Site work demand"><div class="sectionhead"><h2>Site work demand · Amazon-provided snapshot</h2><small>Work types &amp; makes / models</small></div><p class="sourceNote">Historical work-request mix for support planning. Counts describe supplied records, not today’s open backlog or unique work orders. The 10.9 / 11.0 day medians cover Freightliner dealer work only.</p>${["ONT42","ONT43"].map(site=>{const d=DEMAND[site];return `<details class="panel compact"><summary>${site} · ${site==="ONT42"?"Primary":"Add-on"}<span>${d.records} work-request records · ${d.units} vehicles</span></summary><div class="demandGrid"><div><h3>Type of work</h3><div class="tags">${d.categories.map(([n,c])=>`<span>${esc(n)} <b>${c}</b></span>`).join("")}</div><p><b>Common components:</b> ${d.components.map(([n,c])=>`${esc(n)} (${c})`).join(" · ")}</p></div><div><h3>Makes &amp; models needing support</h3><div class="tablewrap"><table><thead><tr><th>Make / model</th><th>Vehicles</th><th>WR records</th></tr></thead><tbody>${d.models.map(m=>`<tr><td>${esc(m.model)}</td><td>${m.units}</td><td>${m.records}</td></tr>`).join("")}</tbody></table></div></div></div><p class="sourceNote"><b>Sources:</b> Amazon’s DTNA WR Data.xlsx (Services sheet, by Asset Domicile Site), matched to ATS Asset Inventory 2026-10-30.xlsx. Modified dates ${d.dateRange[0]}–${d.dateRange[1]}.</p><p><b>Planning implication:</b> ${site==="ONT42"?"Prioritize Cascadia transmission / clutch and engine diagnostics; keep support pathways for Volvo, International and Peterbilt.":"Plan Cascadia transmission and electrical diagnostics, with Volvo support and cooling / engine capability."}</p></details>`}).join("")}<details class="panel compact"><summary>ONT45 · Planning<span>No work-request records on file</span></summary><p>Amazon\'s DTNA export covers ONT42 and ONT43 only. ONT45\'s 57 owned tractors are mostly Volvo (38), so ask Evan for the DTNA export and the Volvo dealer history. See the ONT45 section below for the fleet.</p></details></section>`}
@@ -518,9 +556,9 @@ function vChecklist(){
     body=list.length?`<div class="tablewrap"><table><thead><tr><th>Item</th><th>Area</th><th>Owner</th><th>Site</th><th>Status</th><th>Due</th></tr></thead><tbody>${list.map(r=>{const dd=days(r.due);return `<tr><td><button data-open="${esc(r.id)}">${isGate(r)?"Gate · ":""}${esc(r.item)}</button></td><td>${esc(r.area)}</td><td>${esc(r.owner||"")}</td><td>${esc(r.site)}</td><td>${canWrite?sel(r):esc(r.status)}</td><td class="${r.due&&dd<0&&r.status!=="Ready"?"overdue":""}">${r.due?esc(fmtD(r.due)):"Unconfirmed"}</td></tr>`}).join("")}</tbody></table></div>`:'<div class="empty">No items match these filters.</div>';
   }else{
     body=AREAS.map(a=>{const all=S.readiness.filter(r=>r.area===a);if(!all.length)return"";if(F.area!=="All areas"&&F.area!==a)return"";const l=list.filter(r=>r.area===a);if(filtered&&!l.length)return"";const rd=all.filter(r=>r.status==="Ready").length;
-    return `<article class="panel area"><div class="between"><h2 style="margin:0">${esc(a)}</h2><span class="status">${rd}/${all.length} ready</span></div>${l.length?l.map(r=>{const dd=days(r.due);return `<div class="rdrow"><div>${canWrite?sel(r):`<span class="status ${stCls(r.status)}">${esc(r.status)}</span>`}</div><div style="min-width:0"><button class="t" data-open="${esc(r.id)}">${esc(r.item)}</button>${isGate(r)?' <span class="gate">GATE</span>':""}<div class="m">${esc(r.site)} · ${r.owner?esc(r.owner):"owner not set"}${r.due?` · <span class="${dd<0&&r.status!=="Ready"?"overdue":""}">due ${esc(fmtD(r.due))}</span>`:""}</div>${r.status==="Blocked"?`<div class="e blk-flag">Blocked by: ${r.blockedBy?esc((S.readiness.find(x=>x.id===r.blockedBy)||{}).item||"item unavailable"):"not chosen yet. Open the item to choose it."}</div>`:""}${r.evidence?`<div class="e">${esc(r.evidence)}</div>`:""}</div><div></div></div>`}).join(""):`<p class="sourceNote">${filtered?"No items match these filters.":"All ready in this area."}</p>`}</article>`}).join("")||'<div class="empty">No items match these filters.</div>';
+    return `<article class="panel area"><div class="between"><h2 style="margin:0">${esc(a)}</h2><span class="status">${rd}/${all.length} ready</span></div>${l.length?l.map(r=>{const dd=days(r.due);return `<div class="rdrow"><div>${canWrite?sel(r):`<span class="status ${stCls(r.status)}">${esc(r.status)}</span>`}</div><div style="min-width:0"><button class="t" data-open="${esc(r.id)}">${esc(r.item)}</button>${isGate(r)?' <span class="gate">GATE</span>':""}<div class="m">${esc(r.site)} · ${r.owner?esc(r.owner):"owner not set"}${r.due?` · <span class="${dd<0&&r.status!=="Ready"?"overdue":""}">due ${esc(fmtD(r.due))}</span>`:""}</div>${r.status==="Blocked"?`<div class="e blk-flag">Blocked by: ${r.blockedBy?esc((S.readiness.find(x=>x.id===r.blockedBy)||{}).item||"item unavailable"):"not chosen yet. Open the item to choose it."}</div>`:""}${notesBlock(r.evidence)}</div><div></div></div>`}).join(""):`<p class="sourceNote">${filtered?"No items match these filters.":"All ready in this area."}</p>`}</article>`}).join("")||'<div class="empty">No items match these filters.</div>';
   }
-  return `${bar}<p class="sourceNote" style="margin:-4px 0 14px">Change a status as soon as it moves, and add the evidence (who confirmed, when) by opening the item.</p>${S.readiness.length?body:'<div class="empty">The checklist is loading.</div>'}`;
+  return `${bar}<p class="sourceNote" style="margin:-4px 0 14px">Change a status as soon as it moves, and add the evidence (who confirmed, when) by opening the item. Notes show newest first, and <b>Add a note</b> stamps today's date.</p>${S.readiness.length?body:'<div class="empty">The checklist is loading.</div>'}`;
 }
 
 
@@ -729,13 +767,16 @@ function openDrawer(id,preset){
   <p>Visible to the SVT and VVG team. Never add Exhibit A, incentive or compensation details.</p>${ro?'<p class="ro-note">You can view this item. Ask Brooke for edit access to change it.</p>':""}
   ${fld(FIELDS[0])}<div class="twocol">${FIELDS.slice(1,7).map(fld).join("")}</div>
   <label id="blk-wrap"${base.status==="Blocked"?"":" hidden"}>Blocked by (required)<select name="blockedBy"${dis}><option value="">Choose the blocking item…</option>${items().filter(r=>r.id!==(rec&&rec.id)&&r.status!=="Ready").map(r=>`<option value="${esc(r.id)}"${r.id===base.blockedBy?" selected":""}>${esc(r.item)}</option>`).join("")}</select></label>
-  ${preset&&preset.status==="Blocked"?'<p class="ro-note">Choose which item is blocking this one, then save. It unblocks automatically when that item is Ready.</p>':""}${fld(FIELDS[7])}${fld(FIELDS[8])}
+  ${preset&&preset.status==="Blocked"?'<p class="ro-note">Choose which item is blocking this one, then save. It unblocks automatically when that item is Ready.</p>':""}<div class="nt-wrap"><span class="nt-h">Notes, newest first</span>${rec&&rec.evidence?notesBlock(rec.evidence,true):'<p class="sourceNote">No notes yet.</p>'}</div>
+  ${ro?"":`<label>Add a note<textarea name="addnote" placeholder="What changed, who confirmed it. Today's date is added for you."></textarea></label>`}
+  <details class="nt-edit"><summary>${ro?"Show the notes as written":"Edit all notes"}</summary>${fld(FIELDS[7])}</details>${fld(FIELDS[8])}
   ${ro?"":`<label>Team update (optional)<textarea name="note" placeholder="Posts to Updates with your name"></textarea></label>`}
   <div id="dr-err" role="alert" class="alert" hidden></div>${ro?"":`<button class="primary" id="dr-save">${rec?"Save":"Add item"}</button>`}</form></div>`;
   const f=$("#dr");setTimeout(()=>((preset&&preset.status==="Blocked"&&f.blockedBy)||f.querySelector("input:not([disabled])")||f.querySelector("[data-close]")).focus(),0);
   f.status.addEventListener("change",()=>{$("#blk-wrap").hidden=f.status.value!=="Blocked"});
   f.addEventListener("submit",async e=>{e.preventDefault();if(ro)return;const fd=new FormData(f),err=$("#dr-err"),btn=$("#dr-save"),body={};
     FIELDS.forEach(([k,,t])=>{let v=(fd.get(k)??"").toString().trim();if(t==="number"&&v!=="")v=+v;body[k]=v});
+    {const add=(fd.get("addnote")||"").toString().trim();if(add){const t=add.replace(/\s+$/,"");body.evidence=((body.evidence||"").trim()+" "+todayLabel()+": "+t+(/[.!?]$/.test(t)?"":".")).trim()}}
     if(!body.item){err.hidden=false;err.innerHTML="<b>Missing information</b><p>Item is required.</p>";return}
     body.blockedBy=body.status==="Blocked"?(fd.get("blockedBy")||""):"";
     if(body.status==="Blocked"&&!body.blockedBy){err.hidden=false;err.innerHTML="<b>Choose the blocking item</b><p>A blocked item needs the item that's blocking it. It unblocks automatically when that item is Ready.</p>";return}
