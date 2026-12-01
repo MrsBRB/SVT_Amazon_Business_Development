@@ -24,5 +24,14 @@
     "date": "2026-11-19",
     "id": "u-20261119-golive",
     "text": "Go-live target moved to Monday, Dec 7 (after Thanksgiving) to give the team time to prepare. Reach setup details need to reach Amazon by Wed, Dec 2, so the Reach signature and location details (hours, users, roles) are still the critical path. Still to confirm with Evan."
+  },
+  {
+    "amazon": false,
+    "at": "2026-12-01T17:30:00Z",
+    "by": "",
+    "byName": "Brooke",
+    "date": "2026-12-01",
+    "id": "u-20261201-reach-dochub",
+    "text": "Reach agreement: approved by SVT legal Nov 30. Brooke asked Reach (5:30 PM CT) to send the signature copy to Mike, and Reach shared it with him in DocHub today at 10:57 AM CT. Once Mike signs, Reach activates SVT's service account and Amazon (Edmund Park) can finish the Relay Garage connection. Setup details are still due to Amazon Wed Dec 2. The Nov 30 onboarding email to Phil and Evan went out at 3:02 PM CT with Edmund and Mack copied; no reply yet."
   }
 ]

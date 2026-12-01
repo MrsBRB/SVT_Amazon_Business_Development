@@ -115,5 +115,14 @@
     "status": "Not started",
     "taskId": "visit",
     "title": "Confirm site-visit outcome and repair location plan"
+  },
+  {
+    "actor": "Brooke",
+    "at": "2026-12-01T20:58:34.106Z",
+    "id": "x1e0fjlz00no9lioq9eq",
+    "note": "Action details updated.",
+    "status": "In progress",
+    "taskId": "location",
+    "title": "Confirm pilot location setup details"
   }
 ]

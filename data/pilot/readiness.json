@@ -4,18 +4,18 @@
     "amazonText": "Reach service agreement signed",
     "area": "Contract & terms",
     "due": "2026-11-23",
-    "evidence": "Sent to Mike and Richard Nov 17, 11:55 AM CT. Richard Barron (Nov 17, 5:49 PM ET): innovation can't sign contracts, so Mike should send it to Matt Flannery for review. Mike (Nov 17, 9:50 PM ET): he will get it to Matt Flannery to start the SaaS review process. Nov 18, 9:54 AM CT: Brooke asked Mike whether to reassign the DocHub signature to him, aiming to finish before Thanksgiving. Nov 18, 10:26 AM ET: Reach (Kuldeep Rana) sent a DocHub reminder to review and sign. Nov 19, 10:32 AM: Brooke asked Mike for an update (Sid at Reach asked if SVT has questions or concerns). Mike, Nov 19, 2:05 PM: forwarded and spelled out the opportunity to In House Counsel and Global IT, copied Scott Z, asked for a quick turnaround; expects a quick review because VTC likely has a similar agreement for Velocity. SVT still needs its own agreement. Mike, Nov 19, 7:46 PM ET, on reassigning the DocHub signature to him: \"Yes Please. I am walking it thru the process now.\" Next: Brooke reassigns the DocHub signature to Mike. Not signed yet. Nov 20 (Amazon Pilot Review call): agreement still unsigned and it is holding up technician training and the Relay Garage connection. Mike to call Matt Flannery today and check ContractSafe for an existing Velocity signature first. Nov 23, 7:56 AM ET: Kuldeep (Reach) circled back for an update on the agreement. Mike replied 8:58 AM ET (Evan, Edmund Park and Mack Al Karam copied): it is with Global IT and in house counsel and he is following up to get approval or feedback and complete it today. Still not signed. Nov 30, 2:57 PM CT: Brooke wrote to Phil Hines and Evan that the Reach agreement was approved by SVT legal today and SVT is waiting for the e-sign documents. Approved, not signed yet.",
+    "evidence": "Sent to Mike and Richard Nov 17, 11:55 AM CT. Richard Barron (Nov 17, 5:49 PM ET): innovation can't sign contracts, so Mike should send it to Matt Flannery for review. Mike (Nov 17, 9:50 PM ET): he will get it to Matt Flannery to start the SaaS review process. Nov 18, 9:54 AM CT: Brooke asked Mike whether to reassign the DocHub signature to him, aiming to finish before Thanksgiving. Nov 18, 10:26 AM ET: Reach (Kuldeep Rana) sent a DocHub reminder to review and sign. Nov 19, 10:32 AM: Brooke asked Mike for an update (Sid at Reach asked if SVT has questions or concerns). Mike, Nov 19, 2:05 PM: forwarded and spelled out the opportunity to In House Counsel and Global IT, copied Scott Z, asked for a quick turnaround; expects a quick review because VTC likely has a similar agreement for Velocity. SVT still needs its own agreement. Mike, Nov 19, 7:46 PM ET, on reassigning the DocHub signature to him: \"Yes Please. I am walking it thru the process now.\" Next: Brooke reassigns the DocHub signature to Mike. Not signed yet. Nov 20 (Amazon Pilot Review call): agreement still unsigned and it is holding up technician training and the Relay Garage connection. Mike to call Matt Flannery today and check ContractSafe for an existing Velocity signature first. Nov 23, 7:56 AM ET: Kuldeep (Reach) circled back for an update on the agreement. Mike replied 8:58 AM ET (Evan, Edmund Park and Mack Al Karam copied): it is with Global IT and in house counsel and he is following up to get approval or feedback and complete it today. Still not signed. Nov 30, 2:57 PM CT: Brooke wrote to Phil Hines and Evan that the Reach agreement was approved by SVT legal today and SVT is waiting for the e-sign documents. Approved, not signed yet. Nov 30, 3:02 PM CT: that email went out again after the recall, to Phil and Evan with Edmund Park and Mack Al Karam copied. Nov 30, 5:30 PM CT: Brooke asked Kuldeep (Reach) to re-send the agreement for e-signature to Mike. Dec 1, 10:57 AM CT: Reach shared the signable copy with Mike through DocHub (Evan, Edmund, Mack, Lon and Sidhant copied). Next: Mike signs in DocHub.",
     "gate": "Gate",
     "id": "rd01",
     "item": "Reach agreement (Vantage License and Services Agreement) approved and signed",
     "order": 1,
-    "owner": "Mike (signer, once reassigned in DocHub) / In House Counsel and Global IT (review)",
+    "owner": "Mike (signer, DocHub)",
     "party": "SVT",
     "ref": "p1-ti-09",
     "site": "ONT42 + ONT43",
     "status": "In progress",
-    "updatedAt": "2026-11-30T22:30:00Z",
-    "updatedBy": "Automatic close-out"
+    "updatedAt": "2026-12-01T17:30:00Z",
+    "updatedBy": "Brooke"
   },
   {
     "amazon": "Hide",
@@ -71,7 +71,7 @@
     "amazonText": "SVT service-provider account active in Reach",
     "area": "Reach & Relay Garage",
     "due": "",
-    "evidence": "Kuldeep sent the agreement via DocHub Nov 17. Account goes live after signing. The existing Reach account is a fleet account (non-participating, with a backend Relay Garage link for that location); fleet workflows differ, so Reach is creating a fresh account and a fresh Relay Garage integration. Nov 20 (Amazon Pilot Review call): the Reach account was set up as \"fleet\" instead of \"service\". Edmund Park (Amazon) corrects it once the agreement is signed. Brooke to check the account status.",
+    "evidence": "Kuldeep sent the agreement via DocHub Nov 17. Account goes live after signing. The existing Reach account is a fleet account (non-participating, with a backend Relay Garage link for that location); fleet workflows differ, so Reach is creating a fresh account and a fresh Relay Garage integration. Nov 20 (Amazon Pilot Review call): the Reach account was set up as \"fleet\" instead of \"service\". Edmund Park (Amazon) corrects it once the agreement is signed. Brooke to check the account status. Dec 1, 10:57 AM CT: the signable agreement is with Mike in DocHub. The account follows his signature.",
     "gate": "Gate",
     "id": "rd06",
     "item": "New SVT service-provider account active in Reach (the existing account is fleet-only)",
@@ -81,8 +81,8 @@
     "ref": "",
     "site": "ONT42 + ONT43",
     "status": "In progress",
-    "updatedAt": "2026-11-20T22:23:39Z",
-    "updatedBy": "Automatic close-out"
+    "updatedAt": "2026-12-01T17:30:00Z",
+    "updatedBy": "Brooke"
   },
   {
     "amazon": "Show",
@@ -453,7 +453,7 @@
     "amazon": "Hide",
     "area": "Communication",
     "due": "2026-11-20",
-    "evidence": "Status sent Nov 16 (10:27 AM). Go-live date still to confirm. Nov 30, 2:57 PM CT: Brooke told Evan and Phil Hines the Reach agreement was approved by SVT legal and is waiting on e-sign (a recall was attempted a minute later, result unknown). The Dec 7 go-live date was not in that email.",
+    "evidence": "Status sent Nov 16 (10:27 AM). Go-live date still to confirm. Nov 30, 2:57 PM CT: Brooke told Evan and Phil Hines the Reach agreement was approved by SVT legal and is waiting on e-sign. The Dec 7 go-live date was not in that email. Re-sent Nov 30, 3:02 PM CT to Phil and Evan, cc Edmund Park and Mack Al Karam; this is the copy that went out. No reply yet. Phil is out through Dec 5.",
     "gate": "Gate",
     "id": "rd28",
     "item": "Evan told the Reach status, contacts and go-live date",
@@ -462,8 +462,8 @@
     "ref": "p1-cg-04",
     "site": "ONT42 + ONT43",
     "status": "In progress",
-    "updatedAt": "2026-11-30T22:30:00Z",
-    "updatedBy": "Automatic close-out"
+    "updatedAt": "2026-12-01T17:30:00Z",
+    "updatedBy": "Brooke"
   },
   {
     "amazon": "Hide",

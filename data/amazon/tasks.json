@@ -46,9 +46,9 @@
   {
     "blockedBy": "",
     "comments": [],
-    "detail": "Reach issued the service-provider agreement on November 17. SVT's review is under way; activation follows signature.",
+    "detail": "SVT legal approved the Reach service-provider agreement on November 30. Reach sent the signature copy to SVT on December 1; activation follows signature.",
     "due": "",
-    "evidence": "Agreement issued Nov 17",
+    "evidence": "Approved Nov 30; signature copy sent Dec 1",
     "gate": true,
     "id": "agreement",
     "order": 4,
@@ -62,7 +62,7 @@
     "status": "In progress",
     "stream": "Reach onboarding",
     "title": "Reach service agreement signed",
-    "updatedAt": "2026-11-19T19:30:00Z",
+    "updatedAt": "2026-12-01T17:30:00Z",
     "updatedBy": "SVT project team"
   },
   {
@@ -287,7 +287,7 @@
     "updatedBy": "SVT project team"
   },
   {
-    "blockedBy": "agreement",
+    "blockedBy": "",
     "comments": [],
     "detail": "Provide operating hours and administrator, dispatcher and technician roles for the primary and add-on sites.",
     "due": "",
@@ -295,18 +295,19 @@
     "gate": true,
     "id": "location",
     "order": 6,
-    "owner": "Brooke Benkert / Reach",
+    "owner": "Brooke Benkert / REACH",
     "priority": "High",
-    "rev": 3,
+    "resumeStatus": "",
+    "rev": 4,
     "site": "Project-wide",
     "src": [
       "rd07"
     ],
-    "status": "Blocked",
+    "status": "In progress",
     "stream": "Reach onboarding",
     "title": "Confirm pilot location setup details",
-    "updatedAt": "2026-11-20T22:26:00Z",
-    "updatedBy": "Automatic status sync"
+    "updatedAt": "2026-12-01T20:58:34.106Z",
+    "updatedBy": "Brooke"
   },
   {
     "blockedBy": "",

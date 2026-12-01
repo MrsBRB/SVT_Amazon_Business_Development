@@ -3,7 +3,7 @@
 _Snapshot 2026-12-01. Live version: https://claude.ai/artifact/FVQgNvfAAnkuC6uZiwc668. Edit the live page, not this file._
 
 **Go-live target:** 2026-12-07 (unconfirmed)  
-**Last synced:** 2026-12-01T16:05:28Z
+**Last synced:** 2026-12-01T22:36:00Z
 
 **Launch gates complete:** 5 of 25
 
@@ -16,7 +16,7 @@ _Snapshot 2026-12-01. Live version: https://claude.ai/artifact/FVQgNvfAAnkuC6uZi
 | 3 | Reach onboarding session held | Done | Gate | SVT / Reach | Reach onboarding | Project-wide |  | rd04 |
 | 4 | Reach service agreement signed | In progress | Gate | SVT | Reach onboarding | Project-wide |  | rd01 |
 | 5 | Complete Reach service-provider activation | In progress | Gate | SVT / Reach | Reach onboarding | Project-wide |  | rd06 |
-| 6 | Confirm pilot location setup details | Blocked | Gate | Brooke Benkert / Reach | Reach onboarding | Project-wide |  | rd07 |
+| 6 | Confirm pilot location setup details | In progress | Gate | Brooke Benkert / REACH | Reach onboarding | Project-wide |  | rd07 |
 | 7 | Complete dispatcher and technician training | Not started | Gate | SVT / Reach | Service readiness | Project-wide |  | rd11 |
 | 8 | Confirm Reach → Amazon setup handoff | Blocked | Gate | Reach / Edmund Park | Technology readiness | Project-wide |  | rd08 |
 | 9 | Validate native Relay Garage event flow | Not started | Gate | Reach / Amazon | Technology readiness | Project-wide |  | rd09 |
@@ -45,6 +45,7 @@ _Snapshot 2026-12-01. Live version: https://claude.ai/artifact/FVQgNvfAAnkuC6uZi
 
 | When | Action | Status | Update | By |
 |---|---|---|---|---|
+| 2026-12-01T20:58:34.106Z | Confirm pilot location setup details | In progress | Action details updated. | Brooke |
 | 2026-11-20T22:26:00Z | Assess possible wider ONT coverage | In progress | Status updated from SVT's launch checklist. | Automatic status sync |
 | 2026-11-20T22:26:00Z | Assess the ONT43 lot (surface, lighting, power, truck access) | In progress | Status updated from SVT's launch checklist. | Automatic status sync |
 | 2026-11-20T22:26:00Z | Assign technicians and confirm availability | In progress | Status updated from SVT's launch checklist. | Automatic status sync |
