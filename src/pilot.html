@@ -31,14 +31,6 @@
 .task .nt-cd{color:var(--ink);font-weight:700;margin-right:4px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .nt li.nt-next .nt-d{background:#4a3410;color:#f5c97a}}
 @media(max-width:700px){.nt li{grid-template-columns:1fr;gap:2px}.nt-d{justify-self:start}}
-.sp-hero{display:block}.sp-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}.sp-top h2{margin:8px 0 0}
-.sp{display:grid;gap:14px}.sp-row{display:grid;grid-template-columns:150px 1fr 150px;gap:16px;align-items:center}
-.sp-name b{display:block;font-family:var(--f-head);font-size:22px;color:#fff}.sp-name span,.sp-num span{display:block;font-size:11.5px;color:#c9d3df}
-.sp-bar{display:flex;height:26px;border-radius:5px;overflow:hidden;background:#2a4366}.sp-bar i{display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;color:#0f1a2b}
-.sp-num b{font-family:var(--f-head);font-size:22px;color:#fff;line-height:1}
-.sp-key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;font-size:12px;color:#e0e6ee}.sp-key i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}.sp-note{color:#c9d3df}
-.sp-load{color:#e0e6ee}
-@media(max-width:700px){.sp-row{grid-template-columns:1fr;gap:6px}.sp-num{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.sp-num span{display:inline}}
 .rdrow .m{font-size:12px;color:var(--muted);margin-top:2px}.rdrow .e{font-size:13px;color:var(--muted);margin-top:4px}
 .inline-sel{padding:6px 8px;font-size:13px;width:100%}
 .overdue{color:var(--red);font-weight:700}
@@ -80,6 +72,7 @@
 
 <script>/*@REPORT_JS*/</script>
 <script>/*@LIVE_JS*/</script>
+<script>/*@SITEPROG_JS*/</script>
 <script>
 (() => {
 const DEMAND=/*@DEMAND*/null;
@@ -147,11 +140,9 @@ function ring(done,total,prog){prog=prog||0;const r=70,c=2*Math.PI*r,p=total?don
 const SP_SITES=[["ONT42","Primary site",r=>r.site==="ONT42"||r.site==="ONT42 + ONT43"],["ONT43","Add-on site",r=>r.site==="ONT43"||r.site==="ONT42 + ONT43"],["ONT45","Planning, not yet in scope",r=>r.site==="ONT45"]];
 const SP_SEG=[["Ready","#34d399",r=>r.status==="Ready"],["In progress","#f5b83d",r=>r.status==="In progress"],["Waiting or blocked","#ff8a92",r=>r.status==="Waiting"||r.status==="Blocked"],["Not started","#5b7391",r=>!["Ready","In progress","Waiting","Blocked"].includes(r.status)]];
 function siteProgress(){
-  if(!ready)return '<p class="sp-load">Loading…</p>';
-  const rows=SP_SITES.map(([code,role,fn])=>{const l=S.readiness.filter(fn);if(!l.length)return"";const n=l.length,rd=l.filter(r=>r.status==="Ready").length,gt=l.filter(isGate),gr=gt.filter(r=>r.status==="Ready").length,sh=l.filter(r=>r.site==="ONT42 + ONT43").length;
-    const segs=SP_SEG.map(([lab,col,f])=>{const c=l.filter(f).length;return c?`<i style="width:${(c/n*100).toFixed(2)}%;background:${col}" title="${lab}: ${c}">${c/n>=.07?c:""}</i>`:""}).join("");
-    return `<div class="sp-row"><div class="sp-name"><b>${code}</b><span>${esc(role)}</span></div><div class="sp-bar" role="img" aria-label="${code}: ${rd} of ${n} tasks ready">${segs}</div><div class="sp-num"><b>${Math.round(rd/n*100)}%</b><span>${rd} of ${n} ready</span><span>${gt.length?`Gates ${gr} of ${gt.length}`:"No gates"}${sh&&code!=="ONT45"?` · ${sh} shared`:""}</span></div></div>`}).join("");
-  return `<div class="sp">${rows}</div><div class="sp-key">${SP_SEG.map(([l,c])=>`<span><i style="background:${c}"></i>${l}</span>`).join("")}<span class="sp-note">Shared items (Reach, Relay Garage, contracts) count toward both ONT42 and ONT43.</span></div>`}
+  if(!ready)return '<p class="sp-sub">Loading…</p>';
+  return SVTSiteProgress.render({doneWord:"ready",segs:SP_SEG,note:"Shared items (Reach, Relay Garage, contracts) count toward both ONT42 and ONT43.",
+    rows:SP_SITES.map(([code,role,fn])=>({code,role,items:S.readiness.filter(fn),isGate,shared:code==="ONT45"?0:S.readiness.filter(r=>r.site==="ONT42 + ONT43").length}))})}
 function vOverview(){
   const g=gates(),done=g.filter(r=>r.status==="Ready").length,all=S.readiness;
   const cut=SVTReport.addBiz(GO_LIVE,-3);

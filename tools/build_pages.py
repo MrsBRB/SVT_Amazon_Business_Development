@@ -25,6 +25,7 @@ parts = {
     "/*@REPORT_CSS*/": (SH / "report.css").read_text(),
     "/*@REPORT_JS*/": (SH / "report.js").read_text(),
     "/*@LIVE_JS*/": (SH / "live.js").read_text(),
+    "/*@SITEPROG_JS*/": (SH / "siteprog.js").read_text(),
     "/*@INVENTORY*/null": (SH / "asset-inventory.json").read_text(),
     "/*@DEMAND*/null": json.dumps(json.loads((SH / "work-demand.json").read_text()), separators=(",", ":")),
     "__PLAN__": base64.b64encode((SH / "ont42-plan.jpg").read_bytes()).decode(),

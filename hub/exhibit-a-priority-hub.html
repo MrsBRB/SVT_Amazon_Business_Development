@@ -316,6 +316,16 @@ nav .navsep{border-top:1px solid #5b6b7f;margin:14px 10px}
 #sync{color:#fff;font-size:11px;margin:0 0 6px}#sync::before{content:"● ";color:#6fd3a0}#sync[data-state="saving"]::before{color:#f2bf62}#sync[data-state="offline"]::before{color:#ff8a92}
 .task p.blk{color:var(--red);margin-top:6px;-webkit-line-clamp:2}.blk-flag{color:var(--red);font-weight:600}
 
+/* Task progress by site (shared/siteprog.js). Text inherits the panel's color, so it works on the navy hero and on light panels. */
+.sp{display:grid;gap:14px}.sp-row{display:grid;grid-template-columns:150px 1fr 150px;gap:16px;align-items:center}
+.sp-name b,.sp-num b{display:block;font-family:var(--f-head,inherit);font-size:22px;line-height:1.1}
+.sp-name span,.sp-num span,.sp-sub{display:block;font-size:11.5px;opacity:.78}
+.sp-bar{display:flex;height:26px;border-radius:5px;overflow:hidden;background:rgba(127,140,160,.28)}
+.sp-bar i{display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;color:#0f1a2b}
+.sp-key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;font-size:12px;align-items:center}.sp-key i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}.sp-key .sp-sub{display:inline}
+.sp-hero{display:block}.sp-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}.sp-top h2{margin:8px 0 0}
+@media(max-width:700px){.sp-row{grid-template-columns:1fr;gap:6px}.sp-num{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.sp-num span{display:inline}}
+
 /* One-page progress report (US Letter). Fixed light palette so the PDF and print look the same in any theme. */
 .rp-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
 .rp-tools .note{font-size:13px;color:var(--muted)}
@@ -406,13 +416,26 @@ section[data-view]>.head p{font-size:15px}
 .ov-k span{font-size:13px;color:var(--muted)}.ov-k b{display:block;font-family:var(--f-head);font-size:34px;line-height:1.1;margin:8px 0;color:var(--ink)}.ov-k b.red{color:var(--red)}.ov-k small{font-size:12px}
 .hub-hero .clock{row-gap:16px}
 .project .pill{background:none;color:#fff;border:1px solid #8090a7;border-radius:4px;font-weight:400;font-size:10px;letter-spacing:1px;padding:5px 8px}
+/* Email drafts */
+.drafts{display:grid;gap:16px}
+.draft{display:grid;gap:12px}
+.draft-h{display:flex;justify-content:space-between;gap:12px;align-items:start;flex-wrap:wrap}
+.draft-h h3{font-size:19px;margin:4px 0 0}
+.draft-meta{display:grid;gap:4px;justify-items:end}
+.draft-body{white-space:pre-wrap;font-family:var(--f-body);font-size:14px;line-height:1.55;background:var(--panel-2);border-radius:6px;padding:14px 16px;margin:0;max-height:440px;overflow:auto;color:var(--ink)}
+.draft .kv{grid-template-columns:70px 1fr}
+.draft .tags{margin:0}
+.draft .chip{cursor:pointer;background:none;padding:2px 6px}
+.draft .tools .inline-sel{max-width:170px}
+.draft .tools a.btn{text-decoration:none;color:inherit}
+.drawer textarea[name="body"]{min-height:320px}
 </style>
 
 <div class="shell">
 <aside>
   <div class="brand"><img src="data:image/png;base64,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" alt="SVT Fleet Solutions"></div>
   <div class="project"><span class="eyebrow">Brooke only</span><h3>Amazon BD<br>Hub</h3><span class="pill">INTERNAL · EXHIBIT A</span></div>
-  <nav id="tabs" aria-label="Hub sections"><a href="#overview"><span aria-hidden="true">◫</span>Amazon BD overview</a><a href="#today"><span aria-hidden="true">◷</span>Today</a><a href="#approval"><span aria-hidden="true">◆</span>Vendor Approval</a><a href="#stations"><span aria-hidden="true">◎</span>Station Conversions</a><a href="#readiness"><span aria-hidden="true">☑</span>Pilot Readiness</a><a href="#board"><span aria-hidden="true">▦</span>Action Board</a><a href="#log"><span aria-hidden="true">≡</span>Decisions &amp; Evidence</a><a href="#docs"><span aria-hidden="true">▤</span>Documents</a><a href="#sources"><span aria-hidden="true">❐</span>Sources</a><a href="#schedules"><span aria-hidden="true">◴</span>Scheduled Tasks</a><a href="#method"><span aria-hidden="true">◇</span>Method</a><a href="#report"><span aria-hidden="true">▣</span>Progress report</a></nav>
+  <nav id="tabs" aria-label="Hub sections"><a href="#overview"><span aria-hidden="true">◫</span>Amazon BD overview</a><a href="#today"><span aria-hidden="true">◷</span>Today</a><a href="#approval"><span aria-hidden="true">◆</span>Vendor Approval</a><a href="#stations"><span aria-hidden="true">◎</span>Station Conversions</a><a href="#readiness"><span aria-hidden="true">☑</span>Pilot Readiness</a><a href="#board"><span aria-hidden="true">▦</span>Action Board</a><a href="#drafts"><span aria-hidden="true">✉</span>Email drafts</a><a href="#log"><span aria-hidden="true">≡</span>Decisions &amp; Evidence</a><a href="#docs"><span aria-hidden="true">▤</span>Documents</a><a href="#sources"><span aria-hidden="true">❐</span>Sources</a><a href="#schedules"><span aria-hidden="true">◴</span>Scheduled Tasks</a><a href="#method"><span aria-hidden="true">◇</span>Method</a><a href="#report"><span aria-hidden="true">▣</span>Progress report</a></nav>
   <div class="side-links"><a href="https://claude.ai/artifact/57pZLpxJVW2gb8xTgxj77H" target="_blank" rel="noopener">↗ ONT Pilot · SVT Team</a><a href="https://claude.ai/artifact/FVQgNvfAAnkuC6uZiwc668" target="_blank" rel="noopener">↗ ONT Pilot · Amazon View</a></div>
   <div class="sidebottom"><div class="live">Brooke only</div><p id="sync">Connecting…</p><p>Edits sync live across devices.</p><small>Do not share outside SVT leadership.</small></div>
 </aside>
@@ -476,13 +499,14 @@ section[data-view]>.head p{font-size:15px}
 </section>
 
 <section data-view="readiness">
-  <div class="head"><div><h2>Pilot Launch Readiness · ONT42 / ONT43</h2>
-    <p>Everything that has to be true before SVT takes its first Amazon work request in Reach. Items marked <b>Gate</b> block go-live. This is a read-only mirror: the live checklist your team edits is the shared <a href="https://claude.ai/artifact/57pZLpxJVW2gb8xTgxj77H" target="_blank" rel="noopener">ONT42 / ONT43 Pilot Launch page</a>. The morning check and close-out keep both in step.</p></div>
+  <div class="head"><div><h2>ONT Pilot · task progress by site</h2>
+    <p>Everything that has to be true before SVT takes its first Amazon work request in Reach. Items marked <b>Gate</b> block go-live. This is a read-only mirror: the live checklist your team edits is the shared <a href="https://claude.ai/artifact/57pZLpxJVW2gb8xTgxj77H" target="_blank" rel="noopener">ONT Pilot · SVT Team View</a>. The morning check and close-out keep both in step.</p></div>
     <div class="tools">
       <div class="seg" id="rd-filter" role="group" aria-label="Filter readiness items">
         <button aria-pressed="true" data-f="open">Not ready</button><button aria-pressed="false" data-f="gate">Gates</button><button aria-pressed="false" data-f="all">All</button>
       </div>
       <a class="btn primary" href="https://claude.ai/artifact/57pZLpxJVW2gb8xTgxj77H" target="_blank" rel="noopener" style="text-decoration:none">Open pilot page</a></div></div>
+  <div class="panel" id="rd-sites" style="margin-bottom:14px"></div>
   <div class="grid3" id="rd-summary"></div>
   <div id="rd-areas" style="display:grid;gap:14px"></div>
 </section>
@@ -495,6 +519,13 @@ section[data-view]>.head p{font-size:15px}
       </div>
       <button class="btn primary" data-add="tasks">Add action</button></div></div>
   <div class="board" id="board"></div>
+</section>
+
+<section data-view="drafts">
+  <div class="head"><div><h2>Email drafts</h2><p>Emails ready to go out for open actions. Copy a draft into your SVT mailbox (brooke.benkert@svtfleet.com), send it, then set it to Sent. Nothing here sends on its own.</p></div>
+    <div class="tools"><span class="muted small" id="draft-sum"></span><div class="seg" id="draft-filter" role="group" aria-label="Filter drafts"><button aria-pressed="true" data-f="open">Open</button><button aria-pressed="false" data-f="done">Sent or dropped</button><button aria-pressed="false" data-f="all">All</button></div>
+      <button class="btn primary" data-add="drafts">Add draft</button></div></div>
+  <div class="drafts" id="draft-list"></div>
 </section>
 
 <section data-view="log">
@@ -803,6 +834,25 @@ window.SVTLive = (() => {
   return {seen, failed, saving, patch};
 })();
 </script>
+<script>/* Task progress by site: one stacked bar per pilot site, shared by all three dashboards.
+   SVTSiteProgress.render({rows, segs, note}) where
+   rows = [{code, role, items, isDone, isGate, shared}] (items = the tasks that apply to that site)
+   segs = [[label, color, test]] in display order, the first being "done". */
+window.SVTSiteProgress = (() => {
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  function render(o) {
+    const rows = o.rows.filter(r => r.items.length).map(r => {
+      const n = r.items.length, done = r.items.filter(o.segs[0][2]).length;
+      const gt = r.isGate ? r.items.filter(r.isGate) : [], gd = gt.filter(o.segs[0][2]).length;
+      const segs = o.segs.map(([lab, col, f]) => { const c = r.items.filter(f).length; return c ? `<i style="width:${(c / n * 100).toFixed(2)}%;background:${col}" title="${esc(lab)}: ${c}">${c / n >= .07 ? c : ""}</i>` : ""; }).join("");
+      const sub = [r.isGate ? (gt.length ? `Gates ${gd} of ${gt.length}` : "No gates") : "", r.shared ? `${r.shared} shared` : ""].filter(Boolean).join(" · ");
+      return `<div class="sp-row"><div class="sp-name"><b>${esc(r.code)}</b><span>${esc(r.role || "")}</span></div><div class="sp-bar" role="img" aria-label="${esc(r.code)}: ${done} of ${n} ${esc(o.doneWord || "done")}">${segs}</div><div class="sp-num"><b>${Math.round(done / n * 100)}%</b><span>${done} of ${n} ${esc(o.doneWord || "done")}</span>${sub ? `<span>${sub}</span>` : ""}</div></div>`;
+    }).join("");
+    return `<div class="sp">${rows || '<p class="sp-sub">No tasks yet.</p>'}</div><div class="sp-key">${o.segs.map(([l, c]) => `<span><i style="background:${c}"></i>${esc(l)}</span>`).join("")}${o.note ? `<span class="sp-sub">${esc(o.note)}</span>` : ""}</div>`;
+  }
+  return { render };
+})();
+</script>
 <script>
 (() => {
 const TERM_END = new Date("2027-01-31T23:59:59");
@@ -847,11 +897,17 @@ const SCHEMA = {
   docs:{label:"Document",fields:[
     ["name","File name","text",true],["obj","Initiative","select",false,Object.keys(OBJS)],["category","Category","select",false,DOC_CATS],
     ["docDate","Document date","date"],["note","What it is / why it matters","textarea"]]},
+  drafts:{label:"Email draft",fields:[
+    ["title","What it's for","text",true],["obj","Initiative","select",false,Object.keys(OBJS)],
+    ["status","Status","select",false,["Ready to send","Waiting on Mike","Needs edits","Sent","Dropped"]],["sendBy","Send by","date"],
+    ["from","From","text"],["to","To","text"],["cc","Cc","text"],["subject","Subject","text"],["body","Body","textarea"],
+    ["task","Related actions (ids, comma separated)","text"],["note","Before you send","textarea"],["order","Order","number"]]},
   schedules:{label:"Scheduled task",fields:[
     ["name","Name","text",true],["schedule","When","text"],["enabled","On?","select",false,["on","off"]],["lastRun","Last run","text"],
     ["tags","Tags (comma separated)","text"],["recommendation","Recommendation","text"],["does","What it does","textarea"],["touches","Reads / writes","textarea"],["notes","Notes","textarea"]]}
 };
-const S = {tasks:[],regsteps:[],sites:[],log:[],sources:[],schedules:[],readiness:[],docs:[],techs:[],ros:[]};
+const S = {tasks:[],regsteps:[],sites:[],log:[],sources:[],schedules:[],readiness:[],docs:[],techs:[],ros:[],drafts:[]};
+let draftFilter="open";
 const GO_LIVE="2026-12-07";
 let rdFilter="open";
 let viewerName="", assets=null, docFilter="all", docUsage=null;
@@ -998,6 +1054,10 @@ function renderReadiness(){
   const st=rdStats(); const d=days(GO_LIVE);
   const pct=st.n?Math.round(st.ready/st.n*100):0;
   const overdue=S.readiness.filter(r=>r.status!=="Ready"&&days(r.due)!==null&&days(r.due)<0).length;
+  $("#rd-sites").innerHTML=`<h3 style="margin-top:0">Where each site stands</h3>`+SVTSiteProgress.render({doneWord:"ready",
+    segs:[["Ready","#34d399",r=>r.status==="Ready"],["In progress","#f5b83d",r=>r.status==="In progress"],["Waiting or blocked","#ff8a92",r=>r.status==="Waiting"||r.status==="Blocked"],["Not started","#8a9bb3",r=>!["Ready","In progress","Waiting","Blocked"].includes(r.status)]],
+    note:"Shared items (Reach, Relay Garage, contracts) count toward both ONT42 and ONT43.",
+    rows:[["ONT42","Primary site",r=>r.site==="ONT42"||r.site==="ONT42 + ONT43"],["ONT43","Add-on site",r=>r.site==="ONT43"||r.site==="ONT42 + ONT43"],["ONT45","Planning, not yet in scope",r=>r.site==="ONT45"]].map(([code,role,fn])=>({code,role,items:S.readiness.filter(fn),isGate:r=>r.gate!=="Nice to have",shared:code==="ONT45"?0:S.readiness.filter(r=>r.site==="ONT42 + ONT43").length}))});
   $("#rd-summary").innerHTML=`
     <div class="panel"><h3>Go-live target</h3><div class="big num" style="font-family:var(--f-head);font-size:30px;font-weight:700">${fmtD(GO_LIVE)}</div>
       <div class="small muted">${d>=0?d+" days away":"passed "+(-d)+" days ago"}. Reach's estimate, not an agreed Amazon start date. Mike's Nov 13 debrief mentioned Jan 1; confirm with Evan.</div></div>
@@ -1032,6 +1092,38 @@ function renderBoard(){
       ${canWrite?`<div>${selectHTML("tasks",t,"status",cols)}</div>`:""}</div>`;}).join("")||`<div class="muted small" style="padding:6px">Empty</div>`}</div>`;
   }).join("");
 }
+const DRAFT_OPEN=d=>!["Sent","Dropped"].includes(d.status);
+const draftText=d=>`To: ${d.to||""}${d.cc?"\nCc: "+d.cc:""}\nSubject: ${d.subject||""}\n\n${d.body||""}`;
+function renderDrafts(){
+  const el=$("#draft-list"); if(!el) return;
+  const all=S.drafts.slice().sort((a,b)=>(DRAFT_OPEN(b)-DRAFT_OPEN(a))||((+a.order||99)-(+b.order||99))||((pd(a.sendBy)||9e15)-(pd(b.sendBy)||9e15)));
+  const list=all.filter(d=>draftFilter==="all"?true:draftFilter==="open"?DRAFT_OPEN(d):!DRAFT_OPEN(d));
+  $("#draft-sum").textContent=`${all.filter(DRAFT_OPEN).length} open · ${all.filter(d=>d.status==="Sent").length} sent`;
+  const pc={"Ready to send":"ok","Waiting on Mike":"warn","Needs edits":"info","Sent":"ok","Dropped":""};
+  const st=SCHEMA.drafts.fields[2][4];
+  el.innerHTML=list.length?list.map(d=>{
+    const open=DRAFT_OPEN(d), dd=days(d.sendBy);
+    const tids=String(d.task||"").split(",").map(s=>s.trim()).filter(Boolean);
+    const tl=tids.map(id=>{const t=S.tasks.find(x=>x.id===id);const tt=t?(t.title.length>56?t.title.slice(0,54)+"…":t.title):"";return `<button class="chip" type="button" data-edit="tasks:${esc(id)}">${esc(id)}${tt?" · "+esc(tt):""}</button>`;}).join("");
+    const q=[d.cc?"cc="+encodeURIComponent(d.cc):"","subject="+encodeURIComponent(d.subject||""),"body="+encodeURIComponent(d.body||"")].filter(Boolean).join("&");
+    const mail=/@/.test(d.to||"")?`mailto:${encodeURIComponent(d.to).replace(/%40/g,"@").replace(/%2C/gi,",")}?${q}`:"";
+    return `<article class="panel draft">
+      <div class="draft-h"><div><span class="eyebrow">${esc(OBJS[d.obj]||"")}</span><h3>${esc(d.title)}</h3></div>
+        <div class="draft-meta"><span class="pill ${pc[d.status]||""}">${esc(d.status||"")}</span>${d.sendBy?`<span class="small ${open&&dd!==null&&dd<0?"overdue":"muted"}">${open?"Send by":"Due"} ${fmtD(d.sendBy)}</span>`:""}${d.sentOn?`<span class="small muted">Sent ${fmtD(d.sentOn)}</span>`:""}</div></div>
+      <dl class="kv">${d.from?`<dt>From</dt><dd>${esc(d.from)}</dd>`:""}<dt>To</dt><dd>${esc(d.to||"")}</dd>${d.cc?`<dt>Cc</dt><dd>${esc(d.cc)}</dd>`:""}<dt>Subject</dt><dd><b>${esc(d.subject||"")}</b></dd></dl>
+      ${d.note?`<div class="banner small"><b>Before you send:</b> ${esc(d.note)}</div>`:""}
+      <pre class="draft-body">${esc(d.body||"")}</pre>
+      ${tl?`<div class="tags"><span class="small muted">Actions:</span>${tl}</div>`:""}
+      <div class="tools">${canWrite?selectHTML("drafts",d,"status",st):""}<button class="btn sm" type="button" data-copy="body:${esc(d.id)}">Copy body</button><button class="btn sm" type="button" data-copy="all:${esc(d.id)}">Copy with To and Subject</button>${mail?`<a class="btn sm" href="${esc(mail)}" target="_blank" rel="noopener">Open in mail app</a>`:""}${canWrite?`<button class="btn sm" type="button" data-edit="drafts:${esc(d.id)}">Edit</button>`:""}</div>
+    </article>`;}).join(""):`<div class="empty">${S.drafts.length?"None in this view.":"No drafts yet."}</div>`;
+}
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-copy]"); if(!b) return;
+  const [k,id]=b.dataset.copy.split(":"); const d=S.drafts.find(x=>x.id===id); if(!d) return;
+  const txt=k==="all"?draftText(d):(d.body||"");
+  try{ await navigator.clipboard.writeText(txt); toast("Copied"); }
+  catch(_){ const ta=document.createElement("textarea"); ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); let ok=false; try{ ok=document.execCommand("copy"); }catch(__){} ta.remove(); toast(ok?"Copied":"Copy is blocked here. Select the text and copy it."); }
+});
 function renderLog(){
   $("#log-list").innerHTML = listOr(S.log.slice().sort((a,b)=>(pd(b.date)||0)-(pd(a.date)||0)),"No entries yet. Log decisions, meetings and proof as they happen.",logLine);
 }
@@ -1175,10 +1267,10 @@ function renderOverview(){
 document.addEventListener("input",e=>{if(e.target.id==="veh-q"){VF.q=e.target.value;VF.n=60;renderOverview()}});
 document.addEventListener("change",e=>{const m={"veh-site":"site","veh-make":"make","veh-fuel":"fuel","veh-state":"state"}[e.target.id];if(m){VF[m]=e.target.value;VF.n=60;renderOverview()}});
 document.addEventListener("click",e=>{if(e.target.closest("#veh-show")){VF.n=1e9;renderOverview()}});
-function renderAll(){ renderOverview(); renderClock(); renderLanes(); renderToday(); renderApproval(); renderStations(); renderReadiness(); renderBoard(); renderLog(); renderSources(); renderDocs(); renderSchedules(); renderMethod(); if((location.hash||"").slice(1)==="report") renderReport();
+function renderAll(){ renderOverview(); renderClock(); renderLanes(); renderToday(); renderApproval(); renderStations(); renderReadiness(); renderBoard(); renderDrafts(); renderLog(); renderSources(); renderDocs(); renderSchedules(); renderMethod(); if((location.hash||"").slice(1)==="report") renderReport();
   document.querySelectorAll("[data-add]").forEach(b=>b.hidden=!canWrite); }
 
-const VIEWS=["overview","today","approval","stations","readiness","board","log","docs","sources","schedules","method","report"];
+const VIEWS=["overview","today","approval","stations","readiness","board","drafts","log","docs","sources","schedules","method","report"];
 function route(){
   const h=(location.hash||"").slice(1); const v=VIEWS.includes(h)?h:"overview";
   document.querySelectorAll("section[data-view]").forEach(s=>s.hidden=s.dataset.view!==v);
@@ -1253,6 +1345,7 @@ function defaults(col){
   if(col==="log") return {date:d,obj:o,kind:"Evidence"};
   if(col==="sources") return {role:"Supporting",kind:"Artifact",obj:"VA"};
   if(col==="schedules") return {enabled:"on"};
+  if(col==="drafts") return {obj:o,status:"Needs edits",from:"brooke.benkert@svtfleet.com",order:99};
   if(col==="readiness") return {status:"Not started",gate:"Gate",site:"ONT42 + ONT43",area:"Reach & Relay Garage",order:99};
   return {};
 }
@@ -1292,6 +1385,7 @@ document.addEventListener("click",e=>{
     if(g.id==="sch-filter"){schFilter=seg.dataset.f;renderSchedules();}
     if(g.id==="rd-filter"){rdFilter=seg.dataset.f;renderReadiness();}
     if(g.id==="doc-filter"){docFilter=seg.dataset.f;renderDocs();}
+    if(g.id==="draft-filter"){draftFilter=seg.dataset.f;renderDrafts();}
   }
 });
 document.addEventListener("keydown",e=>{
@@ -1311,6 +1405,7 @@ document.addEventListener("change",async e=>{
   const patch={[f]:s.value,updatedAt:new Date().toISOString()};
   if(c==="sites") patch.lastTouch=new Date().toISOString().slice(0,10);
   if(c==="regsteps"&&s.value==="Done") patch.date=new Date().toISOString().slice(0,10);
+  if(c==="drafts"&&f==="status"&&s.value==="Sent") patch.sentOn=new Date().toISOString().slice(0,10);
   if(c==="regsteps"&&f==="status"){ patch.blockedBy=""; patch.resumeStatus=""; }
   try{ await SVTLive.saving(db.doc(`${c}/${id}`).update(patch)); toast("Updated"); }catch(err){ handleWriteErr(err); }
 });

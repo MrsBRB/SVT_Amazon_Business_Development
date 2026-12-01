@@ -99,3 +99,13 @@ nav .navsep{border-top:1px solid #5b6b7f;margin:14px 10px}
 
 #sync{color:#fff;font-size:11px;margin:0 0 6px}#sync::before{content:"● ";color:#6fd3a0}#sync[data-state="saving"]::before{color:#f2bf62}#sync[data-state="offline"]::before{color:#ff8a92}
 .task p.blk{color:var(--red);margin-top:6px;-webkit-line-clamp:2}.blk-flag{color:var(--red);font-weight:600}
+
+/* Task progress by site (shared/siteprog.js). Text inherits the panel's color, so it works on the navy hero and on light panels. */
+.sp{display:grid;gap:14px}.sp-row{display:grid;grid-template-columns:150px 1fr 150px;gap:16px;align-items:center}
+.sp-name b,.sp-num b{display:block;font-family:var(--f-head,inherit);font-size:22px;line-height:1.1}
+.sp-name span,.sp-num span,.sp-sub{display:block;font-size:11.5px;opacity:.78}
+.sp-bar{display:flex;height:26px;border-radius:5px;overflow:hidden;background:rgba(127,140,160,.28)}
+.sp-bar i{display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;color:#0f1a2b}
+.sp-key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;font-size:12px;align-items:center}.sp-key i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}.sp-key .sp-sub{display:inline}
+.sp-hero{display:block}.sp-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}.sp-top h2{margin:8px 0 0}
+@media(max-width:700px){.sp-row{grid-template-columns:1fr;gap:6px}.sp-num{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.sp-num span{display:inline}}

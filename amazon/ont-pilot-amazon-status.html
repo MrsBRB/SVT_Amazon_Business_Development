@@ -105,6 +105,16 @@ nav .navsep{border-top:1px solid #5b6b7f;margin:14px 10px}
 #sync{color:#fff;font-size:11px;margin:0 0 6px}#sync::before{content:"● ";color:#6fd3a0}#sync[data-state="saving"]::before{color:#f2bf62}#sync[data-state="offline"]::before{color:#ff8a92}
 .task p.blk{color:var(--red);margin-top:6px;-webkit-line-clamp:2}.blk-flag{color:var(--red);font-weight:600}
 
+/* Task progress by site (shared/siteprog.js). Text inherits the panel's color, so it works on the navy hero and on light panels. */
+.sp{display:grid;gap:14px}.sp-row{display:grid;grid-template-columns:150px 1fr 150px;gap:16px;align-items:center}
+.sp-name b,.sp-num b{display:block;font-family:var(--f-head,inherit);font-size:22px;line-height:1.1}
+.sp-name span,.sp-num span,.sp-sub{display:block;font-size:11.5px;opacity:.78}
+.sp-bar{display:flex;height:26px;border-radius:5px;overflow:hidden;background:rgba(127,140,160,.28)}
+.sp-bar i{display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;color:#0f1a2b}
+.sp-key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;font-size:12px;align-items:center}.sp-key i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}.sp-key .sp-sub{display:inline}
+.sp-hero{display:block}.sp-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}.sp-top h2{margin:8px 0 0}
+@media(max-width:700px){.sp-row{grid-template-columns:1fr;gap:6px}.sp-num{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.sp-num span{display:inline}}
+
 /* One-page progress report (US Letter). Fixed light palette so the PDF and print look the same in any theme. */
 .rp-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
 .rp-tools .note{font-size:13px;color:var(--muted)}
@@ -416,6 +426,25 @@ window.SVTLive = (() => {
   return {seen, failed, saving, patch};
 })();
 </script>
+<script>/* Task progress by site: one stacked bar per pilot site, shared by all three dashboards.
+   SVTSiteProgress.render({rows, segs, note}) where
+   rows = [{code, role, items, isDone, isGate, shared}] (items = the tasks that apply to that site)
+   segs = [[label, color, test]] in display order, the first being "done". */
+window.SVTSiteProgress = (() => {
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  function render(o) {
+    const rows = o.rows.filter(r => r.items.length).map(r => {
+      const n = r.items.length, done = r.items.filter(o.segs[0][2]).length;
+      const gt = r.isGate ? r.items.filter(r.isGate) : [], gd = gt.filter(o.segs[0][2]).length;
+      const segs = o.segs.map(([lab, col, f]) => { const c = r.items.filter(f).length; return c ? `<i style="width:${(c / n * 100).toFixed(2)}%;background:${col}" title="${esc(lab)}: ${c}">${c / n >= .07 ? c : ""}</i>` : ""; }).join("");
+      const sub = [r.isGate ? (gt.length ? `Gates ${gd} of ${gt.length}` : "No gates") : "", r.shared ? `${r.shared} shared` : ""].filter(Boolean).join(" · ");
+      return `<div class="sp-row"><div class="sp-name"><b>${esc(r.code)}</b><span>${esc(r.role || "")}</span></div><div class="sp-bar" role="img" aria-label="${esc(r.code)}: ${done} of ${n} ${esc(o.doneWord || "done")}">${segs}</div><div class="sp-num"><b>${Math.round(done / n * 100)}%</b><span>${done} of ${n} ${esc(o.doneWord || "done")}</span>${sub ? `<span>${sub}</span>` : ""}</div></div>`;
+    }).join("");
+    return `<div class="sp">${rows || '<p class="sp-sub">No tasks yet.</p>'}</div><div class="sp-key">${o.segs.map(([l, c]) => `<span><i style="background:${c}"></i>${esc(l)}</span>`).join("")}${o.note ? `<span class="sp-sub">${esc(o.note)}</span>` : ""}</div>`;
+  }
+  return { render };
+})();
+</script>
 <script>
 (() => {
 const DEMAND={"ONT42":{"records":108,"units":49,"categories":[["Transmission",37],["Engine",34],["Accessories",11],["Check Engine Light",10],["Brakes",7],["Electrical",6],["HVAC",5],["Fuel",4],["Exhaust",4],["Body",3],["Chassis",2],["Doors",1],["Steering",1],["APU",1]],"components":[["Transmission Assembly",30],["Engine Assembly",18],["Accessories Components",7],["Air Conditioning",5],["Coolant",5],["CEL Overall Issue",5],["Engine Shutdown",4],["Exhaust System",4]],"models":[{"model":"FREIGHTLINER NEW CASCADIA PRL-23K","records":69,"units":21},{"model":"FREIGHTLINER CASCADIA PRL-23K","records":27,"units":17},{"model":"VOLVO VNL64T300","records":5,"units":4},{"model":"FREIGHTLINER Cascadia","records":2,"units":2},{"model":"INTERNATIONAL LT625 6x4","records":1,"units":1},{"model":"VOLVO VNR64T300","records":1,"units":1},{"model":"Inventory match unavailable","records":1,"units":1},{"model":"VOLVO VNL64T760","records":1,"units":1},{"model":"PETERBILT 579","records":1,"units":1}],"dateRange":["2025-09-12","2026-10-26"]},"ONT43":{"records":17,"units":12,"categories":[["Transmission",6],["Electrical",5],["Engine",4],["Suspension",1],["HVAC",1],["Fuel",1],["Body",1]],"components":[["Engine Assembly",3],["Transmission Assembly",3],["Electrical System",2],["Solenoid Assembly",2],["Modules",1],["Cooling System",1],["Suspension Assembly",1],["Air Conditioning",1]],"models":[{"model":"FREIGHTLINER NEW CASCADIA PRL-23K","records":11,"units":7},{"model":"FREIGHTLINER Cascadia","records":3,"units":2},{"model":"VOLVO VNL64T300","records":3,"units":3}],"dateRange":["2025-10-03","2026-10-27"]}};
@@ -443,11 +472,15 @@ function siteDemand(){return `<section aria-label="Site work demand"><div class=
 
 function ring(done,total,prog){prog=prog||0;const r=70,c=2*Math.PI*r,p=total?done/total:0,q=total?prog/total:0;const arc=(len,off,col,w)=>len>0?`<circle cx="77.5" cy="77.5" r="${r}" fill="none" stroke="${col}" stroke-width="${w}" stroke-dasharray="${len.toFixed(1)} ${c.toFixed(1)}" stroke-dashoffset="${(-off).toFixed(1)}" transform="rotate(-90 77.5 77.5)"/>`:"";return `<div class="ring-wrap"><div class="ring" role="img" aria-label="${done} of ${total} gates complete, ${prog} in progress"><svg viewBox="0 0 155 155" width="100%" height="100%"><circle cx="77.5" cy="77.5" r="${r}" fill="none" stroke="#3d5675" stroke-width="10"/>${arc(c*q,c*p,"#f5b83d",13)}${arc(c*p,0,"#34d399",13)}</svg><div><strong>${ready?done+"/"+total:"—"}</strong><span>gates complete</span>${ready&&prog?`<span class="ring-prog">+${prog} in progress</span>`:""}</div></div><div class="ring-key"><span><i style="background:#34d399"></i>Done ${ready?done:"—"}</span><span><i style="background:#f5b83d"></i>In progress ${ready?prog:"—"}</span><span><i style="background:#3d5675;outline:1px solid #8aa0b8"></i>Not started / waiting ${ready?total-done-prog:"—"}</span></div></div>`}
 
+const AM_SHARED=["Project-wide","Both sites"];
+const AM_SITES=[["ONT42","Primary site",t=>t.site==="ONT42"||AM_SHARED.includes(t.site)],["ONT43","Add-on site",t=>t.site==="ONT43"||AM_SHARED.includes(t.site)],["ONT45","Next site",t=>t.site==="ONT45"]];
+const AM_SEG=[["Done","#34d399",t=>t.status==="Done"],["In progress","#f5b83d",t=>t.status==="In progress"],["Awaiting or blocked","#ff8a92",t=>/^Awaiting|^Blocked/.test(t.status||"")],["Not started","#5b7391",t=>!t.status||t.status==="Not started"]];
 function vOverview(){
   const g=gates(),done=g.filter(t=>t.status==="Done").length,m=meta();
   const latest=S.activity.slice().sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,5);
   const next=tasksSorted().filter(t=>t.status!=="Done"&&t.gate).sort((a,b)=>(a.priority==="High"?0:1)-(b.priority==="High"?0:1)).slice(0,3);
-  return `<div class="hero"><div><span class="eyebrow">Launch readiness</span><h2>ONT42 first. ONT43 to follow.</h2><p>Reach web and mobile for the pilot. Native connection to Relay Garage.</p><div class="heroTags"><span>Proposed: ${esc(m.goLiveLabel||fmtDue(m.goLive||"2026-12-07").replace(/, \d{4}$/,""))} · ${m.goLiveConfirmed?"confirmed":"unconfirmed"}</span><span>Primary: ONT42</span><span>Add-on: ONT43</span></div></div>${ring(done,g.length,g.filter(x=>x.status==="In progress").length)}</div>
+  const gl=m.goLiveLabel||fmtDue(m.goLive||"2026-12-07").replace(/, \d{4}$/,"");
+  return `<div class="hero sp-hero"><div class="sp-top"><div><span class="eyebrow">Task progress by site</span><h2>Where each site stands</h2></div><div class="heroTags" style="margin-top:0"><span>Proposed go-live: ${esc(gl)} · ${m.goLiveConfirmed?"confirmed":"unconfirmed"}</span><span>Gates complete: ${ready?done+" of "+g.length:"—"}</span></div></div>${ready?SVTSiteProgress.render({doneWord:"done",segs:AM_SEG,note:"Pilot-wide tasks (Reach, Relay Garage, agreements) count toward every site.",rows:AM_SITES.map(([code,role,fn])=>({code,role,items:S.tasks.filter(fn),isGate:t=>!!t.gate,shared:S.tasks.filter(t=>AM_SHARED.includes(t.site)).length}))}):'<p class="sp-sub">Loading…</p>'}</div>
   <div class="stats"><article><span>Open launch gates</span><strong>${ready?g.length-done:"—"}</strong><small>Awaiting evidence or confirmation</small></article><article><span>Waiting on input</span><strong>${ready?S.tasks.filter(t=>t.status.startsWith("Awaiting")).length:"—"}</strong><small>Team and partner dependencies</small></article><article><span>In progress</span><strong>${ready?S.tasks.filter(t=>t.status==="In progress").length:"—"}</strong><small>Active actions</small></article><article><span>Blocked</span><strong>${ready?S.tasks.filter(t=>t.status==="Blocked").length:"—"}</strong><small>Resolve before proceeding</small></article></div>
   <div class="alert"><b>Confirm the launch commitment</b><p>${esc(m.commitmentNote||"Go-live is proposed for after Thanksgiving. Validate Reach onboarding/training and the 2–3 business day Amazon connection lead time before confirming the date.")}</p></div>
   ${siteDemand()}

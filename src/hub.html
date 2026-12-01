@@ -244,13 +244,26 @@ section[data-view]>.head p{font-size:15px}
 .ov-k span{font-size:13px;color:var(--muted)}.ov-k b{display:block;font-family:var(--f-head);font-size:34px;line-height:1.1;margin:8px 0;color:var(--ink)}.ov-k b.red{color:var(--red)}.ov-k small{font-size:12px}
 .hub-hero .clock{row-gap:16px}
 .project .pill{background:none;color:#fff;border:1px solid #8090a7;border-radius:4px;font-weight:400;font-size:10px;letter-spacing:1px;padding:5px 8px}
+/* Email drafts */
+.drafts{display:grid;gap:16px}
+.draft{display:grid;gap:12px}
+.draft-h{display:flex;justify-content:space-between;gap:12px;align-items:start;flex-wrap:wrap}
+.draft-h h3{font-size:19px;margin:4px 0 0}
+.draft-meta{display:grid;gap:4px;justify-items:end}
+.draft-body{white-space:pre-wrap;font-family:var(--f-body);font-size:14px;line-height:1.55;background:var(--panel-2);border-radius:6px;padding:14px 16px;margin:0;max-height:440px;overflow:auto;color:var(--ink)}
+.draft .kv{grid-template-columns:70px 1fr}
+.draft .tags{margin:0}
+.draft .chip{cursor:pointer;background:none;padding:2px 6px}
+.draft .tools .inline-sel{max-width:170px}
+.draft .tools a.btn{text-decoration:none;color:inherit}
+.drawer textarea[name="body"]{min-height:320px}
 </style>
 
 <div class="shell">
 <aside>
   <div class="brand"><img src="data:image/png;base64,__LOGO__" alt="SVT Fleet Solutions"></div>
   <div class="project"><span class="eyebrow">Brooke only</span><h3>Amazon BD<br>Hub</h3><span class="pill">INTERNAL · EXHIBIT A</span></div>
-  <nav id="tabs" aria-label="Hub sections"><a href="#overview"><span aria-hidden="true">◫</span>Amazon BD overview</a><a href="#today"><span aria-hidden="true">◷</span>Today</a><a href="#approval"><span aria-hidden="true">◆</span>Vendor Approval</a><a href="#stations"><span aria-hidden="true">◎</span>Station Conversions</a><a href="#readiness"><span aria-hidden="true">☑</span>Pilot Readiness</a><a href="#board"><span aria-hidden="true">▦</span>Action Board</a><a href="#log"><span aria-hidden="true">≡</span>Decisions &amp; Evidence</a><a href="#docs"><span aria-hidden="true">▤</span>Documents</a><a href="#sources"><span aria-hidden="true">❐</span>Sources</a><a href="#schedules"><span aria-hidden="true">◴</span>Scheduled Tasks</a><a href="#method"><span aria-hidden="true">◇</span>Method</a><a href="#report"><span aria-hidden="true">▣</span>Progress report</a></nav>
+  <nav id="tabs" aria-label="Hub sections"><a href="#overview"><span aria-hidden="true">◫</span>Amazon BD overview</a><a href="#today"><span aria-hidden="true">◷</span>Today</a><a href="#approval"><span aria-hidden="true">◆</span>Vendor Approval</a><a href="#stations"><span aria-hidden="true">◎</span>Station Conversions</a><a href="#readiness"><span aria-hidden="true">☑</span>Pilot Readiness</a><a href="#board"><span aria-hidden="true">▦</span>Action Board</a><a href="#drafts"><span aria-hidden="true">✉</span>Email drafts</a><a href="#log"><span aria-hidden="true">≡</span>Decisions &amp; Evidence</a><a href="#docs"><span aria-hidden="true">▤</span>Documents</a><a href="#sources"><span aria-hidden="true">❐</span>Sources</a><a href="#schedules"><span aria-hidden="true">◴</span>Scheduled Tasks</a><a href="#method"><span aria-hidden="true">◇</span>Method</a><a href="#report"><span aria-hidden="true">▣</span>Progress report</a></nav>
   <div class="side-links"><a href="https://claude.ai/artifact/57pZLpxJVW2gb8xTgxj77H" target="_blank" rel="noopener">↗ ONT Pilot · SVT Team</a><a href="https://claude.ai/artifact/FVQgNvfAAnkuC6uZiwc668" target="_blank" rel="noopener">↗ ONT Pilot · Amazon View</a></div>
   <div class="sidebottom"><div class="live">Brooke only</div><p id="sync">Connecting…</p><p>Edits sync live across devices.</p><small>Do not share outside SVT leadership.</small></div>
 </aside>
@@ -314,13 +327,14 @@ section[data-view]>.head p{font-size:15px}
 </section>
 
 <section data-view="readiness">
-  <div class="head"><div><h2>Pilot Launch Readiness · ONT42 / ONT43</h2>
-    <p>Everything that has to be true before SVT takes its first Amazon work request in Reach. Items marked <b>Gate</b> block go-live. This is a read-only mirror: the live checklist your team edits is the shared <a href="https://claude.ai/artifact/57pZLpxJVW2gb8xTgxj77H" target="_blank" rel="noopener">ONT42 / ONT43 Pilot Launch page</a>. The morning check and close-out keep both in step.</p></div>
+  <div class="head"><div><h2>ONT Pilot · task progress by site</h2>
+    <p>Everything that has to be true before SVT takes its first Amazon work request in Reach. Items marked <b>Gate</b> block go-live. This is a read-only mirror: the live checklist your team edits is the shared <a href="https://claude.ai/artifact/57pZLpxJVW2gb8xTgxj77H" target="_blank" rel="noopener">ONT Pilot · SVT Team View</a>. The morning check and close-out keep both in step.</p></div>
     <div class="tools">
       <div class="seg" id="rd-filter" role="group" aria-label="Filter readiness items">
         <button aria-pressed="true" data-f="open">Not ready</button><button aria-pressed="false" data-f="gate">Gates</button><button aria-pressed="false" data-f="all">All</button>
       </div>
       <a class="btn primary" href="https://claude.ai/artifact/57pZLpxJVW2gb8xTgxj77H" target="_blank" rel="noopener" style="text-decoration:none">Open pilot page</a></div></div>
+  <div class="panel" id="rd-sites" style="margin-bottom:14px"></div>
   <div class="grid3" id="rd-summary"></div>
   <div id="rd-areas" style="display:grid;gap:14px"></div>
 </section>
@@ -333,6 +347,13 @@ section[data-view]>.head p{font-size:15px}
       </div>
       <button class="btn primary" data-add="tasks">Add action</button></div></div>
   <div class="board" id="board"></div>
+</section>
+
+<section data-view="drafts">
+  <div class="head"><div><h2>Email drafts</h2><p>Emails ready to go out for open actions. Copy a draft into your SVT mailbox (brooke.benkert@svtfleet.com), send it, then set it to Sent. Nothing here sends on its own.</p></div>
+    <div class="tools"><span class="muted small" id="draft-sum"></span><div class="seg" id="draft-filter" role="group" aria-label="Filter drafts"><button aria-pressed="true" data-f="open">Open</button><button aria-pressed="false" data-f="done">Sent or dropped</button><button aria-pressed="false" data-f="all">All</button></div>
+      <button class="btn primary" data-add="drafts">Add draft</button></div></div>
+  <div class="drafts" id="draft-list"></div>
 </section>
 
 <section data-view="log">
@@ -415,6 +436,7 @@ section[data-view]>.head p{font-size:15px}
 
 <script>/*@REPORT_JS*/</script>
 <script>/*@LIVE_JS*/</script>
+<script>/*@SITEPROG_JS*/</script>
 <script>
 (() => {
 const TERM_END = new Date("2027-01-31T23:59:59");
@@ -459,11 +481,17 @@ const SCHEMA = {
   docs:{label:"Document",fields:[
     ["name","File name","text",true],["obj","Initiative","select",false,Object.keys(OBJS)],["category","Category","select",false,DOC_CATS],
     ["docDate","Document date","date"],["note","What it is / why it matters","textarea"]]},
+  drafts:{label:"Email draft",fields:[
+    ["title","What it's for","text",true],["obj","Initiative","select",false,Object.keys(OBJS)],
+    ["status","Status","select",false,["Ready to send","Waiting on Mike","Needs edits","Sent","Dropped"]],["sendBy","Send by","date"],
+    ["from","From","text"],["to","To","text"],["cc","Cc","text"],["subject","Subject","text"],["body","Body","textarea"],
+    ["task","Related actions (ids, comma separated)","text"],["note","Before you send","textarea"],["order","Order","number"]]},
   schedules:{label:"Scheduled task",fields:[
     ["name","Name","text",true],["schedule","When","text"],["enabled","On?","select",false,["on","off"]],["lastRun","Last run","text"],
     ["tags","Tags (comma separated)","text"],["recommendation","Recommendation","text"],["does","What it does","textarea"],["touches","Reads / writes","textarea"],["notes","Notes","textarea"]]}
 };
-const S = {tasks:[],regsteps:[],sites:[],log:[],sources:[],schedules:[],readiness:[],docs:[],techs:[],ros:[]};
+const S = {tasks:[],regsteps:[],sites:[],log:[],sources:[],schedules:[],readiness:[],docs:[],techs:[],ros:[],drafts:[]};
+let draftFilter="open";
 const GO_LIVE="2026-12-07";
 let rdFilter="open";
 let viewerName="", assets=null, docFilter="all", docUsage=null;
@@ -610,6 +638,10 @@ function renderReadiness(){
   const st=rdStats(); const d=days(GO_LIVE);
   const pct=st.n?Math.round(st.ready/st.n*100):0;
   const overdue=S.readiness.filter(r=>r.status!=="Ready"&&days(r.due)!==null&&days(r.due)<0).length;
+  $("#rd-sites").innerHTML=`<h3 style="margin-top:0">Where each site stands</h3>`+SVTSiteProgress.render({doneWord:"ready",
+    segs:[["Ready","#34d399",r=>r.status==="Ready"],["In progress","#f5b83d",r=>r.status==="In progress"],["Waiting or blocked","#ff8a92",r=>r.status==="Waiting"||r.status==="Blocked"],["Not started","#8a9bb3",r=>!["Ready","In progress","Waiting","Blocked"].includes(r.status)]],
+    note:"Shared items (Reach, Relay Garage, contracts) count toward both ONT42 and ONT43.",
+    rows:[["ONT42","Primary site",r=>r.site==="ONT42"||r.site==="ONT42 + ONT43"],["ONT43","Add-on site",r=>r.site==="ONT43"||r.site==="ONT42 + ONT43"],["ONT45","Planning, not yet in scope",r=>r.site==="ONT45"]].map(([code,role,fn])=>({code,role,items:S.readiness.filter(fn),isGate:r=>r.gate!=="Nice to have",shared:code==="ONT45"?0:S.readiness.filter(r=>r.site==="ONT42 + ONT43").length}))});
   $("#rd-summary").innerHTML=`
     <div class="panel"><h3>Go-live target</h3><div class="big num" style="font-family:var(--f-head);font-size:30px;font-weight:700">${fmtD(GO_LIVE)}</div>
       <div class="small muted">${d>=0?d+" days away":"passed "+(-d)+" days ago"}. Reach's estimate, not an agreed Amazon start date. Mike's Nov 13 debrief mentioned Jan 1; confirm with Evan.</div></div>
@@ -644,6 +676,38 @@ function renderBoard(){
       ${canWrite?`<div>${selectHTML("tasks",t,"status",cols)}</div>`:""}</div>`;}).join("")||`<div class="muted small" style="padding:6px">Empty</div>`}</div>`;
   }).join("");
 }
+const DRAFT_OPEN=d=>!["Sent","Dropped"].includes(d.status);
+const draftText=d=>`To: ${d.to||""}${d.cc?"\nCc: "+d.cc:""}\nSubject: ${d.subject||""}\n\n${d.body||""}`;
+function renderDrafts(){
+  const el=$("#draft-list"); if(!el) return;
+  const all=S.drafts.slice().sort((a,b)=>(DRAFT_OPEN(b)-DRAFT_OPEN(a))||((+a.order||99)-(+b.order||99))||((pd(a.sendBy)||9e15)-(pd(b.sendBy)||9e15)));
+  const list=all.filter(d=>draftFilter==="all"?true:draftFilter==="open"?DRAFT_OPEN(d):!DRAFT_OPEN(d));
+  $("#draft-sum").textContent=`${all.filter(DRAFT_OPEN).length} open · ${all.filter(d=>d.status==="Sent").length} sent`;
+  const pc={"Ready to send":"ok","Waiting on Mike":"warn","Needs edits":"info","Sent":"ok","Dropped":""};
+  const st=SCHEMA.drafts.fields[2][4];
+  el.innerHTML=list.length?list.map(d=>{
+    const open=DRAFT_OPEN(d), dd=days(d.sendBy);
+    const tids=String(d.task||"").split(",").map(s=>s.trim()).filter(Boolean);
+    const tl=tids.map(id=>{const t=S.tasks.find(x=>x.id===id);const tt=t?(t.title.length>56?t.title.slice(0,54)+"…":t.title):"";return `<button class="chip" type="button" data-edit="tasks:${esc(id)}">${esc(id)}${tt?" · "+esc(tt):""}</button>`;}).join("");
+    const q=[d.cc?"cc="+encodeURIComponent(d.cc):"","subject="+encodeURIComponent(d.subject||""),"body="+encodeURIComponent(d.body||"")].filter(Boolean).join("&");
+    const mail=/@/.test(d.to||"")?`mailto:${encodeURIComponent(d.to).replace(/%40/g,"@").replace(/%2C/gi,",")}?${q}`:"";
+    return `<article class="panel draft">
+      <div class="draft-h"><div><span class="eyebrow">${esc(OBJS[d.obj]||"")}</span><h3>${esc(d.title)}</h3></div>
+        <div class="draft-meta"><span class="pill ${pc[d.status]||""}">${esc(d.status||"")}</span>${d.sendBy?`<span class="small ${open&&dd!==null&&dd<0?"overdue":"muted"}">${open?"Send by":"Due"} ${fmtD(d.sendBy)}</span>`:""}${d.sentOn?`<span class="small muted">Sent ${fmtD(d.sentOn)}</span>`:""}</div></div>
+      <dl class="kv">${d.from?`<dt>From</dt><dd>${esc(d.from)}</dd>`:""}<dt>To</dt><dd>${esc(d.to||"")}</dd>${d.cc?`<dt>Cc</dt><dd>${esc(d.cc)}</dd>`:""}<dt>Subject</dt><dd><b>${esc(d.subject||"")}</b></dd></dl>
+      ${d.note?`<div class="banner small"><b>Before you send:</b> ${esc(d.note)}</div>`:""}
+      <pre class="draft-body">${esc(d.body||"")}</pre>
+      ${tl?`<div class="tags"><span class="small muted">Actions:</span>${tl}</div>`:""}
+      <div class="tools">${canWrite?selectHTML("drafts",d,"status",st):""}<button class="btn sm" type="button" data-copy="body:${esc(d.id)}">Copy body</button><button class="btn sm" type="button" data-copy="all:${esc(d.id)}">Copy with To and Subject</button>${mail?`<a class="btn sm" href="${esc(mail)}" target="_blank" rel="noopener">Open in mail app</a>`:""}${canWrite?`<button class="btn sm" type="button" data-edit="drafts:${esc(d.id)}">Edit</button>`:""}</div>
+    </article>`;}).join(""):`<div class="empty">${S.drafts.length?"None in this view.":"No drafts yet."}</div>`;
+}
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-copy]"); if(!b) return;
+  const [k,id]=b.dataset.copy.split(":"); const d=S.drafts.find(x=>x.id===id); if(!d) return;
+  const txt=k==="all"?draftText(d):(d.body||"");
+  try{ await navigator.clipboard.writeText(txt); toast("Copied"); }
+  catch(_){ const ta=document.createElement("textarea"); ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); let ok=false; try{ ok=document.execCommand("copy"); }catch(__){} ta.remove(); toast(ok?"Copied":"Copy is blocked here. Select the text and copy it."); }
+});
 function renderLog(){
   $("#log-list").innerHTML = listOr(S.log.slice().sort((a,b)=>(pd(b.date)||0)-(pd(a.date)||0)),"No entries yet. Log decisions, meetings and proof as they happen.",logLine);
 }
@@ -787,10 +851,10 @@ function renderOverview(){
 document.addEventListener("input",e=>{if(e.target.id==="veh-q"){VF.q=e.target.value;VF.n=60;renderOverview()}});
 document.addEventListener("change",e=>{const m={"veh-site":"site","veh-make":"make","veh-fuel":"fuel","veh-state":"state"}[e.target.id];if(m){VF[m]=e.target.value;VF.n=60;renderOverview()}});
 document.addEventListener("click",e=>{if(e.target.closest("#veh-show")){VF.n=1e9;renderOverview()}});
-function renderAll(){ renderOverview(); renderClock(); renderLanes(); renderToday(); renderApproval(); renderStations(); renderReadiness(); renderBoard(); renderLog(); renderSources(); renderDocs(); renderSchedules(); renderMethod(); if((location.hash||"").slice(1)==="report") renderReport();
+function renderAll(){ renderOverview(); renderClock(); renderLanes(); renderToday(); renderApproval(); renderStations(); renderReadiness(); renderBoard(); renderDrafts(); renderLog(); renderSources(); renderDocs(); renderSchedules(); renderMethod(); if((location.hash||"").slice(1)==="report") renderReport();
   document.querySelectorAll("[data-add]").forEach(b=>b.hidden=!canWrite); }
 
-const VIEWS=["overview","today","approval","stations","readiness","board","log","docs","sources","schedules","method","report"];
+const VIEWS=["overview","today","approval","stations","readiness","board","drafts","log","docs","sources","schedules","method","report"];
 function route(){
   const h=(location.hash||"").slice(1); const v=VIEWS.includes(h)?h:"overview";
   document.querySelectorAll("section[data-view]").forEach(s=>s.hidden=s.dataset.view!==v);
@@ -865,6 +929,7 @@ function defaults(col){
   if(col==="log") return {date:d,obj:o,kind:"Evidence"};
   if(col==="sources") return {role:"Supporting",kind:"Artifact",obj:"VA"};
   if(col==="schedules") return {enabled:"on"};
+  if(col==="drafts") return {obj:o,status:"Needs edits",from:"brooke.benkert@svtfleet.com",order:99};
   if(col==="readiness") return {status:"Not started",gate:"Gate",site:"ONT42 + ONT43",area:"Reach & Relay Garage",order:99};
   return {};
 }
@@ -904,6 +969,7 @@ document.addEventListener("click",e=>{
     if(g.id==="sch-filter"){schFilter=seg.dataset.f;renderSchedules();}
     if(g.id==="rd-filter"){rdFilter=seg.dataset.f;renderReadiness();}
     if(g.id==="doc-filter"){docFilter=seg.dataset.f;renderDocs();}
+    if(g.id==="draft-filter"){draftFilter=seg.dataset.f;renderDrafts();}
   }
 });
 document.addEventListener("keydown",e=>{
@@ -923,6 +989,7 @@ document.addEventListener("change",async e=>{
   const patch={[f]:s.value,updatedAt:new Date().toISOString()};
   if(c==="sites") patch.lastTouch=new Date().toISOString().slice(0,10);
   if(c==="regsteps"&&s.value==="Done") patch.date=new Date().toISOString().slice(0,10);
+  if(c==="drafts"&&f==="status"&&s.value==="Sent") patch.sentOn=new Date().toISOString().slice(0,10);
   if(c==="regsteps"&&f==="status"){ patch.blockedBy=""; patch.resumeStatus=""; }
   try{ await SVTLive.saving(db.doc(`${c}/${id}`).update(patch)); toast("Updated"); }catch(err){ handleWriteErr(err); }
 });
