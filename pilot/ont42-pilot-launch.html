@@ -203,6 +203,8 @@ nav .navsep{border-top:1px solid #5b6b7f;margin:14px 10px}
 .task .nt-cd{color:var(--ink);font-weight:700;margin-right:4px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .nt li.nt-next .nt-d{background:#4a3410;color:#f5c97a}}
 @media(max-width:700px){.nt li{grid-template-columns:1fr;gap:2px}.nt-d{justify-self:start}}
+.sh-btn{text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%}.sh-btn:hover{border-color:var(--steel)}.sh-btn .sh-more{margin-top:auto;padding-top:14px;font-size:13px;font-weight:600;color:var(--red)}
+.bio-sec{padding-top:16px;margin-top:16px;border-top:1px solid var(--line)}.bio-sec h3{margin:0 0 6px;font-size:17px}.bio-sec p{margin:0 0 8px;color:var(--ink)}
 .rdrow .m{font-size:12px;color:var(--muted);margin-top:2px}.rdrow .e{font-size:13px;color:var(--muted);margin-top:4px}
 .inline-sel{padding:6px 8px;font-size:13px;width:100%}
 .overdue{color:var(--red);font-weight:700}
@@ -735,6 +737,9 @@ const PEOPLE=[
  {name:"Richard Barron",title:"VP Global IT",org:"VVG",grp:"partner",role:"IT review of the Reach agreement and future system integration."},
  {name:"Shane Matthews",title:"IT",org:"VVG",grp:"partner",role:"Future Reach integration with SVT's repair-order system. Not needed for launch."},
  {name:"Evan Christodoulides",title:"Pilot owner, Middle Mile",org:"Amazon",grp:"partner",role:"Owns the ONT42 / ONT43 pilot for Amazon and confirms scope, dates and success measures."},
+ {name:"Phil Hines",title:"Fleet leadership (title to confirm)",org:"Amazon",grp:"partner",role:"Senior Amazon fleet contact on SVT's onboarding. Asked about anything beyond EcoVadis needed for the pilot work."},
+ {name:"Daniel Padilla",title:"ONT43 site team",org:"Amazon",grp:"partner",role:"Named by Evan to coordinate the first ONT43 units with SVT."},
+ {name:"Leonardo Ruiz",title:"ONT43 site team",org:"Amazon",grp:"partner",role:"Named by Evan to coordinate the first ONT43 units with SVT."},
  {name:"Steven Olivo",title:"SoCal AFP Fleet Asset Specialist",org:"Amazon",grp:"partner",role:"Site contact for ONT42 and ONT43 access and visits."},
  {name:"Aaliyah Rosas",title:"Fleet Asset Specialist",org:"Amazon",grp:"partner",role:"ONT42 APP yard contact."},
  {name:"Scotty Gathright",title:"ONT42 uptime",org:"Amazon",grp:"partner",role:"Tracks ONT42 tractor uptime and repair needs."},
@@ -742,11 +747,186 @@ const PEOPLE=[
  {name:"Edmund Park",title:"Relay Garage",org:"Amazon",grp:"partner",role:"Connects Reach to Amazon's Relay Garage once location setup is shared."},
  {name:"Sidhant Mishra",title:"Onboarding",org:"Reach",grp:"partner",role:"Reach onboarding, location setup and training."},
  {name:"Kuldeep Rana",title:"Account setup",org:"Reach",grp:"partner",role:"Reach service agreement and SVT's service-provider account."}];
+// Bios: pilot notes from project emails and meetings; background from public professional sources (Dec 1, 2026).
+const BIOS={
+"Mike Thompson": {
+"pilot": [
+[
+"Dec 1",
+"Reach sent him the signable agreement in DocHub."
+],
+[
+"Nov 24",
+"Planning an in-person meeting with Evan at VTC Fontana to pitch SVT as primary service provider for Amazon SoCal, with Velocity leadership invited."
+],
+[
+"Nov 20",
+"Proposed taking over as primary vendor at ONT42, ONT43 and ONT45, using VTC as the heavy-duty repair resource."
+],
+[
+"Nov 17",
+"Visited ONT42 and ONT43 with Mark."
+]
+]
+},
+"Lon Samford": {
+"pilot": [
+[
+"Nov 20",
+"Building the technician staffing and labor-rate model (14 techs, a manager and 2 admin or parts)."
+],
+[
+"Nov 20",
+"Owes marked-up satellite views of ONT42 and ONT43."
+],
+[
+"Open",
+"Shop hours and user roles that Reach needs to set up the locations."
+]
+]
+},
+"Brooke Benkert": {
+"pilot": [
+[
+"Nov 30",
+"Started the EcoVadis assessment Amazon requested, due Jan 8."
+],
+[
+"Nov 16",
+"Ran the Reach onboarding call and submitted the intake form."
+],
+[
+"Ongoing",
+"Coordinates the launch checklist, Reach onboarding and the Amazon relationship."
+]
+]
+},
+"Mark Gallison": {
+"pilot": [
+[
+"Nov 17",
+"Visited ONT42 and ONT43 with Mike and met VTC Fontana leadership."
+],
+[
+"Nov 18",
+"Asked Steven Olivo to reconnect him with the ONT43 staff about 7 transmission-down tractors."
+]
+]
+},
+"Richard Barron": {
+"pilot": [
+[
+"Nov 17",
+"Reviewed the Reach agreement: innovation can't sign contracts, so it went to Matt Flannery for review."
+],
+[
+"Nov 16",
+"Forwarding Reach's API and MCP docs to Shane for the future integration."
+]
+]
+},
+"Shane Matthews": {
+"pilot": [
+[
+"Later",
+"Builds the Reach link to SVT's repair-order system after the pilot runs on the Reach screens."
+]
+]
+},
+"Evan Christodoulides": {
+"pilot": [
+[
+"Nov 23",
+"Asked SVT to take ONT repair work at VTC Fontana, with Amazon assigning work requests in Relay Garage. Expects 4 to 5 drivetrain units a week from ONT42."
+],
+[
+"Nov 20",
+"Wrote that ONT45 can't take work, ONT43 is a dirt lot and ONT42 has tight space."
+],
+[
+"Nov 13",
+"Added ONT43 to the visit and the possible pilot. Focused on reducing repair time (MTTR)."
+]
+]
+},
+"Phil Hines": {
+"pilot": [
+[
+"Nov 30",
+"Brooke emailed him and Evan about EcoVadis and onboarding. He is out through Dec 5."
+],
+[
+"Nov 13",
+"Joined the call with Evan. Described as practical and KPI-driven; Mike hopes he will join the Fontana meeting."
+]
+]
+},
+"Steven Olivo": {
+"pilot": [
+[
+"Nov 17",
+"Hosted the ONT42 and ONT43 site visit and sent both addresses."
+]
+]
+},
+"Edmund Park": {
+"pilot": [
+[
+"Open",
+"Switches SVT's Reach account from fleet to service once the agreement is signed, then finishes the Relay Garage connection (2 to 3 business days)."
+]
+]
+},
+"Sidhant Mishra": {
+"pilot": [
+[
+"Nov 16",
+"Led the Reach intro call and shared the API docs. Unlimited training sessions are included."
+]
+]
+},
+"Kuldeep Rana": {
+"pilot": [
+[
+"Dec 1",
+"Shared the signable agreement with Mike in DocHub."
+],
+[
+"Nov 17",
+"Sent the agreement via DocHub and is creating SVT's new service-provider account."
+]
+]
+},
+"Daniel Padilla": {
+"pilot": [
+[
+"Nov 23",
+"Added by Evan to coordinate the first ONT43 units."
+]
+]
+},
+"Leonardo Ruiz": {
+"pilot": [
+[
+"Nov 23",
+"Added by Evan to coordinate the first ONT43 units."
+]
+]
+}
+};
 const initials=n=>n.split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase();
-function personCard(p){return `<article class="sh-card"><div class="sh-av">${initials(p.name)}</div><div class="eyebrow">${esc(p.org)}</div><h3>${esc(p.name)}</h3><p class="sh-title">${esc(p.title)}</p></article>`}
+function personCard(p){const i=PEOPLE.indexOf(p);return `<button type="button" class="sh-card sh-btn" data-person="${i}" aria-haspopup="dialog"><div class="sh-av">${initials(p.name)}</div><div class="eyebrow">${esc(p.org)}</div><h3>${esc(p.name)}</h3><p class="sh-title">${esc(p.title)}</p><span class="sh-more">View bio →</span></button>`}
+function openPerson(i){const p=PEOPLE[i];if(!p)return;const B=(typeof BIOS!=="undefined"&&BIOS[p.name])||{};
+  $("#drawer-root").innerHTML=`<div class="overlay" data-close-scrim><div class="modal" role="dialog" aria-modal="true" aria-labelledby="pp-h"><div class="between"><span class="eyebrow">${esc(p.org)}</span><button type="button" data-close aria-label="Close">✕</button></div>
+  <div class="sh-ph" style="margin-top:10px"><div class="sh-av">${initials(p.name)}</div><div><h2 id="pp-h" style="margin:0">${esc(p.name)}</h2><p class="sh-title" style="margin:4px 0 0">${esc(p.title)}</p></div></div>
+  <div class="bio-sec"><h3>On this pilot</h3><p>${esc(p.role)}</p>${(B.pilot||[]).length?`<ol class="nt">${B.pilot.map(([d,t])=>`<li><span class="nt-d">${esc(d)}</span><span class="nt-t">${esc(t)}</span></li>`).join("")}</ol>`:""}</div>
+  <div class="bio-sec"><h3>Background</h3><p>${esc(B.bio||"No confirmed public profile found yet.")}</p>${(B.src||[]).length?`<p class="sourceNote">Sources: ${B.src.map(([l,u])=>`<a class="link" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join(" · ")}</p>`:""}</div>
+  ${B.tips?`<div class="bio-sec"><h3>Working with ${esc(p.name.split(" ")[0])}</h3><p>${esc(B.tips)}</p></div>`:""}
+  <p class="sourceNote" style="margin-top:18px">Internal to SVT and VVG. Pilot notes come from the project's emails and meetings; background comes from public professional sources.</p></div></div>`;
+  setTimeout(()=>{const c=$("#drawer-root [data-close]");c&&c.focus()},0)}
 function vTeam(){
   const grid=g=>`<div class="sh-grid">${PEOPLE.filter(x=>x.grp===g).map(personCard).join("")}</div>`;
-  return `<div class="sectionhead" style="margin-top:0"><div><h2 style="margin:0">Internal project stakeholders</h2><p style="margin:6px 0 10px">Leadership, project ownership, and the people moving the Amazon opportunity forward.</p><span class="status">Names and titles provided by Brooke</span></div></div>
+  return `<div class="sectionhead" style="margin-top:0"><div><h2 style="margin:0">Internal project stakeholders</h2><p style="margin:6px 0 10px">Leadership, project ownership, and the people moving the Amazon opportunity forward.</p><span class="status">Click a person for their bio</span></div></div>
   ${grid("internal")}
   <div class="sectionhead"><div><h2 style="margin:0">Partner contacts</h2><p style="margin:6px 0 0">VVG, Amazon and Reach contacts on the pilot.</p></div></div>
   ${grid("partner")}`;
@@ -854,6 +1034,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("[data-o45]")){Object.assign(F,{q:"",area:"All areas",site:"ONT45",status:"All statuses",owner:"All owners",layout:"area"});rdFilter="all";setTab("checklist");return}
   const tb=e.target.closest("[data-tab]");if(tb){setTab(tb.dataset.tab);return}
   if(e.target.closest("[data-close]")||e.target.matches("[data-close-scrim]")){closeDrawer();return}
+  const pp=e.target.closest("[data-person]");if(pp){openPerson(+pp.dataset.person);return}
   if(e.target.closest("select.inline-sel"))return;
   const o=e.target.closest("[data-open]");if(o){openDrawer(o.dataset.open);return}
   if(e.target.closest("#add")){if(db&&canWrite)openDrawer(null);return}
