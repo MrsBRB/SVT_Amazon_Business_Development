@@ -204,7 +204,8 @@ nav .navsep{border-top:1px solid #5b6b7f;margin:14px 10px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .nt li.nt-next .nt-d{background:#4a3410;color:#f5c97a}}
 @media(max-width:700px){.nt li{grid-template-columns:1fr;gap:2px}.nt-d{justify-self:start}}
 .sh-btn{text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%}.sh-btn:hover{border-color:var(--steel)}.sh-btn .sh-more{margin-top:auto;padding-top:14px;font-size:13px;font-weight:600;color:var(--red)}
-.modal .sh-ph{border-bottom:0;padding-bottom:0}.bio-sec{padding-top:16px;margin-top:16px;border-top:1px solid var(--line)}.bio-sec h3{margin:0 0 6px;font-size:17px}.bio-sec p{margin:0 0 8px;color:var(--ink)}
+.modal .sh-ph{border-bottom:0;padding-bottom:0}.li-chk{font-size:13px;color:var(--muted)!important;margin:4px 0 8px}.li-chk b{margin-right:4px}.li-chk.ok b{color:#1f7a4d}.li-chk span{color:var(--muted)}
+.bio-sec{padding-top:16px;margin-top:16px;border-top:1px solid var(--line)}.bio-sec h3{margin:0 0 6px;font-size:17px}.bio-sec p{margin:0 0 8px;color:var(--ink)}
 .rdrow .m{font-size:12px;color:var(--muted);margin-top:2px}.rdrow .e{font-size:13px;color:var(--muted);margin-top:4px}
 .inline-sel{padding:6px 8px;font-size:13px;width:100%}
 .overdue{color:var(--red);font-weight:700}
@@ -733,9 +734,9 @@ const PEOPLE=[
  {name:"Mike Thompson",title:"President",org:"SVT Fleet Solutions",grp:"internal",role:"Pilot sponsor. Approves commercial terms and agreements and is the escalation point with Amazon."},
  {name:"Lon Samford",title:"Director, Operations",org:"SVT Fleet Solutions",grp:"internal",role:"Operational readiness: technicians, shop hours, service levels, mobile units and parts."},
  {name:"Brooke Benkert",title:"Consulting Director, Business Development",org:"SVT Fleet Solutions",grp:"internal",role:"Launch readiness. Coordinates the pilot, Reach onboarding and the Amazon relationship."},
- {name:"Mark Gallison",title:"Director, Business Development",org:"SVT Fleet Solutions",grp:"internal",role:"Southern California business development. Supports site visits and the ONT42 / ONT43 relationship."},
+ {name:"Mark Gallison",title:"Director of Business Development & Partnerships",org:"SVT Fleet Solutions",grp:"internal",role:"Southern California business development. Supports site visits and the ONT42 / ONT43 relationship."},
  {name:"Scott Zeppenfeldt",title:"COO, Velocity",org:"VVG",grp:"partner",role:"Velocity leadership behind SVT's offer to Amazon. Offices at VTC Fontana, where Amazon wants the repair work done."},
- {name:"Jason Shearer",title:"VP of Maintenance, Velocity",org:"VVG",grp:"partner",role:"Velocity maintenance lead at VTC Fontana. Ready to expedite transmission repairs once SVT gives direction."},
+ {name:"Jason Shearer",title:"VP of Service Operations, Velocity",org:"VVG",grp:"partner",role:"Velocity maintenance lead at VTC Fontana. Ready to expedite transmission repairs once SVT gives direction."},
  {name:"Richard Barron",title:"VP Global IT",org:"VVG",grp:"partner",role:"IT review of the Reach agreement and future system integration."},
  {name:"Shane Matthews",title:"IT",org:"VVG",grp:"partner",role:"Future Reach integration with SVT's repair-order system. Not needed for launch."},
  {name:"Evan Christodoulides",title:"Pilot owner, Middle Mile",org:"Amazon",grp:"partner",role:"Owns the ONT42 / ONT43 pilot for Amazon and confirms scope, dates and success measures."},
@@ -745,10 +746,10 @@ const PEOPLE=[
  {name:"Steven Olivo",title:"SoCal AFP Fleet Asset Specialist",org:"Amazon",grp:"partner",role:"Site contact for ONT42 and ONT43 access and visits."},
  {name:"Aaliyah Rosas",title:"Fleet Asset Specialist",org:"Amazon",grp:"partner",role:"ONT42 APP yard contact."},
  {name:"Scotty Gathright",title:"ONT42 uptime",org:"Amazon",grp:"partner",role:"Tracks ONT42 tractor uptime and repair needs."},
- {name:"David Galanti",title:"West Region FAS",org:"Amazon",grp:"partner",role:"West Region fleet asset coverage."},
- {name:"Edmund Park",title:"Relay Garage",org:"Amazon",grp:"partner",role:"Connects Reach to Amazon's Relay Garage once location setup is shared."},
- {name:"Sidhant Mishra",title:"Onboarding",org:"Reach",grp:"partner",role:"Reach onboarding, location setup and training."},
- {name:"Kuldeep Rana",title:"Account setup",org:"Reach",grp:"partner",role:"Reach service agreement and SVT's service-provider account."}];
+ {name:"David Galanti",title:"Program Manager, Amazon fleet (West Region FAS)",org:"Amazon",grp:"partner",role:"West Region fleet asset coverage."},
+ {name:"Edmund Park",title:"Fleet Operations Specialist (Relay Garage)",org:"Amazon",grp:"partner",role:"Connects Reach to Amazon's Relay Garage once location setup is shared."},
+ {name:"Sidhant Mishra",title:"Manager of Customer Experience",org:"Reach",grp:"partner",role:"Reach onboarding, location setup and training."},
+ {name:"Kuldeep Rana",title:"Learning & Development",org:"Reach",grp:"partner",role:"Reach service agreement and SVT's service-provider account."}];
 // Bios: pilot notes from project emails and meetings; background from public professional sources (Dec 1, 2026).
 const BIOS={
 "Mike Thompson": {
@@ -770,12 +771,17 @@ const BIOS={
 "Visited ONT42 and ONT43 with Mark."
 ]
 ],
-"bio": "President of SVT Fleet Solutions, per his email signature. Leads SVT's pitch to become Amazon's primary service provider in Southern California, backed by Velocity's network.",
+"bio": "President of SVT Fleet Solutions, confirmed by his LinkedIn profile and email signature. Leads SVT's pitch to become Amazon's primary service provider in Southern California, backed by Velocity's network.",
 "src": [
 [
 "Email signature, Nov 24, 2026",
 ""
 ]
+],
+"li": [
+"President",
+"SVT Fleet Solutions",
+"Nov 12, 2026"
 ]
 },
 "Lon Samford": {
@@ -792,7 +798,8 @@ const BIOS={
 "Open",
 "Shop hours and user roles that Reach needs to set up the locations."
 ]
-]
+],
+"li": null
 },
 "Brooke Benkert": {
 "pilot": [
@@ -809,7 +816,12 @@ const BIOS={
 "Coordinates the launch checklist, Reach onboarding and the Amazon relationship."
 ]
 ],
-"bio": "Consulting Director, Business Development at SVT Fleet Solutions, per her email signature. Owns the Amazon relationship, Reach onboarding and the EcoVadis vendor assessment."
+"bio": "Consulting Director, Business Development at SVT Fleet Solutions, per her email signature. Owns the Amazon relationship, Reach onboarding and the EcoVadis vendor assessment.",
+"li": [
+"Senior Consultant, Growth & Operations",
+"SVT Fleet Solutions",
+"Nov 21, 2026"
+]
 },
 "Mark Gallison": {
 "pilot": [
@@ -822,7 +834,12 @@ const BIOS={
 "Asked Steven Olivo to reconnect him with the ONT43 staff about 7 transmission-down tractors."
 ]
 ],
-"bio": "Director of Business Development at SVT Fleet Solutions, based in Southern California (Corona), per his email signature."
+"bio": "Director of Business Development & Partnerships at SVT Fleet Solutions, per his LinkedIn profile. Based in Southern California (Corona).",
+"li": [
+"Director of Business Development & Partnerships",
+"SVT Fleet Solutions",
+"Nov 4, 2026"
+]
 },
 "Richard Barron": {
 "pilot": [
@@ -834,7 +851,8 @@ const BIOS={
 "Nov 16",
 "Forwarding Reach's API and MCP docs to Shane for the future integration."
 ]
-]
+],
+"li": null
 },
 "Shane Matthews": {
 "pilot": [
@@ -842,7 +860,8 @@ const BIOS={
 "Later",
 "Builds the Reach link to SVT's repair-order system after the pilot runs on the Reach screens."
 ]
-]
+],
+"li": null
 },
 "Evan Christodoulides": {
 "pilot": [
@@ -859,7 +878,8 @@ const BIOS={
 "Added ONT43 to the visit and the possible pilot. Focused on reducing repair time (MTTR)."
 ]
 ],
-"tips": "Moves fast and measures repair time. On Nov 23 he wrote that he did not want a meeting to hold up the first units, so lead with dates, capacity and turnaround."
+"tips": "Moves fast and measures repair time. On Nov 23 he wrote that he did not want a meeting to hold up the first units, so lead with dates, capacity and turnaround.",
+"li": null
 },
 "Phil Hines": {
 "pilot": [
@@ -872,7 +892,8 @@ const BIOS={
 "Joined the call with Evan. Described as practical and KPI-driven; Mike hopes he will join the Fontana meeting."
 ]
 ],
-"tips": "Meeting-reported (Nov 20): practical and KPI-driven, and the SVT team knows him from Packard. Bring numbers."
+"tips": "Meeting-reported (Nov 20): practical and KPI-driven, and the SVT team knows him from Packard. Bring numbers.",
+"li": null
 },
 "Steven Olivo": {
 "pilot": [
@@ -880,7 +901,8 @@ const BIOS={
 "Nov 17",
 "Hosted the ONT42 and ONT43 site visit and sent both addresses."
 ]
-]
+],
+"li": null
 },
 "Edmund Park": {
 "pilot": [
@@ -888,7 +910,13 @@ const BIOS={
 "Open",
 "Switches SVT's Reach account from fleet to service once the agreement is signed, then finishes the Relay Garage connection (2 to 3 business days)."
 ]
-]
+],
+"li": [
+"Fleet Operations Specialist",
+"Amazon",
+"Oct 19, 2026"
+],
+"bio": "Fleet Operations Specialist at Amazon, per his LinkedIn profile. Handles the Relay Garage side of SVT's setup."
 },
 "Sidhant Mishra": {
 "pilot": [
@@ -897,12 +925,17 @@ const BIOS={
 "Led the Reach intro call and shared the API docs. Unlimited training sessions are included."
 ]
 ],
-"bio": "Reach onboarding lead. Reach is a fleet maintenance platform with web and mobile apps covering repair requests, technician dispatch and invoicing.",
+"bio": "Manager of Customer Experience at REACH (Vantage Solutions), per his LinkedIn profile. Reach is a fleet maintenance platform with web and mobile apps covering repair requests, technician dispatch and invoicing.",
 "src": [
 [
 "reach24.net",
 "https://reach24.net/"
 ]
+],
+"li": [
+"Manager of Customer Experience",
+"REACH | Vantage Solutions",
+"Nov 20, 2026"
 ]
 },
 "Kuldeep Rana": {
@@ -916,12 +949,17 @@ const BIOS={
 "Sent the agreement via DocHub and is creating SVT's new service-provider account."
 ]
 ],
-"bio": "Works with the Reach sales team (sales@reach24.net). Reach is a fleet maintenance platform with web and mobile apps covering repair requests, technician dispatch and invoicing.",
+"bio": "Listed on LinkedIn in Learning & Development at REACH (Vantage Solutions). Has handled SVT's agreement and account setup by email, often from the Reach sales inbox. Reach's CEO, Paul Burgoyne, and SVP of Strategic Solutions, Kevin Clarke, are also copied on the thread.",
 "src": [
 [
 "reach24.net",
 "https://reach24.net/"
 ]
+],
+"li": [
+"Learning & Development",
+"REACH | Vantage Solutions",
+"Nov 19, 2026"
 ]
 },
 "Daniel Padilla": {
@@ -930,7 +968,8 @@ const BIOS={
 "Nov 23",
 "Added by Evan to coordinate the first ONT43 units."
 ]
-]
+],
+"li": null
 },
 "Leonardo Ruiz": {
 "pilot": [
@@ -938,10 +977,11 @@ const BIOS={
 "Nov 23",
 "Added by Evan to coordinate the first ONT43 units."
 ]
-]
+],
+"li": null
 },
 "Scott Zeppenfeldt": {
-"bio": "Chief Operating Officer of Velocity. Quoted in Velocity's press release on New West Truck Centres joining Velocity, which grew its Western Canada network to 24 locations.",
+"bio": "Chief Operating Officer of Velocity Vehicle Group, confirmed by his LinkedIn profile. Quoted in Velocity's press release on New West Truck Centres joining Velocity, which grew its Western Canada network to 24 locations.",
 "src": [
 [
 "The Trucker",
@@ -957,6 +997,11 @@ const BIOS={
 "Nov 24",
 "Mike is aiming the in-person Amazon meeting for Dec 3 or 4, when Scott Z is available."
 ]
+],
+"li": [
+"Chief Operating Officer",
+"Velocity Vehicle Group",
+"Nov 20, 2026"
 ]
 },
 "Jason Shearer": {
@@ -965,16 +1010,33 @@ const BIOS={
 "Nov 17",
 "Met Mike and Mark at VTC Fontana. Aware of the need for expedited transmission repairs and waiting on SVT's direction."
 ]
-]
+],
+"li": [
+"Vice President of Service Operations",
+"Velocity Vehicle Group",
+"Nov 10, 2026"
+],
+"bio": "Vice President of Service Operations at Velocity Vehicle Group, per his LinkedIn profile. Mike's Nov 17 email called him VP of Maintenance for all of Velocity."
 },
 "David Galanti": {
-"bio": "Listed on theorg.com as a Program Manager at Amazon overseeing fleet maintenance across several states. Not yet confirmed directly.",
+"bio": "Program Manager at Amazon, confirmed by his LinkedIn profile. theorg.com describes the role as overseeing fleet maintenance across several states.",
 "src": [
 [
 "theorg.com",
 "https://theorg.com/org/amazon/org-chart/david-galanti"
 ]
+],
+"li": [
+"Program Manager",
+"Amazon",
+"Oct 31, 2026"
 ]
+},
+"Aaliyah Rosas": {
+"li": null
+},
+"Scotty Gathright": {
+"li": null
 }
 };
 const initials=n=>n.split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase();
@@ -983,9 +1045,9 @@ function openPerson(i){const p=PEOPLE[i];if(!p)return;const B=(typeof BIOS!=="un
   $("#drawer-root").innerHTML=`<div class="overlay" data-close-scrim><div class="modal" role="dialog" aria-modal="true" aria-labelledby="pp-h"><div class="between"><span class="eyebrow">${esc(p.org)}</span><button type="button" data-close aria-label="Close">✕</button></div>
   <div class="sh-ph" style="margin-top:10px"><div class="sh-av">${initials(p.name)}</div><div><h2 id="pp-h" style="margin:0">${esc(p.name)}</h2><p class="sh-title" style="margin:4px 0 0">${esc(p.title)}</p></div></div>
   <div class="bio-sec"><h3>On this pilot</h3><p>${esc(p.role)}</p>${(B.pilot||[]).length?`<ol class="nt">${B.pilot.map(([d,t])=>`<li><span class="nt-d">${esc(d)}</span><span class="nt-t">${esc(t)}</span></li>`).join("")}</ol>`:""}</div>
-  <div class="bio-sec"><h3>Background</h3><p>${esc(B.bio||"No public profile confirmed yet. Add one after the next meeting, or ask Brooke.")}</p>${(B.src||[]).length?`<p class="sourceNote">Sources: ${B.src.map(([l,u])=>u?`<a class="link" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`:esc(l)).join(" · ")}</p>`:""}</div>
+  <div class="bio-sec"><h3>Background</h3><p>${esc(B.bio||"No public profile confirmed yet. Add one after the next meeting, or ask Brooke.")}</p>${B.li!==undefined?`<p class="li-chk ${B.li?"ok":""}">${B.li?`<b>✓ LinkedIn</b> ${esc(B.li[0])}, ${esc(B.li[1])} <span>· profile updated ${esc(B.li[2])}</span>`:`<b>LinkedIn</b> No matching profile found (checked Dec 1, 2026)`}</p>`:""}${(B.src||[]).length?`<p class="sourceNote">Sources: ${B.src.map(([l,u])=>u?`<a class="link" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`:esc(l)).join(" · ")}</p>`:""}</div>
   ${B.tips?`<div class="bio-sec"><h3>Working with ${esc(p.name.split(" ")[0])}</h3><p>${esc(B.tips)}</p></div>`:""}
-  <p class="sourceNote" style="margin-top:18px">Internal to SVT and VVG. Pilot notes come from the project's emails and meetings; background comes from public professional sources.</p></div></div>`;
+  <p class="sourceNote" style="margin-top:18px">Internal to SVT and VVG. Pilot notes come from the project's emails and meetings; background comes from public professional sources; LinkedIn titles checked through Apollo on Dec 1, 2026.</p></div></div>`;
   setTimeout(()=>{const c=$("#drawer-root [data-close]");c&&c.focus()},0)}
 function vTeam(){
   const grid=g=>`<div class="sh-grid">${PEOPLE.filter(x=>x.grp===g).map(personCard).join("")}</div>`;
