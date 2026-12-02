@@ -9,6 +9,12 @@ Anything Brooke changes on the SVT Team dashboard (src/pilot.html) must also be 
 - Before publishing a page, merge any newer live version (another session may have changed it), and port those changes back into src/.
 - Tell Brooke which dashboards changed and anything deliberately left off the Amazon View.
 
+## Links in emails (Brooke, Dec 2, 2026)
+Never put a link that needs a sign-in in an email to Mike, Lon, Mark, VVG or Amazon. Use only the no-login GitHub Pages copies:
+- SVT Team: https://mrsbrb.github.io/SVT_Amazon_Business_Development/team/ (add #overview, #board, #sites, #updates, #ecovadis or #report to jump to a section)
+- Amazon View: https://mrsbrb.github.io/SVT_Amazon_Business_Development/amazon/
+The claude.ai artifact links are for Brooke only.
+
 ## Artifact URLs
 - SVT Team (ONT Pilot · SVT Team View): https://claude.ai/artifact/57pZLpxJVW2gb8xTgxj77H → pilot/ont42-pilot-launch.html
 - Amazon View: https://claude.ai/artifact/FVQgNvfAAnkuC6uZiwc668 → amazon/ont-pilot-amazon-status.html
