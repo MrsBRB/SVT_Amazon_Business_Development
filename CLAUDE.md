@@ -11,7 +11,7 @@ Anything Brooke changes on the SVT Team dashboard (src/pilot.html) must also be 
 
 ## Links in emails (Brooke, Dec 2, 2026)
 Never put a link that needs a sign-in in an email to Mike, Lon, Mark, VVG or Amazon. Use only the no-login GitHub Pages copies:
-- SVT Team: https://mrsbrb.github.io/SVT_Amazon_Business_Development/team/ (add #overview, #board, #sites, #updates, #ecovadis or #report to jump to a section)
+- SVT Team: https://mrsbrb.github.io/SVT_Amazon_Business_Development/team/ (add #overview, #board, #sites, #ecovadis or #report to jump to a section; #updates still works and lands on the Overview updates panel)
 - Amazon View: https://mrsbrb.github.io/SVT_Amazon_Business_Development/amazon/
 The claude.ai artifact links are for Brooke only.
 

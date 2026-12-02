@@ -53,6 +53,8 @@
 .sh-profile{margin-top:24px}.sh-ph{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}.sh-ph h2{font-size:28px}
 .sh-sec{padding-top:18px}.sh-sec h3{font-size:20px;margin:0}.sh-form{display:grid;gap:4px;margin-top:12px}.sh-form label{font-weight:600;font-size:13px;display:grid;gap:6px;margin:6px 0}.sh-form .primary{justify-self:start;margin-top:8px}
 .del-btn{background:none;border:1px solid var(--red);color:var(--red);font-weight:600;border-radius:4px;padding:11px 16px}.del-btn:hover{background:var(--red);color:#fff}
+.up-row{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.up-row label{flex:1;min-width:240px;font-size:13px;font-weight:600;display:grid;gap:6px}
+.up-item{display:inline-block;margin:6px 0 0 8px;background:var(--chip);color:var(--chip-ink);border:0;border-radius:4px;padding:3px 8px;font-size:12px;font-weight:600;max-width:100%;text-align:left}.up-item:hover{text-decoration:underline}
 .upform{display:grid;gap:10px}.upform .row{display:flex;gap:12px;justify-content:flex-end}
 @media(max-width:700px){.rdrow{grid-template-columns:1fr}.kv{grid-template-columns:1fr}}
 </style>
@@ -92,7 +94,7 @@ const STAT=["Not started","In progress","Waiting","Blocked","Ready"];
 const SITES=["ONT42 to ONT45","ONT42 + ONT43","ONT42","ONT43","ONT44","ONT45"];
 const FIELDS=[["item","Item","text",true],["area","Area","select",false,AREAS],["status","Status","select",false,STAT],["gate","Blocks go-live?","select",false,["Gate","Nice to have"]],
   ["site","Site","select",false,SITES],["owner","Owner","text"],["due","Due","date"],["evidence","Evidence / where it stands","textarea"],["order","Order","number"]];
-const TABS=[["Team","◉","team"],["Overview","◫","overview"],["Launch Checklist","☑","checklist"],["Sites & Readiness","◎","sites"],["Weekly Standup","◷","standup"],["Updates","≡","updates"],["EcoVadis","✓","ecovadis"],["Progress Report","▤","report"]];
+const TABS=[["Team","◉","team"],["Overview","◫","overview"],["Launch Checklist","☑","checklist"],["Sites & Readiness","◎","sites"],["Weekly Standup","◷","standup"],["EcoVadis","✓","ecovadis"],["Progress Report","▤","report"]];
 const LOGO_SRC="data:image/png;base64,__LOGO__";
 const S={readiness:[],updates:[],notes:[],ecovadis:[],ecows:[]};
 let db=null,user=null,canWrite=false,ready=false,viewerName="",tab="overview",rdFilter="open";
@@ -158,14 +160,12 @@ function launchPath(){return SVTLaunchPath.renderReadiness(gates())}
 function vOverview(){
   const g=gates(),done=g.filter(r=>r.status==="Ready").length,all=S.readiness;
   const next=items().filter(r=>r.status!=="Ready"&&isGate(r)).sort((a,b)=>(a.due?0:1)-(b.due?0:1)||String(a.due).localeCompare(String(b.due))).slice(0,3);
-  const latest=S.updates.slice().sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,5);
   return `<div class="hero sp-hero"><div class="sp-top"><div><span class="eyebrow">All sites</span><h2>Before Launch</h2></div><div class="heroTags" style="margin-top:0"><span>Go-live: ${GO_LIVE?esc(fmtD(GO_LIVE))+" · unconfirmed":"TBD"}</span>${GO_LIVE?`<span>${days(GO_LIVE)>=0?days(GO_LIVE)+" days to go":"Target passed"}</span>`:""}</div></div>${ready?launchPath():'<p class="lp-hint">Loading the launch gates…</p>'}</div>
   <div class="stats"><article><span>Open launch gates</span><strong>${ready?g.length-done:"—"}</strong><small>Must be Ready before go-live</small></article><article><span>Waiting on others</span><strong>${ready?all.filter(r=>r.status==="Waiting").length:"—"}</strong><small>Team and partner dependencies</small></article><article><span>In progress</span><strong>${ready?all.filter(r=>r.status==="In progress").length:"—"}</strong><small>Active items</small></article><article><span>Blocked</span><strong>${ready?all.filter(r=>r.status==="Blocked").length:"—"}</strong><small>Resolve before proceeding</small></article></div>
   <div class="alert"><b>Go-live date: TBD</b><p>The date will be set once SVT confirms the operating model with Amazon (VTC Fontana) and the Reach setup is complete. Amazon needs 2–3 business days after Reach sends the setup details, so the Reach signature and location details (hours, users, roles) come first.</p></div>
   <div class="sectionhead"><h2>Next Team Actions</h2><button class="link" data-tab="board">View board →</button></div>
   <div class="cards">${next.map(card).join("")||'<div class="empty">No open launch gates.</div>'}</div>
-  <div class="twocol"><article class="panel"><h2>Launch Path</h2><div class="track"><b>Reach onboarding</b><p>Sign the agreement, activate the service-provider account, set up locations and users, complete web and mobile training.</p></div><div class="track"><b>Amazon connection</b><p>Reach sends setup details to Edmund Park. Amazon connects Relay Garage (2–3 business days); the team validates the service-event flow.</p></div><div class="track"><b>Site and service readiness</b><p>Work area, Avetta coverage, technicians, hours, mobile units, parts, invoicing and pre-authorization.</p></div></article>
-  <article class="panel"><h2>Latest Updates</h2>${latest.length?latest.map(u=>`<div class="activity"><p style="color:var(--ink)">${esc(u.text)}</p><small>${esc(u.byName||"Team member")} · ${esc(u.date||fmtAt(u.at))}</small></div>`).join(""):"<p>No updates yet.</p>"}</article></div>`;
+  ${teamUpdates()}`;
 }
 
 function vChecklist(){
@@ -308,7 +308,8 @@ function siteRollup(code){
   <div style="margin-top:14px">${ready?SVTSiteProgress.render({doneWord:"ready",segs:SP_SEG,rows:[{code,role:row[1],items:its,isGate,shared:S.readiness.filter(r=>r.site==="ONT42 to ONT45"||(/^ONT4[23]$/.test(code)&&r.site==="ONT42 + ONT43")).length}]}):'<p class="sp-sub">Loading…</p>'}</div>
   <h3 style="margin:18px 0 4px">Open Items (${open.length})${done?` <small style="font-weight:400;color:var(--muted)">· ${done} ready</small>`:""}</h3>
   ${open.length?open.map(r=>`<div class="rdrow"><div><span class="status ${stCls(r.status)}">${esc(r.status)}</span></div><div style="min-width:0"><button class="t" data-open="${esc(r.id)}">${esc(r.item)}</button>${isGate(r)?' <span class="gate">GATE</span>':""}<div class="m">${esc(r.site)}${r.owner?" · "+esc(r.owner):""}${r.due?" · due "+esc(fmtD(r.due)):""}</div></div></div>`).join(""):'<p class="empty">Nothing open for this site.</p>'}
-  <p class="sourceNote" style="margin-top:10px">Shared items (Reach, Relay Garage, contracts) count toward every site they cover.</p></article>`;
+  <p class="sourceNote" style="margin-top:10px">Shared items (Reach, Relay Garage, contracts) count toward every site they cover.</p>
+  <h3 style="margin:18px 0 4px">Recent Updates</h3>${upFeed(upSort().filter(u=>its.some(r=>r.id===u.itemId)||new RegExp("\\b"+code+"\\b").test(u.text||"")).slice(0,5))||'<p class="sourceNote">No updates for this site yet.</p>'}</article>`;
 }
 function vSites(){
   const c=SITE_SEL,I=SITE_INFO[c];
@@ -328,10 +329,17 @@ function vStandup(){
   <article class="panel"><h3>Commitments Read-Back</h3><p>One owner and one date per next step. Close items only with evidence. Keep the future Excede integration separate from launch prerequisites.</p></article>`;
 }
 
-function vUpdates(){
-  const ups=S.updates.slice().sort((a,b)=>String(b.at).localeCompare(String(a.at)));
-  return `${canWrite?`<article class="panel"><form class="upform" id="up-form"><label for="up-text" style="font-weight:600;font-size:13px">Post an update for the team</label><textarea id="up-text" placeholder="e.g. Site visit done. ONT42 work area agreed by the fence line."></textarea><div class="row"><button class="primary" type="submit">Post update</button></div></form></article>`:""}
-  ${ups.length?ups.map(u=>`<article class="panel activity"><p style="color:var(--ink);margin-top:0">${esc(u.text)}</p><small>${esc(u.byName||"Team member")} · ${esc(u.date||"")} ${u.at?"· "+esc(fmtAt(u.at)):""}</small></article>`).join(""):'<article class="panel"><p>No updates yet.</p></article>'}`;
+// Team updates: posted from the Overview. An update tied to a checklist item is also added to that item's notes and shows on its site page.
+const upSort=()=>S.updates.slice().sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+function upFeed(list){return list.map(u=>{const r=u.itemId&&S.readiness.find(x=>x.id===u.itemId);
+  return `<div class="activity"><p style="color:var(--ink)">${esc(u.text)}</p><small>${esc(u.byName||"Team member")} · ${esc(u.at?fmtAt(u.at):u.date||"")}</small>${r?`<button type="button" class="up-item" data-open="${esc(r.id)}">${esc(r.item)}</button>`:""}</div>`}).join("")}
+function teamUpdates(){
+  const ups=upSort(),opts=S.readiness.slice().sort((a,b)=>(a.status==="Ready")-(b.status==="Ready")||(+a.order||0)-(+b.order||0));
+  return `<article class="panel" id="team-updates" style="margin-top:22px"><div class="between"><h2 style="margin:0">Team Updates</h2><small>${ups.length} posted</small></div>
+  ${canWrite&&db?`<form class="upform" id="up-form" style="margin-top:12px"><textarea id="up-text" aria-label="Post an update for the team" placeholder="Post an update for the team. e.g. Site visit done. ONT42 work area agreed by the fence line."></textarea>
+  <div class="up-row"><label>Related checklist item (optional)<select id="up-item"><option value="">None</option>${opts.map(r=>`<option value="${esc(r.id)}">${r.status==="Ready"?"✓ ":""}${esc(r.item)}</option>`).join("")}</select></label><button class="primary" type="submit">Post Update</button></div>
+  <p class="sourceNote" style="margin:0">Pick a related item and the update is also added to that item's notes and its site page.</p></form>`:""}
+  ${ups.length?upFeed(ups.slice(0,5))+(ups.length>5?`<details class="nt-more"><summary>Show ${ups.length-5} older update${ups.length-5===1?"":"s"}</summary>${upFeed(ups.slice(5))}</details>`:""):"<p>No updates yet.</p>"}</article>`;
 }
 
 const PEOPLE=[
@@ -574,9 +582,9 @@ function render(){
   $("#view-title").textContent=tab==="overview"?"SVT Team View":TABS.find(x=>x[2]===tab)[0];
   $("#add").hidden=!(db&&canWrite)||!["overview","checklist"].includes(tab);
   const focusQ=document.activeElement&&document.activeElement.id==="q",pos=focusQ?document.activeElement.selectionStart:0;
-  const draft=$("#up-text")?$("#up-text").value:"";
-  $("#view").innerHTML={overview:vOverview,checklist:vChecklist,sites:vSites,standup:vStandup,updates:vUpdates,team:vTeam,ecovadis:vEco,report:vReport}[tab]();
-  if(draft&&$("#up-text"))$("#up-text").value=draft;
+  const draft=$("#up-text")?$("#up-text").value:"",draftItem=$("#up-item")?$("#up-item").value:"";
+  $("#view").innerHTML={overview:vOverview,checklist:vChecklist,sites:vSites,standup:vStandup,team:vTeam,ecovadis:vEco,report:vReport}[tab]();
+  if(draft&&$("#up-text"))$("#up-text").value=draft;if(draftItem&&$("#up-item"))$("#up-item").value=draftItem;
   if(focusQ){const q=$("#q");if(q){q.focus();q.setSelectionRange(pos,pos)}}
   if(tab==="report")SVTReport.render($("#rp-stage"),reportCfg());
 }
@@ -625,7 +633,7 @@ function openDrawer(id,preset){
         const out={};mine.forEach(k=>out[k]=body[k]);if(mine.length){out.updatedAt=now;out.updatedBy=viewerName||"";await SVTLive.saving(db.doc("readiness/"+rec.id).update(out))}}
       else{body.updatedAt=now;body.updatedBy=viewerName||"";await SVTLive.saving(db.collection("readiness").doc().set(body))}
       const note=(fd.get("note")||"").toString().trim();
-      if(note){const uid=user?await user.id():null;await db.collection("updates").doc().set({text:`${body.item}: ${note}`,at:now,date:now.slice(0,10),by:uid||"",byName:viewerName||""})}
+      if(note){const uid=user?await user.id():null;await db.collection("updates").doc().set({text:`${body.item}: ${note}`,at:now,date:now.slice(0,10),by:uid||"",byName:viewerName||"",...(rec?{itemId:rec.id}:{})})}
       closeDrawer();toast(rec?"Saved":"Added");
     }catch(x){btn.disabled=false;err.hidden=false;if(x&&x.code==="invalid_argument"){canWrite=false;render();err.innerHTML="<b>View only</b><p>You can view this page but not change it.</p>"}else err.innerHTML=`<b>Couldn't save</b><p>${esc((x&&x.message)||"Try again in a moment.")}</p>`}
   });
@@ -672,9 +680,13 @@ document.addEventListener("change",async e=>{
   if(i&&db){try{await SVTLive.saving(db.doc("readiness/"+i.dataset.inline).update({status:i.value,blockedBy:"",resumeStatus:"",updatedAt:new Date().toISOString(),updatedBy:viewerName||""}));toast("Updated")}catch(x){toast(x&&x.code==="invalid_argument"?"You can view this page but not change it":"Couldn't save. Try again.")}}
 });
 document.addEventListener("submit",async e=>{if(e.target.id!=="up-form")return;e.preventDefault();const t=$("#up-text").value.trim();if(!t||!db)return;
-  try{const uid=user?await user.id():null,now=new Date().toISOString();await db.collection("updates").doc().set({text:t,at:now,date:now.slice(0,10),by:uid||"",byName:viewerName||""});$("#up-text").value="";toast("Posted")}catch(x){toast("Couldn't post. Try again.")}});
+  try{const uid=user?await user.id():null,now=new Date().toISOString(),iid=($("#up-item")||{}).value||"";
+    await db.collection("updates").doc().set({text:t,at:now,date:now.slice(0,10),by:uid||"",byName:viewerName||"",...(iid?{itemId:iid}:{})});
+    if(iid){const g=await db.doc("readiness/"+iid).get(),c=g.exists?g.data():null;if(c){const add=(viewerName?viewerName.split(" ")[0]+": ":"")+t.replace(/\s+/g," ");
+      await db.doc("readiness/"+iid).update({evidence:((c.evidence||"").trim()+" "+todayLabel()+": "+add+(/[.!?]$/.test(add)?"":".")).trim(),updatedAt:now,updatedBy:viewerName||""})}}
+    $("#up-text").value="";if($("#up-item"))$("#up-item").value="";toast(iid?"Posted and added to the item's notes":"Posted")}catch(x){toast("Couldn't post. Try again.")}});
 
-const h=(location.hash||"").slice(1);if(h==="board"){tab="checklist";F.layout="board"}else if(TABS.some(x=>x[2]===h))tab=h;
+const h=(location.hash||"").slice(1);if(h==="board"){tab="checklist";F.layout="board"}else if(h==="updates"){tab="overview";setTimeout(()=>{const e=$("#team-updates");e&&e.scrollIntoView()},900)}else if(TABS.some(x=>x[2]===h))tab=h;
 render();
 (async()=>{try{
   user=await window.claude?.use?.("user");db=await window.claude?.use?.("db");

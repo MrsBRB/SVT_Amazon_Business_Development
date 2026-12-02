@@ -224,6 +224,8 @@ nav .navsep{border-top:1px solid #5b6b7f;margin:14px 10px}
 .rp p{margin:0;color:inherit;line-height:1.4}
 
 .del-btn{background:none;border:1px solid var(--red);color:var(--red);font-weight:600;border-radius:4px;padding:11px 16px}.del-btn:hover{background:var(--red);color:#fff}
+.upform{display:grid;gap:10px}.upform textarea{min-height:90px}.up-row{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.up-row label{flex:1;min-width:240px;font-size:13px;font-weight:600;display:grid;gap:6px}
+.up-item{display:inline-block;margin:6px 0 0 8px;background:var(--chip);color:var(--chip-ink);border:0;border-radius:4px;padding:3px 8px;font-size:12px;font-weight:600;max-width:100%;text-align:left}.up-item:hover{text-decoration:underline}
 .kv{display:grid;grid-template-columns:120px 1fr;gap:8px 14px;font-size:14px;margin:12px 0 0}.kv dt{color:var(--muted);font-weight:600}.kv dd{margin:0;min-width:0}
 @media(max-width:700px){.kv{grid-template-columns:1fr}}
 </style>
@@ -600,7 +602,7 @@ const DEMAND={"ONT42":{"records":108,"units":49,"categories":[["Transmission",37
 const STREAMS=["Launch readiness","Pilot performance","Reach onboarding","Service readiness","Site readiness","Technology readiness"];
 const STATUSES=["Not started","In progress","Awaiting response","Awaiting confirmation","Blocked","Done"];
 const SITES=["Project-wide","Both sites","ONT42","ONT43"];
-const TABS=[["Overview","◫","overview"],["Action Board","▦","board"],["Sites & Readiness","◎","sites"],["Weekly Standup","◷","standup"],["Updates","≡","updates"],["Progress Report","▤","report"]];
+const TABS=[["Overview","◫","overview"],["Action Board","▦","board"],["Sites & Readiness","◎","sites"],["Weekly Standup","◷","standup"],["Progress Report","▤","report"]];
 const S={tasks:[],activity:[],meta:[]};
 let db=null,user=null,canWrite=false,ready=false,viewerName="";
 const F={q:"",stream:"All workstreams",site:"All sites",status:"All statuses",owner:"All owners",view:"Board"};
@@ -641,7 +643,6 @@ function launchPath(){
 }
 function vOverview(){
   const g=gates(),done=g.filter(t=>t.status==="Done").length,m=meta();
-  const latest=S.activity.slice().sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,5);
   const next=tasksSorted().filter(t=>t.status!=="Done"&&t.gate).sort((a,b)=>(a.priority==="High"?0:1)-(b.priority==="High"?0:1)).slice(0,3);
   const gl=m.goLive?(m.goLiveLabel||fmtDue(m.goLive).replace(/, \d{4}$/,"")):"TBD";
   return `<div class="hero sp-hero"><div class="sp-top"><div><span class="eyebrow">All sites</span><h2>Before Launch</h2></div><div class="heroTags" style="margin-top:0"><span>Go-live: ${esc(gl)}${m.goLive?" · "+(m.goLiveConfirmed?"confirmed":"unconfirmed"):""}</span></div></div>${ready?launchPath():'<p class="lp-hint">Loading the launch gates…</p>'}</div>
@@ -649,8 +650,7 @@ function vOverview(){
   <div class="alert"><b>Confirm the launch commitment</b><p>${esc(m.commitmentNote||"Go-live is proposed for after Thanksgiving. Validate Reach onboarding/training and the 2–3 business day Amazon connection lead time before confirming the date.")}</p></div>
   <div class="sectionhead"><h2>Next Actions</h2><button class="link" data-tab="board">View all →</button></div>
   <div class="cards">${next.map(card).join("")||`<div class="empty">No open launch gates.</div>`}</div>
-  <div class="twocol"><article class="panel"><h2>Launch Path</h2><div class="track"><b>Reach onboarding</b><p>Activate service-provider account, set up locations and users, complete web and mobile training.</p></div><div class="track"><b>Amazon connection</b><p>Reach sends setup details to Edmund Park. Amazon connects Relay Garage; team validates service-event flow and acceptance criteria.</p></div></article>
-  <article class="panel"><h2>Latest Updates</h2>${latest.length?latest.map(a=>`<div class="activity"><b>${esc(a.title)}</b><p>${esc(a.note)}</p><small>${esc(a.actor||"Project team member")} · ${esc(fmtAt(a.at))}</small></div>`).join(""):`<p>No team updates recorded yet. Open an action to post progress or confirmation.</p>`}</article></div>`;
+  ${teamUpdates()}`;
 }
 
 function vBoard(){
@@ -680,7 +680,8 @@ function vSites(){
   <div style="margin-top:14px">${ready?SVTSiteProgress.render({doneWord:"done",segs:AM_SEG,rows:[{code:c,role:row[1],items:its,isGate:t=>!!t.gate,shared:its.filter(t=>AM_SHARED.includes(t.site)).length}]}):'<p class="sp-sub">Loading…</p>'}</div>
   <h3 style="margin:18px 0 4px">Open Items (${open.length})</h3>
   <div class="checklist">${open.map(t=>`<button data-open="${esc(t.id)}"><span>□ ${esc(t.title)}${t.gate?' <small>· launch gate</small>':""}</span><span class="status ${stCls(t.status)}">${esc(t.status)}</span></button>`).join("")||'<p class="empty">Nothing open for this site.</p>'}</div>
-  <p class="sourceNote" style="margin-top:10px">Pilot-wide tasks (Reach, Relay Garage, agreements) count toward every site they cover.</p></article>
+  <p class="sourceNote" style="margin-top:10px">Pilot-wide tasks (Reach, Relay Garage, agreements) count toward every site they cover.</p>
+  <h3 style="margin:18px 0 4px">Recent Updates</h3>${upFeed(actSort().filter(a=>its.some(t=>t.id===a.taskId)||new RegExp("\\b"+c+"\\b").test(a.note||"")).slice(0,5))||'<p class="sourceNote">No updates for this site yet.</p>'}</article>
   ${c==="ONT42"||c==="ONT43"?siteDemand(c):""}`;
 }
 
@@ -721,19 +722,37 @@ function reportCfg(){
     confidential:"Prepared for Amazon Middle Mile",footNote:"Shared pilot status from SVT Fleet Solutions",source:"Source: Amazon pilot view, live records"};
 }
 function vReport(){return `<div class="rp-tools"><button class="primary" id="rp-dl">Download PDF</button><button id="rp-print">Print</button><span class="note">One page, US Letter. Built from the live records in this view.</span></div><div class="rp-stage" id="rp-stage"></div>`}
-function vUpdates(){
-  const a=S.activity.slice().sort((x,y)=>String(y.at).localeCompare(String(x.at)));
-  return `<div class="alert"><b>Amazon pilot view updates</b><p>Only post information suitable for this audience. Statuses are meeting-reported or team-entered until supporting confirmation is recorded. Do not paste credentials, gate codes, private correspondence or contract terms.</p></div>${a.length?a.map(x=>`<article class="panel activity"><b>${esc(x.title)}${x.status?" · "+esc(x.status):""}</b><p>${esc(x.note)}</p><small>${esc(x.actor||"Project team member")} · ${esc(fmtAt(x.at))}</small></article>`).join(""):`<article class="panel"><p>No updates posted yet.</p></article>`}`;
+// Updates: posted from the Overview. An update tied to an action is also added to that action's comments and shows on its site page.
+const actSort=()=>S.activity.filter(a=>!/^Automatic/.test(a.actor||"")&&!/^(Action details updated|Action added|Status updated)/.test(a.note||"")).sort((x,y)=>String(y.at).localeCompare(String(x.at)));
+function upFeed(list){return list.map(a=>{const t=a.taskId&&S.tasks.find(x=>x.id===a.taskId);
+  return `<div class="activity"><p style="color:var(--ink);margin-top:0">${esc(a.note)}</p><small>${esc(a.actor||"Project team member")} · ${esc(fmtAt(a.at))}${a.status&&t?" · "+esc(a.status):""}</small>${t?`<button type="button" class="up-item" data-open="${esc(t.id)}">${esc(t.title)}</button>`:""}</div>`}).join("")}
+function teamUpdates(){
+  const a=actSort(),opts=tasksSorted().slice().sort((x,y)=>(x.status==="Done")-(y.status==="Done"));
+  return `<article class="panel" id="team-updates" style="margin-top:22px"><div class="between"><h2 style="margin:0">Pilot Updates</h2><small>${a.length} posted</small></div>
+  ${canWrite&&db?`<form class="upform" id="up-form" style="margin-top:12px"><textarea id="up-text" aria-label="Post a pilot update" placeholder="Post an update for the pilot team. Keep it suitable for everyone with access: no credentials, gate codes or contract terms."></textarea>
+  <div class="up-row"><label>Related action (optional)<select id="up-item"><option value="">None</option>${opts.map(t=>`<option value="${esc(t.id)}">${t.status==="Done"?"✓ ":""}${esc(t.title)}</option>`).join("")}</select></label><button class="primary" type="submit">Post Update</button></div>
+  <p class="sourceNote" style="margin:0">Pick a related action and the update is also added to that action and its site page.</p></form>`:""}
+  ${a.length?upFeed(a.slice(0,5))+(a.length>5?`<details class="nt-more"><summary>Show ${a.length-5} older update${a.length-5===1?"":"s"}</summary>${upFeed(a.slice(5))}</details>`:""):"<p>No updates yet.</p>"}</article>`;
 }
+document.addEventListener("submit",async ev=>{if(ev.target.id!=="up-form")return;ev.preventDefault();const txt=$("#up-text").value.trim();if(!txt||!db||!canWrite)return;
+  const iid=($("#up-item")||{}).value||"",now=new Date().toISOString(),actor=viewerName||"Project team member",btn=ev.target.querySelector("button[type=submit]");btn.disabled=true;
+  try{let title="Pilot update",status="";
+    if(iid){const g=await db.doc("tasks/"+iid).get(),c=g.exists?g.data():null;if(c){title=c.title;status=c.status||"";
+      await db.doc("tasks/"+iid).update({comments:[...(c.comments||[]),{text:txt,actor,at:now}],rev:(c.rev||0)+1,updatedAt:now,updatedBy:actor})}}
+    await db.collection("activity").doc().set({title,status,note:txt,actor,at:now,...(iid?{taskId:iid}:{})});
+    $("#up-text").value="";if($("#up-item"))$("#up-item").value="";toast(iid?"Posted and added to the action":"Posted")}
+  catch(x){toast("Couldn't post. Try again.")}finally{btn.disabled=false}});
 
 let tab="overview";
 function render(){
   $("#nav").innerHTML=TABS.map(([n,i,k])=>`<button data-tab="${k}"${tab===k?' aria-current="page"':""}><span aria-hidden="true">${i}</span>${n}</button>`).join("");
   $("#view-title").textContent=tab==="overview"?"Amazon pilot view":TABS.find(x=>x[2]===tab)[0];
   $("#add").hidden=!(db&&canWrite)||tab==="report";
-  const v={overview:vOverview,board:vBoard,sites:vSites,standup:vStandup,updates:vUpdates,report:vReport}[tab]();
+  const v={overview:vOverview,board:vBoard,sites:vSites,standup:vStandup,report:vReport}[tab]();
   const focusQ=document.activeElement&&document.activeElement.id==="q", pos=focusQ?document.activeElement.selectionStart:0;
+  const draft=$("#up-text")?$("#up-text").value:"",draftItem=$("#up-item")?$("#up-item").value:"";
   $("#view").innerHTML=v;
+  if(draft&&$("#up-text"))$("#up-text").value=draft;if(draftItem&&$("#up-item"))$("#up-item").value=draftItem;
   if(focusQ){const q=$("#q");if(q){q.focus();q.setSelectionRange(pos,pos)}}
   if(tab==="report") SVTReport.render($("#rp-stage"),reportCfg());
 }
@@ -830,7 +849,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#drawer-root").i
 document.addEventListener("input",e=>{if(e.target.id==="q"){F.q=e.target.value;render()}});
 document.addEventListener("change",e=>{const s=e.target.closest("select[data-f]");if(s){F[s.dataset.f]=s.value;render()}});
 
-const h=(location.hash||"").slice(1);if(TABS.some(x=>x[2]===h))tab=h;
+const h=(location.hash||"").slice(1);if(h==="updates"){tab="overview";setTimeout(()=>{const e=$("#team-updates");e&&e.scrollIntoView()},900)}else if(TABS.some(x=>x[2]===h))tab=h;
 render();
 (async()=>{try{
   user=await window.claude?.use?.("user"); db=await window.claude?.use?.("db");
