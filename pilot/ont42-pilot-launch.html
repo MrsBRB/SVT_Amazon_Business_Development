@@ -123,21 +123,37 @@ nav .navsep{border-top:1px solid #5b6b7f;margin:14px 10px}
 .sc-list li{border:1px solid var(--line,#e0e6ec);border-radius:6px;padding:9px 11px;display:grid;gap:2px;font-size:13px}
 .sc-list b{color:var(--ink)}.sc-list span{color:var(--muted)}.sc-list small{color:var(--muted);font-size:12px}
 .sc-none{font-size:13px;color:var(--muted);margin:6px 0 0}
-/* Before launch: top-level launch actions (shared/launchpath.js) */
-.lp{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.lp-step{display:grid;grid-template-columns:34px 1fr 90px;gap:14px;align-items:start;padding:12px 14px;border-radius:8px;background:rgba(127,140,160,.14);border-left:4px solid #8a9bb3}
-.lp-done{border-left-color:#34d399}.lp-prog{border-left-color:#f5b83d}.lp-wait{border-left-color:#ff8a92}.lp-blocked{border-left-color:#ff5c6c}
-.lp-n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:rgba(127,140,160,.3)}
+/* Before launch: summary plus drill-in launch actions (shared/launchpath.js). Text inherits the panel color (navy hero or light panel). */
+.lp-sumbox{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;margin:0 0 18px}
+.lp-big b{display:block;font-family:var(--f-head,inherit);font-size:52px;font-weight:700;line-height:1}.lp-big span{font-size:12px;opacity:.8;text-transform:uppercase;letter-spacing:.8px}
+.lp-bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:rgba(127,140,160,.28)}.lp-bar i{display:block}
+.lp-c-done{background:#34d399}.lp-c-prog{background:#f5b83d}.lp-c-wait{background:#ff8a92}.lp-c-blocked{background:#ff5c6c}.lp-c-todo{background:rgba(127,140,160,.45)}
+.lp-line{margin-top:8px;font-size:14px}.lp-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.lp-chip{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:2px 9px;border-radius:999px;color:#0f1a2b}
+.lp-chip.lp-done{background:#34d399}.lp-chip.lp-prog{background:#f5b83d}.lp-chip.lp-wait{background:#ff8a92}.lp-chip.lp-blocked{background:#ff5c6c}
+.lp{display:grid;gap:6px}
+.lp-step{border-radius:8px;background:rgba(127,140,160,.14);border-left:4px solid #8a9bb3}
+.lp-done.lp-step{border-left-color:#34d399}.lp-prog.lp-step{border-left-color:#f5b83d}.lp-wait.lp-step{border-left-color:#ff8a92}.lp-blocked.lp-step{border-left-color:#ff5c6c}
+.lp-step summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:28px 1fr 120px 44px 104px;gap:12px;align-items:center;padding:9px 12px}
+.lp-step summary::-webkit-details-marker{display:none}.lp-step summary:hover .lp-t{text-decoration:underline}
+.lp-step summary:focus-visible{outline:2px solid #f5b83d;outline-offset:2px;border-radius:6px}
+.lp-n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:rgba(127,140,160,.3)}
 .lp-done .lp-n{background:#34d399;color:#0f1a2b}
-.lp-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.lp-head b{font-size:16px}
-.lp-st{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;padding:2px 8px;border-radius:999px;background:rgba(127,140,160,.3)}
+.lp-t{font-size:15px;font-weight:600}.lp-t::after{content:" ▸";opacity:.6;font-size:12px}.lp-step[open] .lp-t::after{content:" ▾"}
+.lp-mini{height:6px;border-radius:3px;background:rgba(127,140,160,.3);overflow:hidden}.lp-mini i{display:block;height:100%;background:#34d399}
+.lp-cnt{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.lp-st{justify-self:end;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:2px 8px;border-radius:999px;background:rgba(127,140,160,.3);white-space:nowrap}
 .lp-done .lp-st{background:#34d399;color:#0f1a2b}.lp-prog .lp-st{background:#f5b83d;color:#0f1a2b}.lp-wait .lp-st{background:#ff8a92;color:#0f1a2b}.lp-blocked .lp-st{background:#ff5c6c;color:#0f1a2b}
-.lp-why{margin:4px 0 0;font-size:13px;opacity:.8}
-.lp-next{all:unset;cursor:pointer;display:block;margin-top:6px;font-size:13px;line-height:1.4}.lp-next span{font-weight:700}.lp-next em{font-style:normal;opacity:.75}
-.lp-next:hover,.lp-next:focus-visible{text-decoration:underline}.lp-next:focus-visible{outline:2px solid #f5b83d;outline-offset:2px}
-.lp-count{text-align:right}.lp-count b{display:block;font-size:20px;line-height:1.1}.lp-count span{font-size:11px;opacity:.75}
-.lp-sum{margin:12px 0 0;font-size:12px;opacity:.78}
-@media(max-width:700px){.lp-step{grid-template-columns:30px 1fr}.lp-count{grid-column:2;text-align:left;display:flex;gap:6px;align-items:baseline}}
+.lp-body{padding:0 12px 12px 52px}.lp-why{margin:0 0 8px;font-size:13px;opacity:.8}
+.lp-items{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.lp-item{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:baseline;padding:5px 6px;border-radius:4px;font-size:13.5px;line-height:1.35}
+.lp-item:hover{background:rgba(127,140,160,.18)}.lp-item:focus-visible{outline:2px solid #f5b83d}
+.lp-item i{width:10px;height:10px;border-radius:50%;background:rgba(127,140,160,.6);align-self:center}
+.lp-items .lp-done i{background:#34d399}.lp-items .lp-prog i{background:#f5b83d}.lp-items .lp-wait i{background:#ff8a92}.lp-items .lp-blocked i{background:#ff5c6c}
+.lp-items .lp-done span{opacity:.65;text-decoration:line-through}
+.lp-item em{font-style:normal;opacity:.7;margin-left:8px;font-size:12.5px}.lp-item small{font-size:11px;opacity:.75;color:inherit;white-space:nowrap}
+.lp-hint{margin:10px 0 0;font-size:12px;opacity:.7}
+@media(max-width:700px){.lp-sumbox{grid-template-columns:1fr;gap:10px}.lp-step summary{grid-template-columns:26px 1fr 40px;row-gap:6px}.lp-mini{grid-column:2}.lp-st{grid-column:2/4;justify-self:start}.lp-body{padding-left:12px}}
 /* Site picker and per-site roll-up pages */
 .site-pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .site-pick button{border:1px solid var(--line,#d6dee8);background:var(--surface,#fff);color:var(--ink);border-radius:8px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;text-align:left;line-height:1.2}
@@ -566,7 +582,7 @@ window.SVTSiteContacts = (() => {
    o.link(id) may return the attribute that opens an item (default data-open="id").
    state is one of "done", "prog", "wait", "blocked", "todo".
    A step is Done when every item is done. Otherwise it takes its most urgent open state
-   (blocked, then waiting, then in progress), and shows the next open item with its owner. */
+   (blocked, then waiting, then in progress), and expands to list its steps (works in read-only copies too). */
 window.SVTLaunchPath = (() => {
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const LABEL = {done: "Done", prog: "In progress", wait: "Waiting", blocked: "Blocked", todo: "Not started"};
@@ -601,17 +617,24 @@ window.SVTLaunchPath = (() => {
   }
   function render(o) {
     const steps = o.steps.filter(s => s.items.length);
-    const doneN = steps.filter(s => roll(s.items) === "done").length;
+    const all = steps.flatMap(s => s.items), n = k => all.filter(i => i.state === k).length;
+    const doneItems = n("done"), pct = all.length ? Math.round(doneItems / all.length * 100) : 0;
+    const roll1 = steps.map(s => roll(s.items)), nAct = k => roll1.filter(x => x === k).length;
+    const seg = ["done", "prog", "wait", "blocked", "todo"].map(k => n(k) ? `<i class="lp-c-${k}" style="flex:${n(k)}" title="${LABEL[k]}: ${n(k)}"></i>` : "").join("");
+    const chips = ["blocked", "wait", "prog", "done"].filter(k => nAct(k)).map(k => `<span class="lp-chip lp-${k}">${nAct(k)} ${LABEL[k].toLowerCase()}</span>`).join("");
+    const head = `<div class="lp-sumbox"><div class="lp-big"><b>${pct}%</b><span>ready to launch</span></div>
+      <div class="lp-sumr"><div class="lp-bar">${seg}</div>
+      <div class="lp-line"><b>${nAct("done")} of ${steps.length}</b> launch actions complete · ${doneItems} of ${all.length} steps done</div>
+      <div class="lp-chips">${chips}</div></div></div>`;
     const rows = steps.map((s, i) => {
-      const st = roll(s.items), d = s.items.filter(x => x.state === "done").length;
-      const next = s.items.filter(x => x.state !== "done").sort((a, b) => RANK[a.state] - RANK[b.state])[0];
-      return `<li class="lp-step lp-${st}"><span class="lp-n">${st === "done" ? "✓" : i + 1}</span>
-        <div class="lp-main"><div class="lp-head"><b>${esc(s.title)}</b><span class="lp-st">${LABEL[st]}</span></div>
-        ${s.why ? `<p class="lp-why">${esc(s.why)}</p>` : ""}
-        ${next ? `<button type="button" class="lp-next" ${o.link ? o.link(next.id) : `data-open="${esc(next.id)}"`}><span>Next:</span> ${esc(next.title)}${next.owner ? ` <em>· ${esc(next.owner)}</em>` : ""}</button>` : ""}</div>
-        <div class="lp-count"><b>${d}/${s.items.length}</b><span>steps done</span></div></li>`;
+      const st = roll1[i], d = s.items.filter(x => x.state === "done").length, w = Math.round(d / s.items.length * 100);
+      const list = s.items.slice().sort((a, b) => RANK[a.state] - RANK[b.state]).map(x =>
+        `<li class="lp-${x.state}"><button type="button" class="lp-item" ${o.link ? o.link(x.id) : `data-open="${esc(x.id)}"`}><i></i><span>${esc(x.title)}${x.owner ? `<em>${esc(x.owner)}</em>` : ""}</span><small>${LABEL[x.state]}</small></button></li>`).join("");
+      return `<details class="lp-step lp-${st}"><summary><span class="lp-n">${st === "done" ? "✓" : i + 1}</span><b class="lp-t">${esc(s.title)}</b>
+        <span class="lp-mini"><i style="width:${w}%"></i></span><span class="lp-cnt">${d}/${s.items.length}</span><span class="lp-st">${LABEL[st]}</span></summary>
+        <div class="lp-body">${s.why ? `<p class="lp-why">${esc(s.why)}</p>` : ""}<ul class="lp-items">${list}</ul></div></details>`;
     }).join("");
-    return `<ol class="lp">${rows}</ol><p class="lp-sum">${doneN} of ${steps.length} launch actions done. Each action rolls up the launch gates behind it. Click <b>Next</b> to open the item.</p>`;
+    return `${head}<div class="lp">${rows}</div><p class="lp-hint">Click an action to see its steps.</p>`;
   }
   return { render, renderReadiness, roll, READINESS_STEPS };
 })();
@@ -695,7 +718,7 @@ function vOverview(){
   const g=gates(),done=g.filter(r=>r.status==="Ready").length,all=S.readiness;
   const next=items().filter(r=>r.status!=="Ready"&&isGate(r)).sort((a,b)=>(a.due?0:1)-(b.due?0:1)||String(a.due).localeCompare(String(b.due))).slice(0,3);
   const latest=S.updates.slice().sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,5);
-  return `<div class="hero sp-hero"><div class="sp-top"><div><span class="eyebrow">All sites</span><h2>Before Launch</h2></div><div class="heroTags" style="margin-top:0"><span>Go-live: ${GO_LIVE?esc(fmtD(GO_LIVE))+" · unconfirmed":"TBD"}</span>${GO_LIVE?`<span>${days(GO_LIVE)>=0?days(GO_LIVE)+" days to go":"Target passed"}</span>`:""}<span>Gates ready: ${ready?done+" of "+g.length:"—"}</span></div></div>${ready?launchPath():'<p class="lp-sum">Loading the launch gates…</p>'}</div>
+  return `<div class="hero sp-hero"><div class="sp-top"><div><span class="eyebrow">All sites</span><h2>Before Launch</h2></div><div class="heroTags" style="margin-top:0"><span>Go-live: ${GO_LIVE?esc(fmtD(GO_LIVE))+" · unconfirmed":"TBD"}</span>${GO_LIVE?`<span>${days(GO_LIVE)>=0?days(GO_LIVE)+" days to go":"Target passed"}</span>`:""}</div></div>${ready?launchPath():'<p class="lp-hint">Loading the launch gates…</p>'}</div>
   <div class="stats"><article><span>Open launch gates</span><strong>${ready?g.length-done:"—"}</strong><small>Must be Ready before go-live</small></article><article><span>Waiting on others</span><strong>${ready?all.filter(r=>r.status==="Waiting").length:"—"}</strong><small>Team and partner dependencies</small></article><article><span>In progress</span><strong>${ready?all.filter(r=>r.status==="In progress").length:"—"}</strong><small>Active items</small></article><article><span>Blocked</span><strong>${ready?all.filter(r=>r.status==="Blocked").length:"—"}</strong><small>Resolve before proceeding</small></article></div>
   <div class="alert"><b>Go-live date: TBD</b><p>The date will be set once SVT confirms the operating model with Amazon (VTC Fontana) and the Reach setup is complete. Amazon needs 2–3 business days after Reach sends the setup details, so the Reach signature and location details (hours, users, roles) come first.</p></div>
   <div class="sectionhead"><h2>Next Team Actions</h2><button class="link" data-tab="board">View board →</button></div>

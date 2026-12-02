@@ -5,7 +5,7 @@
    o.link(id) may return the attribute that opens an item (default data-open="id").
    state is one of "done", "prog", "wait", "blocked", "todo".
    A step is Done when every item is done. Otherwise it takes its most urgent open state
-   (blocked, then waiting, then in progress), and shows the next open item with its owner. */
+   (blocked, then waiting, then in progress), and expands to list its steps (works in read-only copies too). */
 window.SVTLaunchPath = (() => {
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const LABEL = {done: "Done", prog: "In progress", wait: "Waiting", blocked: "Blocked", todo: "Not started"};
@@ -40,17 +40,24 @@ window.SVTLaunchPath = (() => {
   }
   function render(o) {
     const steps = o.steps.filter(s => s.items.length);
-    const doneN = steps.filter(s => roll(s.items) === "done").length;
+    const all = steps.flatMap(s => s.items), n = k => all.filter(i => i.state === k).length;
+    const doneItems = n("done"), pct = all.length ? Math.round(doneItems / all.length * 100) : 0;
+    const roll1 = steps.map(s => roll(s.items)), nAct = k => roll1.filter(x => x === k).length;
+    const seg = ["done", "prog", "wait", "blocked", "todo"].map(k => n(k) ? `<i class="lp-c-${k}" style="flex:${n(k)}" title="${LABEL[k]}: ${n(k)}"></i>` : "").join("");
+    const chips = ["blocked", "wait", "prog", "done"].filter(k => nAct(k)).map(k => `<span class="lp-chip lp-${k}">${nAct(k)} ${LABEL[k].toLowerCase()}</span>`).join("");
+    const head = `<div class="lp-sumbox"><div class="lp-big"><b>${pct}%</b><span>ready to launch</span></div>
+      <div class="lp-sumr"><div class="lp-bar">${seg}</div>
+      <div class="lp-line"><b>${nAct("done")} of ${steps.length}</b> launch actions complete · ${doneItems} of ${all.length} steps done</div>
+      <div class="lp-chips">${chips}</div></div></div>`;
     const rows = steps.map((s, i) => {
-      const st = roll(s.items), d = s.items.filter(x => x.state === "done").length;
-      const next = s.items.filter(x => x.state !== "done").sort((a, b) => RANK[a.state] - RANK[b.state])[0];
-      return `<li class="lp-step lp-${st}"><span class="lp-n">${st === "done" ? "✓" : i + 1}</span>
-        <div class="lp-main"><div class="lp-head"><b>${esc(s.title)}</b><span class="lp-st">${LABEL[st]}</span></div>
-        ${s.why ? `<p class="lp-why">${esc(s.why)}</p>` : ""}
-        ${next ? `<button type="button" class="lp-next" ${o.link ? o.link(next.id) : `data-open="${esc(next.id)}"`}><span>Next:</span> ${esc(next.title)}${next.owner ? ` <em>· ${esc(next.owner)}</em>` : ""}</button>` : ""}</div>
-        <div class="lp-count"><b>${d}/${s.items.length}</b><span>steps done</span></div></li>`;
+      const st = roll1[i], d = s.items.filter(x => x.state === "done").length, w = Math.round(d / s.items.length * 100);
+      const list = s.items.slice().sort((a, b) => RANK[a.state] - RANK[b.state]).map(x =>
+        `<li class="lp-${x.state}"><button type="button" class="lp-item" ${o.link ? o.link(x.id) : `data-open="${esc(x.id)}"`}><i></i><span>${esc(x.title)}${x.owner ? `<em>${esc(x.owner)}</em>` : ""}</span><small>${LABEL[x.state]}</small></button></li>`).join("");
+      return `<details class="lp-step lp-${st}"><summary><span class="lp-n">${st === "done" ? "✓" : i + 1}</span><b class="lp-t">${esc(s.title)}</b>
+        <span class="lp-mini"><i style="width:${w}%"></i></span><span class="lp-cnt">${d}/${s.items.length}</span><span class="lp-st">${LABEL[st]}</span></summary>
+        <div class="lp-body">${s.why ? `<p class="lp-why">${esc(s.why)}</p>` : ""}<ul class="lp-items">${list}</ul></div></details>`;
     }).join("");
-    return `<ol class="lp">${rows}</ol><p class="lp-sum">${doneN} of ${steps.length} launch actions done. Each action rolls up the launch gates behind it. Click <b>Next</b> to open the item.</p>`;
+    return `${head}<div class="lp">${rows}</div><p class="lp-hint">Click an action to see its steps.</p>`;
   }
   return { render, renderReadiness, roll, READINESS_STEPS };
 })();
