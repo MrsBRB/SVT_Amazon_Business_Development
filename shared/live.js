@@ -29,5 +29,33 @@ window.SVTLive = (() => {
   setInterval(paint, 30000);
   addEventListener("online", () => { offline = false; paint(); });
   addEventListener("offline", () => { offline = true; paint(); });
-  return {seen, failed, saving, patch};
+  // Ad hoc refresh of the no-login GitHub Pages copies: fires Brooke's scheduled refresh task
+  // through her Claude Code Remote connector. Shown only to the artifact owner, never on the public copy.
+  const REFRESH_TASK = "trig_01FPb8pjSbZYKoDQZFMxPbkh";
+  async function refreshButton(id) {
+    const box = document.getElementById(id);
+    if (!box || window.__SNAPSHOT || !window.claude || !window.claude.use) return;
+    const u = await window.claude.use("user");
+    if (!u || !(await u.isOwner().catch(() => false))) return;
+    box.innerHTML = '<button type="button" class="rf-btn" title="Update the no-login copies now instead of waiting for the next scheduled refresh">↻ Refresh no-login copy</button><span class="rf-msg" role="status"></span>';
+    box.hidden = false;
+    const btn = box.querySelector("button"), msg = box.querySelector(".rf-msg");
+    btn.addEventListener("click", async () => {
+      btn.disabled = true; msg.textContent = "Starting…";
+      try {
+        const mcp = await window.claude.use("mcp");
+        if (!mcp) throw {code: "unavailable"};
+        await mcp.callTool("Claude Code Remote", "fire_trigger", {trigger_id: REFRESH_TASK, text: "Ad hoc refresh requested from the dashboard button."}, {cache: false});
+        msg.textContent = "Started. The no-login copy updates in a few minutes.";
+        setTimeout(() => { btn.disabled = false; msg.textContent = ""; }, 180000);
+      } catch (e) {
+        const c = e && e.code;
+        msg.textContent = c === "not_granted" || c === "consent_denied" ? "Allow Claude Code Remote for this page to use this button."
+          : c === "server_not_connected" || c === "needs_reauth" ? "Connect Claude Code Remote in claude.ai Settings, Connectors."
+          : c === "unavailable" ? "Refresh isn't available in this view." : "Couldn't start the refresh. Try again in a minute.";
+        btn.disabled = false;
+      }
+    });
+  }
+  return {seen, failed, saving, patch, refreshButton};
 })();

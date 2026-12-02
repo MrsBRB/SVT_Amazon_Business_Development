@@ -371,6 +371,10 @@ nav .navsep{border-top:1px solid #5b6b7f;margin:14px 10px}
 .site-pick button[aria-pressed="true"]{border-color:var(--navy,#1d3557);box-shadow:inset 0 -3px 0 var(--red,#d7263d)}
 /* Narrow cards (hub site cards): stack the progress row */
 .sc .sp-row{grid-template-columns:1fr;gap:6px}.sc .sp-num{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.sc .sp-num span{display:inline}
+/* Ad hoc refresh of the no-login copies (owner only, shared/live.js) */
+header.top{gap:14px}#rf{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.rf-btn{background:none;border:1px solid #8090a7;color:#fff;border-radius:4px;padding:7px 12px;font-size:12px;font-weight:600;white-space:nowrap}.rf-btn:hover{background:#ffffff1a}.rf-btn:disabled{opacity:.6;cursor:default}
+.rf-msg{font-size:12px;font-weight:400;color:#d6dee8}
 
 /* One-page progress report (US Letter). Fixed light palette so the PDF and print look the same in any theme. */
 .rp-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
@@ -486,7 +490,7 @@ section[data-view]>.head p{font-size:15px}
   <div class="sidebottom"><div class="live">Brooke only</div><p id="sync">Connecting…</p><p>Edits sync live across devices.</p><small>Do not share outside SVT leadership.</small></div>
 </aside>
 <main>
-  <header class="top"><div>SVT Fleet Solutions <span>/ Amazon BD hub · internal only</span></div></header>
+  <header class="top"><div>SVT Fleet Solutions <span>/ Amazon BD hub · internal only</span></div><div id="rf" hidden></div></header>
   <section class="content">
     <div class="between title"><div><div class="eyebrow red">Vendor approval &amp; station conversions / Brooke only</div><h1 id="view-title">Today</h1><p>Two initiatives only: Amazon Vendor Approval (Exhibit A #3) and Station Conversions, Middle Mile and Last Mile.</p></div></div>
     <div class="hubwrap">
@@ -877,9 +881,38 @@ window.SVTLive = (() => {
   setInterval(paint, 30000);
   addEventListener("online", () => { offline = false; paint(); });
   addEventListener("offline", () => { offline = true; paint(); });
-  return {seen, failed, saving, patch};
+  // Ad hoc refresh of the no-login GitHub Pages copies: fires Brooke's scheduled refresh task
+  // through her Claude Code Remote connector. Shown only to the artifact owner, never on the public copy.
+  const REFRESH_TASK = "trig_01FPb8pjSbZYKoDQZFMxPbkh";
+  async function refreshButton(id) {
+    const box = document.getElementById(id);
+    if (!box || window.__SNAPSHOT || !window.claude || !window.claude.use) return;
+    const u = await window.claude.use("user");
+    if (!u || !(await u.isOwner().catch(() => false))) return;
+    box.innerHTML = '<button type="button" class="rf-btn" title="Update the no-login copies now instead of waiting for the next scheduled refresh">↻ Refresh no-login copy</button><span class="rf-msg" role="status"></span>';
+    box.hidden = false;
+    const btn = box.querySelector("button"), msg = box.querySelector(".rf-msg");
+    btn.addEventListener("click", async () => {
+      btn.disabled = true; msg.textContent = "Starting…";
+      try {
+        const mcp = await window.claude.use("mcp");
+        if (!mcp) throw {code: "unavailable"};
+        await mcp.callTool("Claude Code Remote", "fire_trigger", {trigger_id: REFRESH_TASK, text: "Ad hoc refresh requested from the dashboard button."}, {cache: false});
+        msg.textContent = "Started. The no-login copy updates in a few minutes.";
+        setTimeout(() => { btn.disabled = false; msg.textContent = ""; }, 180000);
+      } catch (e) {
+        const c = e && e.code;
+        msg.textContent = c === "not_granted" || c === "consent_denied" ? "Allow Claude Code Remote for this page to use this button."
+          : c === "server_not_connected" || c === "needs_reauth" ? "Connect Claude Code Remote in claude.ai Settings, Connectors."
+          : c === "unavailable" ? "Refresh isn't available in this view." : "Couldn't start the refresh. Try again in a minute.";
+        btn.disabled = false;
+      }
+    });
+  }
+  return {seen, failed, saving, patch, refreshButton};
 })();
-</script>
+
+SVTLive.refreshButton("rf");</script>
 <script>/* Task progress by site: one stacked bar per pilot site, shared by all three dashboards.
    SVTSiteProgress.render({rows, segs, note}) where
    rows = [{code, role, items, isDone, isGate, shared}] (items = the tasks that apply to that site)

@@ -155,3 +155,7 @@ nav .navsep{border-top:1px solid #5b6b7f;margin:14px 10px}
 .site-pick button[aria-pressed="true"]{border-color:var(--navy,#1d3557);box-shadow:inset 0 -3px 0 var(--red,#d7263d)}
 /* Narrow cards (hub site cards): stack the progress row */
 .sc .sp-row{grid-template-columns:1fr;gap:6px}.sc .sp-num{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.sc .sp-num span{display:inline}
+/* Ad hoc refresh of the no-login copies (owner only, shared/live.js) */
+header.top{gap:14px}#rf{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.rf-btn{background:none;border:1px solid #8090a7;color:#fff;border-radius:4px;padding:7px 12px;font-size:12px;font-weight:600;white-space:nowrap}.rf-btn:hover{background:#ffffff1a}.rf-btn:disabled{opacity:.6;cursor:default}
+.rf-msg{font-size:12px;font-weight:400;color:#d6dee8}
