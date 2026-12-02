@@ -323,8 +323,8 @@ const PEOPLE=[
  {name:"Brooke Benkert",title:"Consulting Director, Business Development",org:"SVT Fleet Solutions",grp:"internal",role:"Launch readiness. Coordinates the pilot, Reach onboarding and the Amazon relationship."},
  {name:"Megan Cook",title:"Operations Manager",org:"SVT Fleet Solutions",grp:"internal",role:"SVT operations. Operations input on launch readiness and the operations plan."},
  {name:"Mark Gallison",title:"Director of Business Development & Partnerships",org:"SVT Fleet Solutions",grp:"internal",role:"Southern California business development. Supports site visits and the ONT42 / ONT43 relationship."},
- {name:"Richard Barron",title:"VP Global IT",org:"VVG",grp:"partner",role:"IT review of the Reach agreement and future system integration."},
- {name:"Shane Matthews",title:"IT",org:"VVG",grp:"partner",role:"Point of contact for the Exceed-to-Reach integration (repair orders and invoices into Reach). Not needed for launch."},
+ {name:"Richard Barron",title:"VP Global IT",org:"VVG",grp:"internal",role:"IT review of the Reach agreement and future system integration."},
+ {name:"Shane Matthews",title:"IT",org:"VVG",grp:"internal",role:"Point of contact for the Exceed-to-Reach integration (repair orders and invoices into Reach). Not needed for launch."},
  {name:"Evan Christodoulides",title:"Sr. Program Manager, Middle Mile Vendor Strategy",org:"Amazon",grp:"partner",role:"Owns the ONT42 / ONT43 pilot for Amazon and confirms scope, dates and success measures."},
  {name:"Phil Hines",title:"Manager, Vendor Procurement",org:"Amazon",grp:"partner",role:"Senior Amazon fleet contact on SVT's onboarding. Asked about anything beyond EcoVadis needed for the pilot work."},
  {name:"Daniel Padilla",title:"ONT43 site team",org:"Amazon",grp:"partner",role:"Named by Evan to coordinate the first ONT43 units with SVT."},
@@ -515,7 +515,7 @@ function vTeam(){
   const grid=g=>`<div class="sh-grid">${PEOPLE.filter(x=>x.grp===g).map(personCard).join("")}</div>`;
   return `<div class="sectionhead" style="margin-top:0"><div><h2 style="margin:0">Internal project stakeholders</h2><p style="margin:6px 0 10px">Leadership, project ownership, and the people moving the Amazon opportunity forward.</p><span class="status">Click a person for their role and responsibilities</span></div></div>
   ${grid("internal")}
-  <div class="sectionhead"><div><h2 style="margin:0">Partner contacts</h2><p style="margin:6px 0 0">VVG, Amazon and Reach contacts on the pilot.</p></div></div>
+  <div class="sectionhead"><div><h2 style="margin:0">Partner contacts</h2><p style="margin:6px 0 0">Amazon and Reach contacts on the pilot.</p></div></div>
   ${grid("partner")}`;
 }
 
