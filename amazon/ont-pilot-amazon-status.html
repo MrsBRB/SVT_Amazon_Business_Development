@@ -115,6 +115,14 @@ nav .navsep{border-top:1px solid #5b6b7f;margin:14px 10px}
 .sp-hero{display:block}.sp-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}.sp-top h2{margin:8px 0 0}
 @media(max-width:700px){.sp-row{grid-template-columns:1fr;gap:6px}.sp-num{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.sp-num span{display:inline}}
 
+/* Amazon site contacts (shared/sitecontacts.js) */
+.sc{margin-top:16px;padding-top:14px;border-top:1px solid var(--line-2,#e9edf2)}
+.sc-h{font-size:12px;font-weight:700;color:var(--ink);text-transform:uppercase;letter-spacing:.8px}.sc-h span{font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted);margin-left:6px}
+.sc-list{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.sc-list li{border:1px solid var(--line,#e0e6ec);border-radius:6px;padding:9px 11px;display:grid;gap:2px;font-size:13px}
+.sc-list b{color:var(--ink)}.sc-list span{color:var(--muted)}.sc-list small{color:var(--muted);font-size:12px}
+.sc-none{font-size:13px;color:var(--muted);margin:6px 0 0}
+
 /* One-page progress report (US Letter). Fixed light palette so the PDF and print look the same in any theme. */
 .rp-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
 .rp-tools .note{font-size:13px;color:var(--muted)}
@@ -445,6 +453,41 @@ window.SVTSiteProgress = (() => {
   return { render };
 })();
 </script>
+<script>/* Amazon site contacts by site (shared by the SVT Team view, the Amazon View and the BD hub).
+   On-site contacts stay with the site after go-live. Program contacts cover every ONT site.
+   Only names, titles and site roles here: no internal notes, so it is safe on the Amazon View. */
+window.SVTSiteContacts = (() => {
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const ONSITE = {
+    ONT42: [
+      ["Steven Olivo", "SoCal AFP Fleet Asset Specialist", "Site access and visits (ONT42 and ONT43)"],
+      ["Aaliyah Rosas", "Fleet Asset Specialist", "ONT42 APP yard contact"],
+      ["Scotty Gathright", "ONT42 uptime", "Tractor uptime and repair needs"]
+    ],
+    ONT43: [
+      ["Steven Olivo", "SoCal AFP Fleet Asset Specialist", "Site access and visits (ONT42 and ONT43)"],
+      ["Daniel Padilla", "ONT43 site team", "Coordinates units with SVT"],
+      ["Leonardo Ruiz", "ONT43 site team", "Coordinates units with SVT"]
+    ],
+    ONT45: []
+  };
+  const PROGRAM = [
+    ["Evan Christodoulides", "Sr. Program Manager, Middle Mile Vendor Strategy", "Pilot owner: scope, dates and success measures"],
+    ["David Galanti", "Program Manager, Amazon fleet (West Region FAS)", "West Region fleet asset coverage"],
+    ["Edmund Park", "Fleet Operations Specialist (Relay Garage)", "Relay Garage connection for work requests"]
+  ];
+  const row = ([n, t, r]) => `<li><b>${esc(n)}</b><span>${esc(t)}</span><small>${esc(r)}</small></li>`;
+  // render(site, {program:true}) returns an HTML block for a site panel.
+  function render(site, o = {}) {
+    const on = ONSITE[site] || [];
+    let h = `<div class="sc"><div class="sc-h">Amazon on-site contacts <span>stay with the site after go-live</span></div>`;
+    h += on.length ? `<ul class="sc-list">${on.map(row).join("")}</ul>` : `<p class="sc-none">None named yet. To be confirmed with Evan once ${esc(site)} is in scope.</p>`;
+    if (o.program) h += `<div class="sc-h" style="margin-top:12px">Amazon program contacts <span>all ONT sites</span></div><ul class="sc-list">${PROGRAM.map(row).join("")}</ul>`;
+    return h + `</div>`;
+  }
+  return { ONSITE, PROGRAM, render };
+})();
+</script>
 <script>
 (() => {
 const DEMAND={"ONT42":{"records":108,"units":49,"categories":[["Transmission",37],["Engine",34],["Accessories",11],["Check Engine Light",10],["Brakes",7],["Electrical",6],["HVAC",5],["Fuel",4],["Exhaust",4],["Body",3],["Chassis",2],["Doors",1],["Steering",1],["APU",1]],"components":[["Transmission Assembly",30],["Engine Assembly",18],["Accessories Components",7],["Air Conditioning",5],["Coolant",5],["CEL Overall Issue",5],["Engine Shutdown",4],["Exhaust System",4]],"models":[{"model":"FREIGHTLINER NEW CASCADIA PRL-23K","records":69,"units":21},{"model":"FREIGHTLINER CASCADIA PRL-23K","records":27,"units":17},{"model":"VOLVO VNL64T300","records":5,"units":4},{"model":"FREIGHTLINER Cascadia","records":2,"units":2},{"model":"INTERNATIONAL LT625 6x4","records":1,"units":1},{"model":"VOLVO VNR64T300","records":1,"units":1},{"model":"Inventory match unavailable","records":1,"units":1},{"model":"VOLVO VNL64T760","records":1,"units":1},{"model":"PETERBILT 579","records":1,"units":1}],"dateRange":["2025-09-12","2026-10-26"]},"ONT43":{"records":17,"units":12,"categories":[["Transmission",6],["Electrical",5],["Engine",4],["Suspension",1],["HVAC",1],["Fuel",1],["Body",1]],"components":[["Engine Assembly",3],["Transmission Assembly",3],["Electrical System",2],["Solenoid Assembly",2],["Modules",1],["Cooling System",1],["Suspension Assembly",1],["Air Conditioning",1]],"models":[{"model":"FREIGHTLINER NEW CASCADIA PRL-23K","records":11,"units":7},{"model":"FREIGHTLINER Cascadia","records":3,"units":2},{"model":"VOLVO VNL64T300","records":3,"units":3}],"dateRange":["2025-10-03","2026-10-27"]}};
@@ -504,7 +547,7 @@ function vBoard(){
 
 function vSites(){
   const SC={ONT42:["Confirmed primary site","Limited onsite space. Confirm safe repair area and offsite route for complex work."],ONT43:["Add-on site","Confirm add-on activation date, working area and coverage separately."]};
-  return `${siteDemand()}<div class="twocol">${["ONT42","ONT43"].map(s=>`<article class="panel site"><span class="eyebrow">Ontario · Middle Mile</span><h2>${s}</h2><span class="status">${SC[s][0]}</span><p>${SC[s][1]}</p><p>Operating hours, coverage and first-event readiness require confirmation.</p></article>`).join("")}</div>
+  return `${siteDemand()}<div class="twocol">${["ONT42","ONT43"].map(s=>`<article class="panel site"><span class="eyebrow">Ontario · Middle Mile</span><h2>${s}</h2><span class="status">${SC[s][0]}</span><p>${SC[s][1]}</p><p>Operating hours, coverage and first-event readiness require confirmation.</p>${SVTSiteContacts.render(s,{program:s==="ONT42"})}</article>`).join("")}</div>
   <h2>Launch readiness gates</h2><p>Primary go-live requires sign-off. Track add-on readiness by site.</p>
   <div class="checklist">${tasksSorted().filter(t=>t.gate).map(t=>`<button data-open="${esc(t.id)}"><span>${t.status==="Done"?"☑":"□"} ${esc(t.title)}</span><span class="status ${stCls(t.status)}">${esc(t.status)}</span></button>`).join("")||'<p class="empty">No gates yet.</p>'}</div>`;
 }

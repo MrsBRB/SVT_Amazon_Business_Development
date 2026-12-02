@@ -109,3 +109,11 @@ nav .navsep{border-top:1px solid #5b6b7f;margin:14px 10px}
 .sp-key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;font-size:12px;align-items:center}.sp-key i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}.sp-key .sp-sub{display:inline}
 .sp-hero{display:block}.sp-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}.sp-top h2{margin:8px 0 0}
 @media(max-width:700px){.sp-row{grid-template-columns:1fr;gap:6px}.sp-num{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.sp-num span{display:inline}}
+
+/* Amazon site contacts (shared/sitecontacts.js) */
+.sc{margin-top:16px;padding-top:14px;border-top:1px solid var(--line-2,#e9edf2)}
+.sc-h{font-size:12px;font-weight:700;color:var(--ink);text-transform:uppercase;letter-spacing:.8px}.sc-h span{font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted);margin-left:6px}
+.sc-list{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.sc-list li{border:1px solid var(--line,#e0e6ec);border-radius:6px;padding:9px 11px;display:grid;gap:2px;font-size:13px}
+.sc-list b{color:var(--ink)}.sc-list span{color:var(--muted)}.sc-list small{color:var(--muted);font-size:12px}
+.sc-none{font-size:13px;color:var(--muted);margin:6px 0 0}

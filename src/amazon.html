@@ -29,6 +29,7 @@
 <script>/*@REPORT_JS*/</script>
 <script>/*@LIVE_JS*/</script>
 <script>/*@SITEPROG_JS*/</script>
+<script>/*@SITECONTACTS_JS*/</script>
 <script>
 (() => {
 const DEMAND=/*@DEMAND*/null;
@@ -88,7 +89,7 @@ function vBoard(){
 
 function vSites(){
   const SC={ONT42:["Confirmed primary site","Limited onsite space. Confirm safe repair area and offsite route for complex work."],ONT43:["Add-on site","Confirm add-on activation date, working area and coverage separately."]};
-  return `${siteDemand()}<div class="twocol">${["ONT42","ONT43"].map(s=>`<article class="panel site"><span class="eyebrow">Ontario · Middle Mile</span><h2>${s}</h2><span class="status">${SC[s][0]}</span><p>${SC[s][1]}</p><p>Operating hours, coverage and first-event readiness require confirmation.</p></article>`).join("")}</div>
+  return `${siteDemand()}<div class="twocol">${["ONT42","ONT43"].map(s=>`<article class="panel site"><span class="eyebrow">Ontario · Middle Mile</span><h2>${s}</h2><span class="status">${SC[s][0]}</span><p>${SC[s][1]}</p><p>Operating hours, coverage and first-event readiness require confirmation.</p>${SVTSiteContacts.render(s,{program:s==="ONT42"})}</article>`).join("")}</div>
   <h2>Launch readiness gates</h2><p>Primary go-live requires sign-off. Track add-on readiness by site.</p>
   <div class="checklist">${tasksSorted().filter(t=>t.gate).map(t=>`<button data-open="${esc(t.id)}"><span>${t.status==="Done"?"☑":"□"} ${esc(t.title)}</span><span class="status ${stCls(t.status)}">${esc(t.status)}</span></button>`).join("")||'<p class="empty">No gates yet.</p>'}</div>`;
 }

@@ -437,6 +437,7 @@ section[data-view]>.head p{font-size:15px}
 <script>/*@REPORT_JS*/</script>
 <script>/*@LIVE_JS*/</script>
 <script>/*@SITEPROG_JS*/</script>
+<script>/*@SITECONTACTS_JS*/</script>
 <script>
 (() => {
 const TERM_END = new Date("2027-01-31T23:59:59");
@@ -620,7 +621,7 @@ function siteCard(s){
       ${s.coverage?`<dt>Coverage</dt><dd>${esc(s.coverage)}</dd>`:""}
       ${s.gate?`<dt>To convert</dt><dd>${esc(s.gate)}</dd>`:""}
       ${s.next?`<dt>Next</dt><dd>${esc(s.next)}${s.due?` <span class="${dd!==null&&dd<0?"overdue":"muted"}">· ${fmtD(s.due)}</span>`:""}</dd>`:""}
-    </dl></div>`;
+    </dl>${/^ONT4[235]$/.test(s.code)&&window.SVTSiteContacts?SVTSiteContacts.render(s.code):""}</div>`;
 }
 function renderStations(){
   const mm=sitesOf("Middle Mile"), lm=sitesOf("Last Mile");
