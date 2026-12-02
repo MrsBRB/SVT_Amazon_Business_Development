@@ -404,16 +404,16 @@
     "order": 27,
     "owner": "SVT / Amazon",
     "priority": "Medium",
-    "rev": 1,
+    "rev": 2,
     "site": "ONT43",
     "src": [
       "rd32"
     ],
-    "status": "Not started",
+    "status": "Done",
     "stream": "Site readiness",
     "title": "Confirm ONT43 site requirements",
-    "updatedAt": "2026-11-19T19:30:00Z",
-    "updatedBy": "SVT project team"
+    "updatedAt": "2026-12-02T22:05:46.000Z",
+    "updatedBy": "Automatic status sync"
   },
   {
     "blockedBy": "",

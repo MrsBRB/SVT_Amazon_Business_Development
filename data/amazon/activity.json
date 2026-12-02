@@ -117,6 +117,15 @@
     "title": "Confirm site-visit outcome and repair location plan"
   },
   {
+    "actor": "Automatic status sync",
+    "at": "2026-12-02T22:05:46.000Z",
+    "id": "a-202612022205-ont43req",
+    "note": "Status updated from SVT's launch checklist.",
+    "status": "Done",
+    "taskId": "ont43req",
+    "title": "Confirm ONT43 site requirements"
+  },
+  {
     "actor": "Brooke",
     "at": "2026-12-01T20:58:34.106Z",
     "id": "x1e0fjlz00no9lioq9eq",
