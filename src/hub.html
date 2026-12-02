@@ -263,7 +263,7 @@ section[data-view]>.head p{font-size:15px}
 <aside>
   <div class="brand"><img src="data:image/png;base64,__LOGO__" alt="SVT Fleet Solutions"></div>
   <div class="project"><span class="eyebrow">Brooke only</span><h3>Amazon BD<br>Hub</h3><span class="pill">INTERNAL · EXHIBIT A</span></div>
-  <nav id="tabs" aria-label="Hub sections"><a href="#overview"><span aria-hidden="true">◫</span>Amazon BD overview</a><a href="#today"><span aria-hidden="true">◷</span>Today</a><a href="#approval"><span aria-hidden="true">◆</span>Vendor Approval</a><a href="#stations"><span aria-hidden="true">◎</span>Station Conversions</a><a href="#readiness"><span aria-hidden="true">☑</span>Pilot Readiness</a><a href="#board"><span aria-hidden="true">▦</span>Action Board</a><a href="#drafts"><span aria-hidden="true">✉</span>Email drafts</a><a href="#log"><span aria-hidden="true">≡</span>Decisions &amp; Evidence</a><a href="#docs"><span aria-hidden="true">▤</span>Documents</a><a href="#sources"><span aria-hidden="true">❐</span>Sources</a><a href="#schedules"><span aria-hidden="true">◴</span>Scheduled Tasks</a><a href="#method"><span aria-hidden="true">◇</span>Method</a><a href="#report"><span aria-hidden="true">▣</span>Progress report</a></nav>
+  <nav id="tabs" aria-label="Hub sections"><a href="#overview"><span aria-hidden="true">◫</span>Amazon BD Overview</a><a href="#today"><span aria-hidden="true">◷</span>Today</a><a href="#approval"><span aria-hidden="true">◆</span>Vendor Approval</a><a href="#stations"><span aria-hidden="true">◎</span>Station Conversions</a><a href="#readiness"><span aria-hidden="true">☑</span>Pilot Readiness</a><a href="#board"><span aria-hidden="true">▦</span>Action Board</a><a href="#drafts"><span aria-hidden="true">✉</span>Email Drafts</a><a href="#log"><span aria-hidden="true">≡</span>Decisions &amp; Evidence</a><a href="#docs"><span aria-hidden="true">▤</span>Documents</a><a href="#sources"><span aria-hidden="true">❐</span>Sources</a><a href="#schedules"><span aria-hidden="true">◴</span>Scheduled Tasks</a><a href="#method"><span aria-hidden="true">◇</span>Method</a><a href="#report"><span aria-hidden="true">▣</span>Progress Report</a></nav>
   <div class="side-links"><a href="https://claude.ai/artifact/57pZLpxJVW2gb8xTgxj77H" target="_blank" rel="noopener">↗ ONT Pilot · SVT Team</a><a href="https://claude.ai/artifact/FVQgNvfAAnkuC6uZiwc668" target="_blank" rel="noopener">↗ ONT Pilot · Amazon View</a></div>
   <div class="sidebottom"><div class="live">Brooke only</div><p id="sync">Connecting…</p><p>Edits sync live across devices.</p><small>Do not share outside SVT leadership.</small></div>
 </aside>
@@ -274,30 +274,30 @@ section[data-view]>.head p{font-size:15px}
     <div class="hubwrap">
 
 <section data-view="overview">
-  <div class="hub-hero"><div><span class="eyebrow">Amazon business development · whole program</span><h2>Sites, vehicles, launch dates, technicians and repair orders in one place.</h2></div><div class="clock num" id="ov-kpis"></div></div>
+  <div class="hub-hero"><div><span class="eyebrow">Amazon business development · whole program</span><h2>Program Overview</h2></div><div class="clock num" id="ov-kpis"></div></div>
   <div class="sectionhead"><h2>Sites</h2><div class="tools"><button class="btn primary" data-add="sites">Add site</button></div></div>
   <div class="tablewrap"><table class="ov-tbl"><thead><tr><th>Site</th><th>Track</th><th>Stage</th><th>Launch date</th><th>Tractors</th><th>Technicians</th><th>Open ROs</th><th>Next step</th></tr></thead><tbody id="ov-sites"></tbody></table></div>
-  <div class="sectionhead"><h2>Vehicles in pilot scope</h2><small id="veh-src"></small></div>
+  <div class="sectionhead"><h2>Vehicles in Scope</h2><small id="veh-src"></small></div>
   <div class="ov-cards" id="ov-fleet"></div>
   <details class="panel compact" id="veh-box"><summary>Vehicle details<span id="veh-count"></span></summary>
     <div class="toolbar" style="margin-top:12px"><input type="search" id="veh-q" aria-label="Search vehicles" placeholder="Search equipment ID, VIN or model…"><select id="veh-site" aria-label="Filter site"><option>All sites</option><option>ONT42</option><option>ONT43</option><option>ONT45</option></select><select id="veh-make" aria-label="Filter make"></select><select id="veh-fuel" aria-label="Filter fuel"></select><select id="veh-state" aria-label="Filter availability"><option>All availability</option><option>Active</option><option>Unavailable</option></select></div>
     <div class="tablewrap" style="max-height:420px"><table><thead><tr><th>Equipment ID</th><th>Site</th><th>Make / model</th><th>Year</th><th>Fuel</th><th>Availability</th><th>VIN</th><th>RO history</th></tr></thead><tbody id="veh-rows"></tbody></table></div>
     <p class="sourceNote" id="veh-more"></p></details>
-  <div class="sectionhead"><h2>Assigned technicians</h2><div class="tools"><button class="btn primary" data-add="techs">Add technician</button></div></div>
+  <div class="sectionhead"><h2>Assigned Technicians</h2><div class="tools"><button class="btn primary" data-add="techs">Add technician</button></div></div>
   <div id="ov-techs"></div>
-  <div class="sectionhead"><h2>Repair orders (ROs)</h2><div class="tools"><button class="btn primary" data-add="ros">Add RO</button></div></div>
+  <div class="sectionhead"><h2>Repair Orders</h2><div class="tools"><button class="btn primary" data-add="ros">Add RO</button></div></div>
   <div class="ov-cards" id="ov-ro-kpis"></div>
   <div id="ov-ros"></div>
 </section>
 
 <section data-view="today">
-  <div class="hub-hero"><div><span class="eyebrow">Exhibit A priorities · Initial Term ends Jan 31, 2027</span><h2>Vendor approval first. Stations next.</h2></div><div class="clock num" id="clock"></div><div class="lanes" id="lanes"></div></div>
+  <div class="hub-hero"><div><span class="eyebrow">Exhibit A priorities · Initial Term ends Jan 31, 2027</span><h2>Vendor Approval First</h2></div><div class="clock num" id="clock"></div><div class="lanes" id="lanes"></div></div>
   <div class="head"><div><h2>Today</h2><p>The next move on each initiative, what's due this week, and who you're waiting on.</p></div>
     <div class="tools"><button class="btn primary" data-add="tasks">Add action</button></div></div>
   <div class="grid3" id="today-next"></div>
   <div class="grid2">
-    <div class="panel"><h3>Overdue &amp; due this week</h3><div id="today-due"></div></div>
-    <div class="panel"><h3>Waiting on others</h3><div id="today-wait"></div></div>
+    <div class="panel"><h3>Overdue and Due Soon</h3><div id="today-due"></div></div>
+    <div class="panel"><h3>Waiting on Others</h3><div id="today-wait"></div></div>
   </div>
 </section>
 
@@ -306,10 +306,10 @@ section[data-view]>.head p{font-size:15px}
     <p>$5,000 one time. It's earned on the date SVT receives written confirmation from Amazon that SVT has been approved as an active, registered vendor. It must land in the Initial Term (ends Jan 31, 2027). Log every step you drive, because Amazon controls the timing.</p></div>
     <div class="tools"><button class="btn primary" data-add="regsteps">Add step</button></div></div>
   <div class="grid2">
-    <div class="panel"><h3>Path to written confirmation</h3><div class="steps" id="reg-steps"></div></div>
+    <div class="panel"><h3>Path to Confirmation</h3><div class="steps" id="reg-steps"></div></div>
     <div style="display:grid;gap:18px;align-content:start">
-      <div class="panel"><h3>Open actions · Vendor Approval</h3><div id="reg-tasks"></div></div>
-      <div class="panel"><h3>Recent evidence &amp; decisions</h3><div id="reg-log"></div></div>
+      <div class="panel"><h3>Open Actions · Vendor Approval</h3><div id="reg-tasks"></div></div>
+      <div class="panel"><h3>Recent Decisions</h3><div id="reg-log"></div></div>
     </div>
   </div>
 </section>
@@ -320,14 +320,14 @@ section[data-view]>.head p{font-size:15px}
     <div class="tools"><button class="btn primary" data-add="sites">Add site</button></div></div>
   <div class="track-h"><h3>Middle Mile</h3><span class="muted small" id="mm-sum"></span></div>
   <div class="sites" id="mm-sites"></div>
-  <div class="panel"><h3>Open actions · Middle Mile</h3><div id="mm-tasks"></div></div>
-  <div class="track-h"><h3>Last Mile (Amazon-level access)</h3><span class="muted small" id="lm-sum"></span></div>
+  <div class="panel"><h3>Open Actions · Middle Mile</h3><div id="mm-tasks"></div></div>
+  <div class="track-h"><h3>Last Mile</h3><span class="muted small" id="lm-sum"></span></div>
   <div class="sites" id="lm-sites"></div>
-  <div class="panel"><h3>Open actions · Last Mile</h3><div id="lm-tasks"></div></div>
+  <div class="panel"><h3>Open Actions · Last Mile</h3><div id="lm-tasks"></div></div>
 </section>
 
 <section data-view="readiness">
-  <div class="head"><div><h2>ONT Pilot · task progress by site</h2>
+  <div class="head"><div><h2>ONT Pilot Progress</h2>
     <p>Everything that has to be true before SVT takes its first Amazon work request in Reach. Items marked <b>Gate</b> block go-live. This is a read-only mirror: the live checklist your team edits is the shared <a href="https://claude.ai/artifact/57pZLpxJVW2gb8xTgxj77H" target="_blank" rel="noopener">ONT Pilot · SVT Team View</a>. The morning check and close-out keep both in step.</p></div>
     <div class="tools">
       <div class="seg" id="rd-filter" role="group" aria-label="Filter readiness items">
@@ -350,7 +350,7 @@ section[data-view]>.head p{font-size:15px}
 </section>
 
 <section data-view="drafts">
-  <div class="head"><div><h2>Email drafts</h2><p>Emails ready to go out for open actions. Copy a draft into your SVT mailbox (brooke.benkert@svtfleet.com), send it, then set it to Sent. Nothing here sends on its own.</p></div>
+  <div class="head"><div><h2>Email Drafts</h2><p>Emails ready to go out for open actions. Copy a draft into your SVT mailbox (brooke.benkert@svtfleet.com), send it, then set it to Sent. Nothing here sends on its own.</p></div>
     <div class="tools"><span class="muted small" id="draft-sum"></span><div class="seg" id="draft-filter" role="group" aria-label="Filter drafts"><button aria-pressed="true" data-f="open">Open</button><button aria-pressed="false" data-f="done">Sent or dropped</button><button aria-pressed="false" data-f="all">All</button></div>
       <button class="btn primary" data-add="drafts">Add draft</button></div></div>
   <div class="drafts" id="draft-list"></div>
@@ -405,7 +405,7 @@ section[data-view]>.head p{font-size:15px}
   <div class="head"><div><h2>Method</h2><p>How this hub runs the full project cycle, and the rules it applies.</p></div></div>
   <div class="phase" id="phases"></div>
   <div class="grid2 method">
-    <div class="panel"><h3>Operating rhythm</h3>
+    <div class="panel"><h3>Operating Rhythm</h3>
       <ul>
         <li><b>Daily (10 min):</b> open <i>Today</i>. Do the top card in each lane: Vendor Approval first, then Middle Mile, then Last Mile.</li>
         <li><b>After every Amazon touch (under 2 min):</b> update the step or site, then add an evidence entry for anything you might need to prove later (who said what, in writing or in a meeting).</li>
@@ -413,7 +413,7 @@ section[data-view]>.head p{font-size:15px}
         <li><b>Monthly, 1st:</b> send Michael a one-screen update covering approval status, site stages, blockers and decisions needed. Log it as evidence.</li>
         <li><b>Within 24 hours of Amazon's written confirmation:</b> forward it to Michael with the date and the Exhibit A #3 amount, and log it.</li>
       </ul></div>
-    <div class="panel"><h3>Rules the hub applies</h3>
+    <div class="panel"><h3>Hub Rules</h3>
       <ul>
         <li><b>Scope:</b> Amazon Vendor Approval and Amazon Station Conversions only. No DSP outreach, lead lists or routing workflows.</li>
         <li><b>Trigger wording (Exhibit A #3):</b> "written confirmation from Amazon that SVT has been approved as an active, registered vendor." Element, Supplier Connect, DTNA clearance and "selectable in Relay Garage" don't count on their own.</li>
@@ -609,7 +609,7 @@ function renderApproval(){
   $("#reg-log").innerHTML = listOr(S.log.filter(l=>l.obj==="VA").sort((a,b)=>(pd(b.date)||0)-(pd(a.date)||0)).slice(0,6),"No entries yet.",logLine);
 }
 const HUB_SP_SEG=[["Ready","#34d399",r=>r.status==="Ready"],["In progress","#f5b83d",r=>r.status==="In progress"],["Waiting or blocked","#ff8a92",r=>r.status==="Waiting"||r.status==="Blocked"],["Not started","#8a9bb3",r=>!["Ready","In progress","Waiting","Blocked"].includes(r.status)]];
-const HUB_SP_ROWS=[["ONT42","Primary site",r=>r.site==="ONT42"||r.site==="ONT42 + ONT43"||r.site==="ONT42 to ONT45"],["ONT43","Add-on site",r=>r.site==="ONT43"||r.site==="ONT42 + ONT43"||r.site==="ONT42 to ONT45"],["ONT44","In Reach setup (Evan, Dec 2)",r=>r.site==="ONT44"||r.site==="ONT42 to ONT45"],["ONT45","In Reach setup (Evan, Dec 2)",r=>r.site==="ONT45"||r.site==="ONT42 to ONT45"]];
+const HUB_SP_ROWS=[["ONT42","Primary Site",r=>r.site==="ONT42"||r.site==="ONT42 + ONT43"||r.site==="ONT42 to ONT45"],["ONT43","Add-On Site",r=>r.site==="ONT43"||r.site==="ONT42 + ONT43"||r.site==="ONT42 to ONT45"],["ONT44","In Reach Setup",r=>r.site==="ONT44"||r.site==="ONT42 to ONT45"],["ONT45","In Reach Setup",r=>r.site==="ONT45"||r.site==="ONT42 to ONT45"]];
 function siteProgressRow(code){
   const r=HUB_SP_ROWS.find(x=>x[0]===code); if(!r||!window.SVTSiteProgress) return "";
   return `<div class="sc"><div class="sc-h">Launch progress</div><div style="margin-top:8px">${SVTSiteProgress.render({doneWord:"ready",segs:HUB_SP_SEG,rows:[{code,role:r[1],items:S.readiness.filter(r[2]),isGate:x=>x.gate!=="Nice to have",shared:S.readiness.filter(x=>x.site==="ONT42 to ONT45"||(/^ONT4[23]$/.test(code)&&x.site==="ONT42 + ONT43")).length}]})}</div></div>`;
@@ -648,11 +648,11 @@ function renderReadiness(){
   const st=rdStats(); const d=GO_LIVE?days(GO_LIVE):null;
   const pct=st.n?Math.round(st.ready/st.n*100):0;
   const overdue=S.readiness.filter(r=>r.status!=="Ready"&&days(r.due)!==null&&days(r.due)<0).length;
-  $("#rd-sites").innerHTML=`<h3 style="margin-top:0">Before launch: what must be done before any site can launch</h3><p class="small muted" style="margin:0 0 12px">Per-site progress is on each ONT site card under Stations.</p>`+SVTLaunchPath.renderReadiness(S.readiness.filter(r=>r.gate!=="Nice to have"),{link:id=>`data-edit="readiness:${esc(id)}"`});
+  $("#rd-sites").innerHTML=`<h3 style="margin-top:0">Before Launch</h3><p class="small muted" style="margin:0 0 12px">Per-site progress is on each ONT site card under Stations.</p>`+SVTLaunchPath.renderReadiness(S.readiness.filter(r=>r.gate!=="Nice to have"),{link:id=>`data-edit="readiness:${esc(id)}"`});
   $("#rd-summary").innerHTML=`
-    <div class="panel"><h3>Go-live target</h3><div class="big num" style="font-family:var(--f-head);font-size:30px;font-weight:700">${GO_LIVE?fmtD(GO_LIVE):"TBD"}</div>
+    <div class="panel"><h3>Go-Live Target</h3><div class="big num" style="font-family:var(--f-head);font-size:30px;font-weight:700">${GO_LIVE?fmtD(GO_LIVE):"TBD"}</div>
       <div class="small muted">${GO_LIVE?(d>=0?d+" days away":"passed "+(-d)+" days ago")+". Not yet an agreed Amazon start date.":"Set once the operating model (VTC Fontana) is confirmed with Amazon and the Reach setup is complete."}</div></div>
-    <div class="panel"><h3>Gates ready</h3><div class="num" style="font-family:var(--f-head);font-size:30px;font-weight:700">${st.ready}/${st.n} <span class="small muted">(${pct}%)</span></div>
+    <div class="panel"><h3>Gates Ready</h3><div class="num" style="font-family:var(--f-head);font-size:30px;font-weight:700">${st.ready}/${st.n} <span class="small muted">(${pct}%)</span></div>
       <div class="bar" style="background:var(--panel-2);margin-top:6px"><i style="width:${pct}%;background:var(--ok)"></i></div></div>
     <div class="panel"><h3>Attention</h3><div class="small">${st.blocked} blocked · ${st.waiting} waiting on others · ${overdue} past due</div>
       <div class="small muted" style="margin-top:6px">Go-live needs every gate Ready.</div></div>`;
@@ -828,7 +828,7 @@ function renderOverview(){
   const cnt=(l,k)=>{const m={};l.forEach(v=>m[v[k]]=(m[v[k]]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1])};
   $("#ov-fleet").innerHTML=["ONT42","ONT43","ONT45"].map(site=>{const l=VEH.filter(v=>v.site===site);if(!l.length)return"";const act=l.filter(v=>v.state==="Active").length;const fuel=cnt(l,"fuel"),make=cnt(l,"make"),yr=cnt(l,"year").sort((a,b)=>b[0]-a[0]);
     const wr=(typeof DEMAND_SITES!=="undefined"&&DEMAND_SITES[site])||null;
-    return `<article class="panel"><div class="track-h"><h3 style="margin:0">${site} · ${site==="ONT42"?"Primary":site==="ONT43"?"Add-on":"Planning"}</h3><span class="status">${l.length} tractors</span></div>
+    return `<article class="panel"><div class="track-h"><h3 style="margin:0">${site} · ${site==="ONT42"?"Primary":site==="ONT43"?"Add-On":"Planning"}</h3><span class="status">${l.length} tractors</span></div>
       <div class="ov-mini"><div><b>${l.filter(v=>v.own==="AZNG").length}</b><span>Amazon-owned</span></div><div><b>${act}</b><span>active</span></div><div><b>${l.length-act}</b><span>unavailable</span></div>${fuel.map(([f,n])=>`<div><b>${n}</b><span>${esc(titleCase(f))}</span></div>`).join("")}</div>
       <div class="ov-bars">${make.map(([m,n])=>`<div><span>${esc(titleCase(m))}</span><i><b style="width:${(n/l.length*100).toFixed(1)}%"></b></i><em>${n}</em></div>`).join("")}</div>
       <p class="sourceNote">Model years: ${yr.map(([y,n])=>`${y} (${n})`).join(" · ")}</p></article>`}).join("");

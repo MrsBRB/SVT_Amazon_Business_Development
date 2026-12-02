@@ -128,10 +128,10 @@ window.SVTReport = (() => {
         <div class="rp-kpis">${k.map(x => `<div class="rp-kpi ${x.tone || ""}"><span>${esc(x.label)}</span><b class="rp-num">${esc(x.v)}</b><small>${esc(x.sub || "")}</small></div>`).join("")}</div>
         <div class="rp-summary"><b>Summary.</b> ${esc(summary)}</div>
         <div class="rp-cols">
-          <div class="rp-sec"><h3>Progress by area<small>Complete · In progress or waiting</small></h3><div class="rp-prog">${prog || "<p>No items.</p>"}</div></div>
-          <div class="rp-sec"><h3>Risks &amp; blockers<small>Generated from current status</small></h3><ul class="rp-risks">${risks.map(x => `<li class="${x.lv}"><span>${x.lv === "high" ? "HIGH" : x.lv === "med" ? "MEDIUM" : "NOTE"}</span><div>${esc(x.t)}</div></li>`).join("") || `<li class="low"><span>NOTE</span><div>No open risks recorded.</div></li>`}</ul></div>
+          <div class="rp-sec"><h3>Progress by Area<small>Complete · In progress or waiting</small></h3><div class="rp-prog">${prog || "<p>No items.</p>"}</div></div>
+          <div class="rp-sec"><h3>Risks and Blockers<small>Generated from current status</small></h3><ul class="rp-risks">${risks.map(x => `<li class="${x.lv}"><span>${x.lv === "high" ? "HIGH" : x.lv === "med" ? "MEDIUM" : "NOTE"}</span><div>${esc(x.t)}</div></li>`).join("") || `<li class="low"><span>NOTE</span><div>No open risks recorded.</div></li>`}</ul></div>
         </div>
-        <div class="rp-sec"><h3>${esc(cfg.nextTitle || "Next actions")}<small>Dated items first, then open launch gates</small></h3>
+        <div class="rp-sec"><h3>${esc(cfg.nextTitle || "Next Actions")}<small>Dated items first, then open launch gates</small></h3>
           <table class="rp-tbl"><colgroup><col class="a"><col class="o"><col class="s"><col class="d"></colgroup><thead><tr><th>Action</th><th>${esc(cfg.ownerLabel || "Owner")}</th><th>Status</th><th>Due</th></tr></thead><tbody>${next.map(i => `<tr><td>${i.gate ? "<b>Gate</b> · " : ""}${esc(i.title)}</td><td>${esc(i.owner || "—")}</td><td><span class="rp-st ${stc(i.st)}">${esc(i.label || LABEL[i.st])}</span></td><td>${i.due ? esc(fmt(i.due)) : "To confirm"}</td></tr>`).join("")}</tbody></table></div>
       </div>
       <div class="rp-foot"><span><b>${esc(cfg.confidential)}</b> · ${esc(cfg.footNote || "")}</span><span>${esc(cfg.source || "")}</span></div>

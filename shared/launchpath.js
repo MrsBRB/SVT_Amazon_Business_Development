@@ -21,14 +21,14 @@ window.SVTLaunchPath = (() => {
   }
   // Readiness checklist (SVT Team view and hub): launch gates map onto the steps by id; a new gate falls back by area.
   const READINESS_STEPS = [
-    ["Sign the Reach agreement","Mike signs in DocHub. Reach can't activate SVT's account until it's signed.",["rd01","rd02"]],
-    ["Set up SVT in Reach and train the team","Service-provider account, locations ONT42 to ONT45 with hours and users, then web and mobile training.",["rd04","rd05","rd06","rd07","rd10","rd11"]],
-    ["Connect Reach to Amazon's Relay Garage","Reach sends the setup details to Edmund Park. Amazon needs 2–3 business days, then SVT confirms events flow both ways.",["rd08","rd09"]],
-    ["Decide the operating model and send Evan the capacity plan","Where repairs happen (VTC Fontana, on site, or both) and how much SVT can take each week.",["rd24","rd46","rd47"]],
-    ["Get site access and work areas ready","Avetta coverage, the ONT42 work area and stalls, and the ONT43 lot.",["rd13","rd14","rd15","rd16","rd35","rd31","rd32"]],
-    ["Technicians, parts and equipment ready","Techs assigned, shop hours and service levels, service units, parts, CNG tooling and the Phase 1 spend.",["rd17","rd18","rd19","rd20","rd34","rd36"]],
-    ["Confirm billing and approvals","Invoicing through DTNA / Corcentric and the pre-authorization limit in Reach.",["rd22","rd23"]],
-    ["Agree the start date and success measures with Evan","Go-live stays TBD until Evan confirms a date and FAS routes work requests to SVT.",["rd25","rd26","rd28"]]];
+    ["Reach Agreement","Mike signs in DocHub. Reach can't activate SVT's account until it's signed.",["rd01","rd02"]],
+    ["Reach Setup and Training","Service-provider account, locations ONT42 to ONT45 with hours and users, then web and mobile training.",["rd04","rd05","rd06","rd07","rd10","rd11"]],
+    ["Relay Garage Connection","Reach sends the setup details to Edmund Park. Amazon needs 2–3 business days, then SVT confirms events flow both ways.",["rd08","rd09"]],
+    ["Operating Model and Capacity","Where repairs happen (VTC Fontana, on site, or both) and how much SVT can take each week.",["rd24","rd46","rd47"]],
+    ["Site Access and Work Areas","Avetta coverage, the ONT42 work area and stalls, and the ONT43 lot.",["rd13","rd14","rd15","rd16","rd35","rd31","rd32"]],
+    ["Techs, Parts and Equipment","Techs assigned, shop hours and service levels, service units, parts, CNG tooling and the Phase 1 spend.",["rd17","rd18","rd19","rd20","rd34","rd36"]],
+    ["Billing and Approvals","Invoicing through DTNA / Corcentric and the pre-authorization limit in Reach.",["rd22","rd23"]],
+    ["Start Date and Success Measures","Go-live stays TBD until Evan confirms a date and FAS routes work requests to SVT.",["rd25","rd26","rd28"]]];
   const READINESS_AREA = {"Contract & terms":0,"Reach & Relay Garage":1,"Site access & safety":4,"ONT43 site":4,"People, parts & equipment":5,"Billing":6,"Scope & success measures":7,"Communication":7};
   const READINESS_STATE = {"Ready": "done", "In progress": "prog", "Waiting": "wait", "Blocked": "blocked"};
   function renderReadiness(gates, opt) {

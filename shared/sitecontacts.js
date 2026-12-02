@@ -26,9 +26,9 @@ window.SVTSiteContacts = (() => {
   // render(site, {program:true}) returns an HTML block for a site panel.
   function render(site, o = {}) {
     const on = ONSITE[site] || [];
-    let h = `<div class="sc"><div class="sc-h">Amazon on-site contacts <span>stay with the site after go-live</span></div>`;
+    let h = `<div class="sc"><div class="sc-h">On-Site Contacts <span>stay with the site after go-live</span></div>`;
     h += on.length ? `<ul class="sc-list">${on.map(row).join("")}</ul>` : `<p class="sc-none">None named yet. To be confirmed with Evan.</p>`;
-    if (o.program) h += `<div class="sc-h" style="margin-top:12px">Amazon program contacts <span>all ONT sites</span></div><ul class="sc-list">${PROGRAM.map(row).join("")}</ul>`;
+    if (o.program) h += `<div class="sc-h" style="margin-top:12px">Program Contacts <span>all ONT sites</span></div><ul class="sc-list">${PROGRAM.map(row).join("")}</ul>`;
     return h + `</div>`;
   }
   return { ONSITE, PROGRAM, render };
