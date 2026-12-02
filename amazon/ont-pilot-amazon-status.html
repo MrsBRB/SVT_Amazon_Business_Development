@@ -122,6 +122,28 @@ nav .navsep{border-top:1px solid #5b6b7f;margin:14px 10px}
 .sc-list li{border:1px solid var(--line,#e0e6ec);border-radius:6px;padding:9px 11px;display:grid;gap:2px;font-size:13px}
 .sc-list b{color:var(--ink)}.sc-list span{color:var(--muted)}.sc-list small{color:var(--muted);font-size:12px}
 .sc-none{font-size:13px;color:var(--muted);margin:6px 0 0}
+/* Before launch: top-level launch actions (shared/launchpath.js) */
+.lp{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.lp-step{display:grid;grid-template-columns:34px 1fr 90px;gap:14px;align-items:start;padding:12px 14px;border-radius:8px;background:rgba(127,140,160,.14);border-left:4px solid #8a9bb3}
+.lp-done{border-left-color:#34d399}.lp-prog{border-left-color:#f5b83d}.lp-wait{border-left-color:#ff8a92}.lp-blocked{border-left-color:#ff5c6c}
+.lp-n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:rgba(127,140,160,.3)}
+.lp-done .lp-n{background:#34d399;color:#0f1a2b}
+.lp-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.lp-head b{font-size:16px}
+.lp-st{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;padding:2px 8px;border-radius:999px;background:rgba(127,140,160,.3)}
+.lp-done .lp-st{background:#34d399;color:#0f1a2b}.lp-prog .lp-st{background:#f5b83d;color:#0f1a2b}.lp-wait .lp-st{background:#ff8a92;color:#0f1a2b}.lp-blocked .lp-st{background:#ff5c6c;color:#0f1a2b}
+.lp-why{margin:4px 0 0;font-size:13px;opacity:.8}
+.lp-next{all:unset;cursor:pointer;display:block;margin-top:6px;font-size:13px;line-height:1.4}.lp-next span{font-weight:700}.lp-next em{font-style:normal;opacity:.75}
+.lp-next:hover,.lp-next:focus-visible{text-decoration:underline}.lp-next:focus-visible{outline:2px solid #f5b83d;outline-offset:2px}
+.lp-count{text-align:right}.lp-count b{display:block;font-size:20px;line-height:1.1}.lp-count span{font-size:11px;opacity:.75}
+.lp-sum{margin:12px 0 0;font-size:12px;opacity:.78}
+@media(max-width:700px){.lp-step{grid-template-columns:30px 1fr}.lp-count{grid-column:2;text-align:left;display:flex;gap:6px;align-items:baseline}}
+/* Site picker and per-site roll-up pages */
+.site-pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.site-pick button{border:1px solid var(--line,#d6dee8);background:var(--surface,#fff);color:var(--ink);border-radius:8px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;text-align:left;line-height:1.2}
+.site-pick button small{display:block;font-weight:400;font-size:11.5px;color:var(--muted)}
+.site-pick button[aria-pressed="true"]{border-color:var(--navy,#1d3557);box-shadow:inset 0 -3px 0 var(--red,#d7263d)}
+/* Narrow cards (hub site cards): stack the progress row */
+.sc .sp-row{grid-template-columns:1fr;gap:6px}.sc .sp-num{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.sc .sp-num span{display:inline}
 
 /* One-page progress report (US Letter). Fixed light palette so the PDF and print look the same in any theme. */
 .rp-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
@@ -185,6 +207,8 @@ nav .navsep{border-top:1px solid #5b6b7f;margin:14px 10px}
 .rp .rp-tbl th{font-size:8.5px;padding:4px 6px}.rp .rp-tbl td{font-size:9px;padding:3px 6px}
 .rp p{margin:0;color:inherit;line-height:1.4}
 
+.kv{display:grid;grid-template-columns:120px 1fr;gap:8px 14px;font-size:14px;margin:12px 0 0}.kv dt{color:var(--muted);font-weight:600}.kv dd{margin:0;min-width:0}
+@media(max-width:700px){.kv{grid-template-columns:1fr}}
 </style>
 
 <div class="shell">
@@ -469,6 +493,7 @@ window.SVTSiteContacts = (() => {
       ["Daniel Padilla", "ONT43 site team", "Coordinates units with SVT"],
       ["Leonardo Ruiz", "ONT43 site team", "Coordinates units with SVT"]
     ],
+    ONT44: [],
     ONT45: []
   };
   const PROGRAM = [
@@ -481,11 +506,68 @@ window.SVTSiteContacts = (() => {
   function render(site, o = {}) {
     const on = ONSITE[site] || [];
     let h = `<div class="sc"><div class="sc-h">Amazon on-site contacts <span>stay with the site after go-live</span></div>`;
-    h += on.length ? `<ul class="sc-list">${on.map(row).join("")}</ul>` : `<p class="sc-none">None named yet. To be confirmed with Evan once ${esc(site)} is in scope.</p>`;
+    h += on.length ? `<ul class="sc-list">${on.map(row).join("")}</ul>` : `<p class="sc-none">None named yet. To be confirmed with Evan.</p>`;
     if (o.program) h += `<div class="sc-h" style="margin-top:12px">Amazon program contacts <span>all ONT sites</span></div><ul class="sc-list">${PROGRAM.map(row).join("")}</ul>`;
     return h + `</div>`;
   }
   return { ONSITE, PROGRAM, render };
+})();
+</script>
+<script>/* Before launch: the few top-level actions that must be done before any pilot site can launch.
+   Shared by all three dashboards. Each page maps its own checklist items onto the steps.
+   SVTLaunchPath.render({steps}) where
+   steps = [{title, why, items:[{id, title, owner, state}]}]
+   o.link(id) may return the attribute that opens an item (default data-open="id").
+   state is one of "done", "prog", "wait", "blocked", "todo".
+   A step is Done when every item is done. Otherwise it takes its most urgent open state
+   (blocked, then waiting, then in progress), and shows the next open item with its owner. */
+window.SVTLaunchPath = (() => {
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const LABEL = {done: "Done", prog: "In progress", wait: "Waiting", blocked: "Blocked", todo: "Not started"};
+  const RANK = {blocked: 0, wait: 1, prog: 2, todo: 3, done: 4};
+  function roll(items) {
+    if (!items.length) return "todo";
+    if (items.every(i => i.state === "done")) return "done";
+    const open = items.filter(i => i.state !== "done");
+    if (open.some(i => i.state === "blocked")) return "blocked";
+    if (open.some(i => i.state === "wait")) return "wait";
+    if (items.some(i => i.state === "prog" || i.state === "done")) return "prog";
+    return "todo";
+  }
+  // Readiness checklist (SVT Team view and hub): launch gates map onto the steps by id; a new gate falls back by area.
+  const READINESS_STEPS = [
+    ["Sign the Reach agreement","Mike signs in DocHub. Reach can't activate SVT's account until it's signed.",["rd01","rd02"]],
+    ["Set up SVT in Reach and train the team","Service-provider account, locations ONT42 to ONT45 with hours and users, then web and mobile training.",["rd04","rd05","rd06","rd07","rd10","rd11"]],
+    ["Connect Reach to Amazon's Relay Garage","Reach sends the setup details to Edmund Park. Amazon needs 2–3 business days, then SVT confirms events flow both ways.",["rd08","rd09"]],
+    ["Decide the operating model and send Evan the capacity plan","Where repairs happen (VTC Fontana, on site, or both) and how much SVT can take each week.",["rd24","rd46","rd47"]],
+    ["Get site access and work areas ready","Avetta coverage, the ONT42 work area and stalls, and the ONT43 lot.",["rd13","rd14","rd15","rd16","rd35","rd31","rd32"]],
+    ["Technicians, parts and equipment ready","Techs assigned, shop hours and service levels, service units, parts, CNG tooling and the Phase 1 spend.",["rd17","rd18","rd19","rd20","rd34","rd36"]],
+    ["Confirm billing and approvals","Invoicing through DTNA / Corcentric and the pre-authorization limit in Reach.",["rd22","rd23"]],
+    ["Agree the start date and success measures with Evan","Go-live stays TBD until Evan confirms a date and FAS routes work requests to SVT.",["rd25","rd26","rd28"]]];
+  const READINESS_AREA = {"Contract & terms":0,"Reach & Relay Garage":1,"Site access & safety":4,"ONT43 site":4,"People, parts & equipment":5,"Billing":6,"Scope & success measures":7,"Communication":7};
+  const READINESS_STATE = {"Ready": "done", "In progress": "prog", "Waiting": "wait", "Blocked": "blocked"};
+  function renderReadiness(gates, opt) {
+    const used = new Set(READINESS_STEPS.flatMap(x => x[2]));
+    return render(Object.assign({steps: READINESS_STEPS.map(([title, why, ids], i) => ({title, why,
+      items: gates.filter(r => ids.includes(r.id) || (!used.has(r.id) && READINESS_AREA[r.area] === i))
+        .sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id))
+        .map(r => ({id: r.id, title: r.item, owner: r.owner, state: READINESS_STATE[r.status] || "todo"}))}))}, opt || {}));
+  }
+  function render(o) {
+    const steps = o.steps.filter(s => s.items.length);
+    const doneN = steps.filter(s => roll(s.items) === "done").length;
+    const rows = steps.map((s, i) => {
+      const st = roll(s.items), d = s.items.filter(x => x.state === "done").length;
+      const next = s.items.filter(x => x.state !== "done").sort((a, b) => RANK[a.state] - RANK[b.state])[0];
+      return `<li class="lp-step lp-${st}"><span class="lp-n">${st === "done" ? "✓" : i + 1}</span>
+        <div class="lp-main"><div class="lp-head"><b>${esc(s.title)}</b><span class="lp-st">${LABEL[st]}</span></div>
+        ${s.why ? `<p class="lp-why">${esc(s.why)}</p>` : ""}
+        ${next ? `<button type="button" class="lp-next" ${o.link ? o.link(next.id) : `data-open="${esc(next.id)}"`}><span>Next:</span> ${esc(next.title)}${next.owner ? ` <em>· ${esc(next.owner)}</em>` : ""}</button>` : ""}</div>
+        <div class="lp-count"><b>${d}/${s.items.length}</b><span>steps done</span></div></li>`;
+    }).join("");
+    return `<ol class="lp">${rows}</ol><p class="lp-sum">${doneN} of ${steps.length} launch actions done. Each action rolls up the launch gates behind it. Click <b>Next</b> to open the item.</p>`;
+  }
+  return { render, renderReadiness, roll, READINESS_STEPS };
 })();
 </script>
 <script>
@@ -511,22 +593,36 @@ const gates=()=>S.tasks.filter(t=>t.gate);
 
 function card(t){return `<button class="task" data-open="${esc(t.id)}"><div class="between"><span class="eyebrow">${esc(t.stream)}</span>${t.gate?'<span class="gate">LAUNCH GATE</span>':""}</div><h3>${esc(t.title)}</h3><p>${esc(t.detail)}</p>${t.status==="Blocked"?`<p class="blk"><b>Blocked by:</b> ${t.blockedBy?esc((S.tasks.find(x=>x.id===t.blockedBy)||{}).title||"Task unavailable"):"not chosen yet. Open to choose the blocking task."}</p>`:""}<div class="tags"><span class="status ${stCls(t.status)}">${esc(t.status)}</span><span>${esc(t.site)}</span></div><div class="taskfoot"><span>${esc(t.owner)}</span><small>${t.due?esc(fmtDue(t.due)):"Date unconfirmed"}</small></div></button>`}
 
-function siteDemand(){return `<section aria-label="Site work demand"><div class="sectionhead"><h2>Site work demand · Amazon-provided snapshot</h2><small>Work types &amp; makes / models</small></div><p class="sourceNote">Historical work-request mix for support planning. Counts describe supplied records, not today’s open backlog or unique work orders.</p>${["ONT42","ONT43"].map(site=>{const d=DEMAND[site];return `<details class="panel compact"><summary>${site} · ${site==="ONT42"?"Primary":"Add-on"}<span>${d.records} work-request records · ${d.units} vehicles</span></summary><div class="demandGrid"><div><h3>Type of work</h3><div class="tags">${d.categories.map(([n,c])=>`<span>${esc(n)} <b>${c}</b></span>`).join("")}</div><p><b>Common components:</b> ${d.components.map(([n,c])=>`${esc(n)} (${c})`).join(" · ")}</p><p><b>Examples from Amazon’s descriptions:</b> ${site==="ONT42"?"Clutch replacement; transmission faults / no shifting; engine shutdown and low fuel or oil pressure; IPPC calibration.":"Transmission shift-solenoid faults (5910); radar calibration; radiator / engine leaks; misfire alerts; wiring and electrical faults."}</p><p class="sourceNote">Category counts count each distinct concern once per record. A record may have multiple concerns, so totals exceed the record count.</p></div><div><h3>Makes &amp; models needing support</h3><div class="tablewrap"><table><thead><tr><th>Make / model</th><th>Vehicles</th><th>WR records</th></tr></thead><tbody>${d.models.map(m=>`<tr><td>${esc(m.model)}</td><td>${m.units}</td><td>${m.records}</td></tr>`).join("")}</tbody></table></div></div></div><p class="sourceNote"><b>Sources:</b> Amazon’s DTNA WR Data.xlsx, Services sheet; site selected by Asset Domicile Site. Makes/models matched by Equipment ID to ATS Asset Inventory 2026-10-30.xlsx (October 29 snapshot). ${site==="ONT42"?"107 of 108 records matched; one vehicle has no inventory match.":"All 17 records matched."} Work-request modified dates in this subset: ${d.dateRange[0]}–${d.dateRange[1]}. These are modified dates, not opened dates. Multiple requests can refer to the same vehicle.</p><p><b>Planning implication:</b> ${site==="ONT42"?"Prioritize Cascadia transmission / clutch and engine diagnostic capability; retain support pathways for Volvo, International and Peterbilt.":"Plan Cascadia transmission and electrical diagnostics, with Volvo support and cooling / engine capability."} This is a planning interpretation of the supplied mix; confirm current demand with Amazon.</p></details>`}).join("")}</section>`}
+function siteDemand(only){return `<section aria-label="Site work demand"><div class="sectionhead"><h2>Site work demand · Amazon-provided snapshot</h2><small>Work types &amp; makes / models</small></div><p class="sourceNote">Historical work-request mix for support planning. Counts describe supplied records, not today’s open backlog or unique work orders.</p>${(only?[only]:["ONT42","ONT43"]).map(site=>{const d=DEMAND[site];return `<details class="panel compact"><summary>${site} · ${site==="ONT42"?"Primary":"Add-on"}<span>${d.records} work-request records · ${d.units} vehicles</span></summary><div class="demandGrid"><div><h3>Type of work</h3><div class="tags">${d.categories.map(([n,c])=>`<span>${esc(n)} <b>${c}</b></span>`).join("")}</div><p><b>Common components:</b> ${d.components.map(([n,c])=>`${esc(n)} (${c})`).join(" · ")}</p><p><b>Examples from Amazon’s descriptions:</b> ${site==="ONT42"?"Clutch replacement; transmission faults / no shifting; engine shutdown and low fuel or oil pressure; IPPC calibration.":"Transmission shift-solenoid faults (5910); radar calibration; radiator / engine leaks; misfire alerts; wiring and electrical faults."}</p><p class="sourceNote">Category counts count each distinct concern once per record. A record may have multiple concerns, so totals exceed the record count.</p></div><div><h3>Makes &amp; models needing support</h3><div class="tablewrap"><table><thead><tr><th>Make / model</th><th>Vehicles</th><th>WR records</th></tr></thead><tbody>${d.models.map(m=>`<tr><td>${esc(m.model)}</td><td>${m.units}</td><td>${m.records}</td></tr>`).join("")}</tbody></table></div></div></div><p class="sourceNote"><b>Sources:</b> Amazon’s DTNA WR Data.xlsx, Services sheet; site selected by Asset Domicile Site. Makes/models matched by Equipment ID to ATS Asset Inventory 2026-10-30.xlsx (October 29 snapshot). ${site==="ONT42"?"107 of 108 records matched; one vehicle has no inventory match.":"All 17 records matched."} Work-request modified dates in this subset: ${d.dateRange[0]}–${d.dateRange[1]}. These are modified dates, not opened dates. Multiple requests can refer to the same vehicle.</p><p><b>Planning implication:</b> ${site==="ONT42"?"Prioritize Cascadia transmission / clutch and engine diagnostic capability; retain support pathways for Volvo, International and Peterbilt.":"Plan Cascadia transmission and electrical diagnostics, with Volvo support and cooling / engine capability."} This is a planning interpretation of the supplied mix; confirm current demand with Amazon.</p></details>`}).join("")}</section>`}
 
 function ring(done,total,prog){prog=prog||0;const r=70,c=2*Math.PI*r,p=total?done/total:0,q=total?prog/total:0;const arc=(len,off,col,w)=>len>0?`<circle cx="77.5" cy="77.5" r="${r}" fill="none" stroke="${col}" stroke-width="${w}" stroke-dasharray="${len.toFixed(1)} ${c.toFixed(1)}" stroke-dashoffset="${(-off).toFixed(1)}" transform="rotate(-90 77.5 77.5)"/>`:"";return `<div class="ring-wrap"><div class="ring" role="img" aria-label="${done} of ${total} gates complete, ${prog} in progress"><svg viewBox="0 0 155 155" width="100%" height="100%"><circle cx="77.5" cy="77.5" r="${r}" fill="none" stroke="#3d5675" stroke-width="10"/>${arc(c*q,c*p,"#f5b83d",13)}${arc(c*p,0,"#34d399",13)}</svg><div><strong>${ready?done+"/"+total:"—"}</strong><span>gates complete</span>${ready&&prog?`<span class="ring-prog">+${prog} in progress</span>`:""}</div></div><div class="ring-key"><span><i style="background:#34d399"></i>Done ${ready?done:"—"}</span><span><i style="background:#f5b83d"></i>In progress ${ready?prog:"—"}</span><span><i style="background:#3d5675;outline:1px solid #8aa0b8"></i>Not started / waiting ${ready?total-done-prog:"—"}</span></div></div>`}
 
 const AM_SHARED=["Project-wide","Both sites"];
-const AM_SITES=[["ONT42","Primary site",t=>t.site==="ONT42"||AM_SHARED.includes(t.site)],["ONT43","Add-on site",t=>t.site==="ONT43"||AM_SHARED.includes(t.site)],["ONT45","Next site",t=>t.site==="ONT45"]];
+const AM_SITES=[["ONT42","Primary site",t=>t.site==="ONT42"||AM_SHARED.includes(t.site)],["ONT43","Add-on site",t=>t.site==="ONT43"||AM_SHARED.includes(t.site)],["ONT44","In Reach setup",t=>t.site==="ONT44"||t.site==="Project-wide"],["ONT45","In Reach setup",t=>t.site==="ONT45"||t.site==="Project-wide"]];
 const AM_SEG=[["Done","#34d399",t=>t.status==="Done"],["In progress","#f5b83d",t=>t.status==="In progress"],["Awaiting or blocked","#ff8a92",t=>/^Awaiting|^Blocked/.test(t.status||"")],["Not started","#5b7391",t=>!t.status||t.status==="Not started"]];
+// Before launch: the top-level actions every site needs (shared/launchpath.js). Tasks map by id; new launch gates fall back to the last step.
+const LP_STEPS=[
+ ["Sign the Reach service agreement","Needed before Reach can activate SVT's service-provider account.",["agreement"]],
+ ["Set up SVT in Reach and train the team","Service-provider account, pilot locations with hours and users, then web and mobile training.",["session","intake","activate","location","training"]],
+ ["Connect Reach to Amazon's Relay Garage","Reach sends the setup details to Amazon. Amazon needs 2–3 business days, then the event flow is validated.",["handoff","connection"]],
+ ["Confirm the repair location plan","Where repairs happen at each site, following the site visit.",["visitheld","visit"]],
+ ["Site access and safety confirmed","Insurance and site entry, contractor safety coverage and safe repair areas.",["coi","avetta","access","ont43lot","ont43req"]],
+ ["Technicians, parts and service units ready","Technicians, service levels and hours, parts and mobile service units.",["techs","hours","parts","units"]],
+ ["Confirm invoicing and pre-authorization","Invoicing through DTNA / Corcentric and the pre-authorization threshold in Reach.",["invoicing","preauth"]],
+ ["Confirm the launch date and validate end to end","Go-live is set once the steps above are complete and Amazon confirms the date.",["scope","ont42","date","test"]]];
+const lpState=t=>t.status==="Done"?"done":t.status==="Blocked"?"blocked":/^Awaiting/.test(t.status||"")?"wait":t.status==="In progress"?"prog":"todo";
+function launchPath(){
+  const g=gates(),used=new Set(LP_STEPS.flatMap(x=>x[2])),last=LP_STEPS.length-1;
+  return SVTLaunchPath.render({steps:LP_STEPS.map(([title,why,ids],i)=>({title,why,items:g.filter(t=>ids.includes(t.id)||(!used.has(t.id)&&i===last)).sort((a,b)=>ids.indexOf(a.id)-ids.indexOf(b.id)).map(t=>({id:t.id,title:t.title,owner:t.owner,state:lpState(t)}))}))});
+}
 function vOverview(){
   const g=gates(),done=g.filter(t=>t.status==="Done").length,m=meta();
   const latest=S.activity.slice().sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,5);
   const next=tasksSorted().filter(t=>t.status!=="Done"&&t.gate).sort((a,b)=>(a.priority==="High"?0:1)-(b.priority==="High"?0:1)).slice(0,3);
   const gl=m.goLive?(m.goLiveLabel||fmtDue(m.goLive).replace(/, \d{4}$/,"")):"TBD";
-  return `<div class="hero sp-hero"><div class="sp-top"><div><span class="eyebrow">Task progress by site</span><h2>Where each site stands</h2></div><div class="heroTags" style="margin-top:0"><span>Go-live: ${esc(gl)}${m.goLive?" · "+(m.goLiveConfirmed?"confirmed":"unconfirmed"):""}</span><span>Gates complete: ${ready?done+" of "+g.length:"—"}</span></div></div>${ready?SVTSiteProgress.render({doneWord:"done",segs:AM_SEG,note:"Pilot-wide tasks (Reach, Relay Garage, agreements) count toward every site.",rows:AM_SITES.map(([code,role,fn])=>({code,role,items:S.tasks.filter(fn),isGate:t=>!!t.gate,shared:S.tasks.filter(t=>AM_SHARED.includes(t.site)).length}))}):'<p class="sp-sub">Loading…</p>'}</div>
+  return `<div class="hero sp-hero"><div class="sp-top"><div><span class="eyebrow">Before launch</span><h2>What must be done before any site can launch</h2></div><div class="heroTags" style="margin-top:0"><span>Go-live: ${esc(gl)}${m.goLive?" · "+(m.goLiveConfirmed?"confirmed":"unconfirmed"):""}</span><span>Gates complete: ${ready?done+" of "+g.length:"—"}</span></div></div>${ready?launchPath():'<p class="lp-sum">Loading the launch gates…</p>'}</div>
   <div class="stats"><article><span>Open launch gates</span><strong>${ready?g.length-done:"—"}</strong><small>Awaiting evidence or confirmation</small></article><article><span>Waiting on input</span><strong>${ready?S.tasks.filter(t=>t.status.startsWith("Awaiting")).length:"—"}</strong><small>Team and partner dependencies</small></article><article><span>In progress</span><strong>${ready?S.tasks.filter(t=>t.status==="In progress").length:"—"}</strong><small>Active actions</small></article><article><span>Blocked</span><strong>${ready?S.tasks.filter(t=>t.status==="Blocked").length:"—"}</strong><small>Resolve before proceeding</small></article></div>
   <div class="alert"><b>Confirm the launch commitment</b><p>${esc(m.commitmentNote||"Go-live is proposed for after Thanksgiving. Validate Reach onboarding/training and the 2–3 business day Amazon connection lead time before confirming the date.")}</p></div>
-  ${siteDemand()}
   <div class="sectionhead"><h2>Shared next actions</h2><button class="link" data-tab="board">View all →</button></div>
   <div class="cards">${next.map(card).join("")||`<div class="empty">No open launch gates.</div>`}</div>
   <div class="twocol"><article class="panel"><h2>Launch path</h2><div class="track"><b>Reach onboarding</b><p>Activate service-provider account, set up locations and users, complete web and mobile training.</p></div><div class="track"><b>Amazon connection</b><p>Reach sends setup details to Edmund Park. Amazon connects Relay Garage; team validates service-event flow and acceptance criteria.</p></div></article>
@@ -545,11 +641,23 @@ function vBoard(){
   <div class="toolbar">${sel("status","Filter status",["All statuses",...STATUSES])}${sel("owner","Filter owner",["All owners",...owners])}<button id="toggle-view">${F.view==="Board"?"Table view":"Board view"}</button></div>${body}`;
 }
 
+// Sites tab: one roll-up page per site (details, contacts, launch progress, then the site's work-request history).
+let SITE_SEL="ONT42";
+const AM_SITE_INFO={
+ ONT42:{status:"Confirmed primary site",place:"Ontario · Middle Mile · San Bernardino, CA · AFP / APP yard",kv:[["Fleet","226 tractors (Amazon inventory, Oct 29): 144 Amazon-owned, 133 of them CNG"],["Space","Limited onsite space. Confirm the safe repair area and the offsite route for complex work."],["Coverage","SVT Corona / Inland Empire"]]},
+ ONT43:{status:"Add-on site",place:"Ontario · Middle Mile · 11081 Cherry Ave, Fontana, CA · AFP / APP yard",kv:[["Fleet","147 tractors (Amazon inventory, Oct 29): 107 Amazon-owned, 106 of them CNG"],["Space","Unpaved lot. Confirm the working area, add-on activation date and coverage separately."],["Coverage","SVT Corona / Inland Empire"]]},
+ ONT44:{status:"In Reach setup",place:"Ontario · Middle Mile",kv:[["Scope","Included in the Reach setup so the full ONT42 to ONT45 cluster is covered (Dec 2)."],["Site details","Address, yard and site contacts to confirm."],["Coverage","SVT Corona / Inland Empire (to confirm)"]]},
+ ONT45:{status:"In Reach setup",place:"Ontario · Middle Mile · 19295 Harvill Ave, Perris, CA 92570",kv:[["Fleet","109 tractors (Amazon inventory, Oct 29): 57 Amazon-owned, 49 of them CNG"],["Scope","Included in the Reach setup alongside ONT42 and ONT43 (Dec 2)."],["Coverage","SVT Corona / Inland Empire (to confirm)"]]}};
 function vSites(){
-  const SC={ONT42:["Confirmed primary site","Limited onsite space. Confirm safe repair area and offsite route for complex work."],ONT43:["Add-on site","Confirm add-on activation date, working area and coverage separately."]};
-  return `${siteDemand()}<div class="twocol">${["ONT42","ONT43"].map(s=>`<article class="panel site"><span class="eyebrow">Ontario · Middle Mile</span><h2>${s}</h2><span class="status">${SC[s][0]}</span><p>${SC[s][1]}</p><p>Operating hours, coverage and first-event readiness require confirmation.</p>${SVTSiteContacts.render(s,{program:s==="ONT42"})}</article>`).join("")}</div>
-  <h2>Launch readiness gates</h2><p>Primary go-live requires sign-off. Track add-on readiness by site.</p>
-  <div class="checklist">${tasksSorted().filter(t=>t.gate).map(t=>`<button data-open="${esc(t.id)}"><span>${t.status==="Done"?"☑":"□"} ${esc(t.title)}</span><span class="status ${stCls(t.status)}">${esc(t.status)}</span></button>`).join("")||'<p class="empty">No gates yet.</p>'}</div>`;
+  const c=SITE_SEL,I=AM_SITE_INFO[c],row=AM_SITES.find(x=>x[0]===c),its=S.tasks.filter(row[2]).sort((a,b)=>(!!b.gate-!!a.gate)),open=its.filter(t=>t.status!=="Done");
+  const pick=`<div class="site-pick" role="group" aria-label="Choose a site">${AM_SITES.map(([k,role])=>`<button type="button" data-site-pick="${k}" aria-pressed="${k===c}">${k}<small>${esc(role)}</small></button>`).join("")}</div>`;
+  return `${pick}<article class="panel site"><span class="eyebrow">${esc(I.place)}</span><div class="between"><h2 style="margin:6px 0 0">${c} · ${esc(row[1])}</h2><span class="status">${esc(I.status)}</span></div><dl class="kv">${I.kv.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>${SVTSiteContacts.render(c,{program:true})}</article>
+  <article class="panel"><h3 style="margin:0">Launch progress at ${esc(c)}</h3>
+  <div style="margin-top:14px">${ready?SVTSiteProgress.render({doneWord:"done",segs:AM_SEG,rows:[{code:c,role:row[1],items:its,isGate:t=>!!t.gate,shared:its.filter(t=>AM_SHARED.includes(t.site)).length}]}):'<p class="sp-sub">Loading…</p>'}</div>
+  <h3 style="margin:18px 0 4px">Still open (${open.length})</h3>
+  <div class="checklist">${open.map(t=>`<button data-open="${esc(t.id)}"><span>□ ${esc(t.title)}${t.gate?' <small>· launch gate</small>':""}</span><span class="status ${stCls(t.status)}">${esc(t.status)}</span></button>`).join("")||'<p class="empty">Nothing open for this site.</p>'}</div>
+  <p class="sourceNote" style="margin-top:10px">Pilot-wide tasks (Reach, Relay Garage, agreements) count toward every site they cover.</p></article>
+  ${c==="ONT42"||c==="ONT43"?siteDemand(c):""}`;
 }
 
 const GROUPS=[["Launch decisions & blockers",5],["Reach onboarding & training",8],["Site readiness & vehicle / WO review",8],["Technology & future integration",5],["Other open actions & expansion",6]];
@@ -680,6 +788,7 @@ function closeDrawer(){$("#drawer-root").innerHTML="";const b=document.querySele
 
 document.addEventListener("click",e=>{
   const tb=e.target.closest("[data-tab]");if(tb){setTab(tb.dataset.tab);return}
+  const sp=e.target.closest("[data-site-pick]");if(sp){SITE_SEL=sp.dataset.sitePick;render();return}
   if(e.target.closest("[data-close]")||e.target.matches("[data-close-scrim]")){closeDrawer();return}
   const o=e.target.closest("[data-open]");if(o){const t=S.tasks.find(x=>x.id===o.dataset.open);if(t)openDrawer(t);return}
   if(e.target.closest("#add")){if(db&&canWrite)openDrawer(null);return}

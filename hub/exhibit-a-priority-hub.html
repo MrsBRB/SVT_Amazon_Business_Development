@@ -333,6 +333,28 @@ nav .navsep{border-top:1px solid #5b6b7f;margin:14px 10px}
 .sc-list li{border:1px solid var(--line,#e0e6ec);border-radius:6px;padding:9px 11px;display:grid;gap:2px;font-size:13px}
 .sc-list b{color:var(--ink)}.sc-list span{color:var(--muted)}.sc-list small{color:var(--muted);font-size:12px}
 .sc-none{font-size:13px;color:var(--muted);margin:6px 0 0}
+/* Before launch: top-level launch actions (shared/launchpath.js) */
+.lp{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.lp-step{display:grid;grid-template-columns:34px 1fr 90px;gap:14px;align-items:start;padding:12px 14px;border-radius:8px;background:rgba(127,140,160,.14);border-left:4px solid #8a9bb3}
+.lp-done{border-left-color:#34d399}.lp-prog{border-left-color:#f5b83d}.lp-wait{border-left-color:#ff8a92}.lp-blocked{border-left-color:#ff5c6c}
+.lp-n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:rgba(127,140,160,.3)}
+.lp-done .lp-n{background:#34d399;color:#0f1a2b}
+.lp-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.lp-head b{font-size:16px}
+.lp-st{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;padding:2px 8px;border-radius:999px;background:rgba(127,140,160,.3)}
+.lp-done .lp-st{background:#34d399;color:#0f1a2b}.lp-prog .lp-st{background:#f5b83d;color:#0f1a2b}.lp-wait .lp-st{background:#ff8a92;color:#0f1a2b}.lp-blocked .lp-st{background:#ff5c6c;color:#0f1a2b}
+.lp-why{margin:4px 0 0;font-size:13px;opacity:.8}
+.lp-next{all:unset;cursor:pointer;display:block;margin-top:6px;font-size:13px;line-height:1.4}.lp-next span{font-weight:700}.lp-next em{font-style:normal;opacity:.75}
+.lp-next:hover,.lp-next:focus-visible{text-decoration:underline}.lp-next:focus-visible{outline:2px solid #f5b83d;outline-offset:2px}
+.lp-count{text-align:right}.lp-count b{display:block;font-size:20px;line-height:1.1}.lp-count span{font-size:11px;opacity:.75}
+.lp-sum{margin:12px 0 0;font-size:12px;opacity:.78}
+@media(max-width:700px){.lp-step{grid-template-columns:30px 1fr}.lp-count{grid-column:2;text-align:left;display:flex;gap:6px;align-items:baseline}}
+/* Site picker and per-site roll-up pages */
+.site-pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.site-pick button{border:1px solid var(--line,#d6dee8);background:var(--surface,#fff);color:var(--ink);border-radius:8px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;text-align:left;line-height:1.2}
+.site-pick button small{display:block;font-weight:400;font-size:11.5px;color:var(--muted)}
+.site-pick button[aria-pressed="true"]{border-color:var(--navy,#1d3557);box-shadow:inset 0 -3px 0 var(--red,#d7263d)}
+/* Narrow cards (hub site cards): stack the progress row */
+.sc .sp-row{grid-template-columns:1fr;gap:6px}.sc .sp-num{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.sc .sp-num span{display:inline}
 
 /* One-page progress report (US Letter). Fixed light palette so the PDF and print look the same in any theme. */
 .rp-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
@@ -877,6 +899,7 @@ window.SVTSiteContacts = (() => {
       ["Daniel Padilla", "ONT43 site team", "Coordinates units with SVT"],
       ["Leonardo Ruiz", "ONT43 site team", "Coordinates units with SVT"]
     ],
+    ONT44: [],
     ONT45: []
   };
   const PROGRAM = [
@@ -889,11 +912,68 @@ window.SVTSiteContacts = (() => {
   function render(site, o = {}) {
     const on = ONSITE[site] || [];
     let h = `<div class="sc"><div class="sc-h">Amazon on-site contacts <span>stay with the site after go-live</span></div>`;
-    h += on.length ? `<ul class="sc-list">${on.map(row).join("")}</ul>` : `<p class="sc-none">None named yet. To be confirmed with Evan once ${esc(site)} is in scope.</p>`;
+    h += on.length ? `<ul class="sc-list">${on.map(row).join("")}</ul>` : `<p class="sc-none">None named yet. To be confirmed with Evan.</p>`;
     if (o.program) h += `<div class="sc-h" style="margin-top:12px">Amazon program contacts <span>all ONT sites</span></div><ul class="sc-list">${PROGRAM.map(row).join("")}</ul>`;
     return h + `</div>`;
   }
   return { ONSITE, PROGRAM, render };
+})();
+</script>
+<script>/* Before launch: the few top-level actions that must be done before any pilot site can launch.
+   Shared by all three dashboards. Each page maps its own checklist items onto the steps.
+   SVTLaunchPath.render({steps}) where
+   steps = [{title, why, items:[{id, title, owner, state}]}]
+   o.link(id) may return the attribute that opens an item (default data-open="id").
+   state is one of "done", "prog", "wait", "blocked", "todo".
+   A step is Done when every item is done. Otherwise it takes its most urgent open state
+   (blocked, then waiting, then in progress), and shows the next open item with its owner. */
+window.SVTLaunchPath = (() => {
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const LABEL = {done: "Done", prog: "In progress", wait: "Waiting", blocked: "Blocked", todo: "Not started"};
+  const RANK = {blocked: 0, wait: 1, prog: 2, todo: 3, done: 4};
+  function roll(items) {
+    if (!items.length) return "todo";
+    if (items.every(i => i.state === "done")) return "done";
+    const open = items.filter(i => i.state !== "done");
+    if (open.some(i => i.state === "blocked")) return "blocked";
+    if (open.some(i => i.state === "wait")) return "wait";
+    if (items.some(i => i.state === "prog" || i.state === "done")) return "prog";
+    return "todo";
+  }
+  // Readiness checklist (SVT Team view and hub): launch gates map onto the steps by id; a new gate falls back by area.
+  const READINESS_STEPS = [
+    ["Sign the Reach agreement","Mike signs in DocHub. Reach can't activate SVT's account until it's signed.",["rd01","rd02"]],
+    ["Set up SVT in Reach and train the team","Service-provider account, locations ONT42 to ONT45 with hours and users, then web and mobile training.",["rd04","rd05","rd06","rd07","rd10","rd11"]],
+    ["Connect Reach to Amazon's Relay Garage","Reach sends the setup details to Edmund Park. Amazon needs 2–3 business days, then SVT confirms events flow both ways.",["rd08","rd09"]],
+    ["Decide the operating model and send Evan the capacity plan","Where repairs happen (VTC Fontana, on site, or both) and how much SVT can take each week.",["rd24","rd46","rd47"]],
+    ["Get site access and work areas ready","Avetta coverage, the ONT42 work area and stalls, and the ONT43 lot.",["rd13","rd14","rd15","rd16","rd35","rd31","rd32"]],
+    ["Technicians, parts and equipment ready","Techs assigned, shop hours and service levels, service units, parts, CNG tooling and the Phase 1 spend.",["rd17","rd18","rd19","rd20","rd34","rd36"]],
+    ["Confirm billing and approvals","Invoicing through DTNA / Corcentric and the pre-authorization limit in Reach.",["rd22","rd23"]],
+    ["Agree the start date and success measures with Evan","Go-live stays TBD until Evan confirms a date and FAS routes work requests to SVT.",["rd25","rd26","rd28"]]];
+  const READINESS_AREA = {"Contract & terms":0,"Reach & Relay Garage":1,"Site access & safety":4,"ONT43 site":4,"People, parts & equipment":5,"Billing":6,"Scope & success measures":7,"Communication":7};
+  const READINESS_STATE = {"Ready": "done", "In progress": "prog", "Waiting": "wait", "Blocked": "blocked"};
+  function renderReadiness(gates, opt) {
+    const used = new Set(READINESS_STEPS.flatMap(x => x[2]));
+    return render(Object.assign({steps: READINESS_STEPS.map(([title, why, ids], i) => ({title, why,
+      items: gates.filter(r => ids.includes(r.id) || (!used.has(r.id) && READINESS_AREA[r.area] === i))
+        .sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id))
+        .map(r => ({id: r.id, title: r.item, owner: r.owner, state: READINESS_STATE[r.status] || "todo"}))}))}, opt || {}));
+  }
+  function render(o) {
+    const steps = o.steps.filter(s => s.items.length);
+    const doneN = steps.filter(s => roll(s.items) === "done").length;
+    const rows = steps.map((s, i) => {
+      const st = roll(s.items), d = s.items.filter(x => x.state === "done").length;
+      const next = s.items.filter(x => x.state !== "done").sort((a, b) => RANK[a.state] - RANK[b.state])[0];
+      return `<li class="lp-step lp-${st}"><span class="lp-n">${st === "done" ? "✓" : i + 1}</span>
+        <div class="lp-main"><div class="lp-head"><b>${esc(s.title)}</b><span class="lp-st">${LABEL[st]}</span></div>
+        ${s.why ? `<p class="lp-why">${esc(s.why)}</p>` : ""}
+        ${next ? `<button type="button" class="lp-next" ${o.link ? o.link(next.id) : `data-open="${esc(next.id)}"`}><span>Next:</span> ${esc(next.title)}${next.owner ? ` <em>· ${esc(next.owner)}</em>` : ""}</button>` : ""}</div>
+        <div class="lp-count"><b>${d}/${s.items.length}</b><span>steps done</span></div></li>`;
+    }).join("");
+    return `<ol class="lp">${rows}</ol><p class="lp-sum">${doneN} of ${steps.length} launch actions done. Each action rolls up the launch gates behind it. Click <b>Next</b> to open the item.</p>`;
+  }
+  return { render, renderReadiness, roll, READINESS_STEPS };
 })();
 </script>
 <script>
@@ -934,9 +1014,9 @@ const SCHEMA = {
     ["title","Title","text",true],["url","Link","url"],["obj","Initiative","select",false,Object.keys(OBJS)],
     ["role","Role","select",false,["Core","Supporting","Retire"]],["kind","Kind","select",false,["Artifact","Meeting","Doc"]],["updated","Last updated","date"],["what","What it gives you","textarea"]]},
   readiness:{label:"Readiness item",fields:[
-    ["item","Item","text",true],["area","Area","select",false,["Contract & terms","Reach & Relay Garage","Site access & safety","People, parts & equipment","Billing","Scope & success measures","Communication","ONT43 site","ONT45 site"]],
+    ["item","Item","text",true],["area","Area","select",false,["Contract & terms","Reach & Relay Garage","Site access & safety","People, parts & equipment","Billing","Scope & success measures","Communication","ONT43 site","ONT44 site","ONT45 site"]],
     ["status","Status","select",false,["Not started","In progress","Waiting","Blocked","Ready"]],["gate","Blocks go-live?","select",false,["Gate","Nice to have"]],
-    ["site","Site","select",false,["ONT42 + ONT43","ONT42","ONT43","ONT45"]],["owner","Owner","text"],["due","Due","date"],["evidence","Evidence / where it stands","textarea"],["ref","Pilot dashboard id","text"],["order","Order","number"]]},
+    ["site","Site","select",false,["ONT42 to ONT45","ONT42 + ONT43","ONT42","ONT43","ONT44","ONT45"]],["owner","Owner","text"],["due","Due","date"],["evidence","Evidence / where it stands","textarea"],["ref","Pilot dashboard id","text"],["order","Order","number"]]},
   docs:{label:"Document",fields:[
     ["name","File name","text",true],["obj","Initiative","select",false,Object.keys(OBJS)],["category","Category","select",false,DOC_CATS],
     ["docDate","Document date","date"],["note","What it is / why it matters","textarea"]]},
@@ -1065,6 +1145,12 @@ function renderApproval(){
   $("#reg-tasks").innerHTML = listOr(openTasks("VA"),"No open approval actions.");
   $("#reg-log").innerHTML = listOr(S.log.filter(l=>l.obj==="VA").sort((a,b)=>(pd(b.date)||0)-(pd(a.date)||0)).slice(0,6),"No entries yet.",logLine);
 }
+const HUB_SP_SEG=[["Ready","#34d399",r=>r.status==="Ready"],["In progress","#f5b83d",r=>r.status==="In progress"],["Waiting or blocked","#ff8a92",r=>r.status==="Waiting"||r.status==="Blocked"],["Not started","#8a9bb3",r=>!["Ready","In progress","Waiting","Blocked"].includes(r.status)]];
+const HUB_SP_ROWS=[["ONT42","Primary site",r=>r.site==="ONT42"||r.site==="ONT42 + ONT43"||r.site==="ONT42 to ONT45"],["ONT43","Add-on site",r=>r.site==="ONT43"||r.site==="ONT42 + ONT43"||r.site==="ONT42 to ONT45"],["ONT44","In Reach setup (Evan, Dec 2)",r=>r.site==="ONT44"||r.site==="ONT42 to ONT45"],["ONT45","In Reach setup (Evan, Dec 2)",r=>r.site==="ONT45"||r.site==="ONT42 to ONT45"]];
+function siteProgressRow(code){
+  const r=HUB_SP_ROWS.find(x=>x[0]===code); if(!r||!window.SVTSiteProgress) return "";
+  return `<div class="sc"><div class="sc-h">Launch progress</div><div style="margin-top:8px">${SVTSiteProgress.render({doneWord:"ready",segs:HUB_SP_SEG,rows:[{code,role:r[1],items:S.readiness.filter(r[2]),isGate:x=>x.gate!=="Nice to have",shared:S.readiness.filter(x=>x.site==="ONT42 to ONT45"||(/^ONT4[23]$/.test(code)&&x.site==="ONT42 + ONT43")).length}]})}</div></div>`;
+}
 function siteCard(s){
   const L=lvl(s.stage); let lad=""; for(let i=0;i<LADDER.length;i++) lad+=`<i class="${L>=i?"f":""}" title="${LADDER[i]}"></i>`;
   const pill=s.stage==="Blocked"?"bad":L>=lvl("Live")?"ok":L>=lvl("Pilot agreed")?"info":"";
@@ -1079,7 +1165,7 @@ function siteCard(s){
       ${s.coverage?`<dt>Coverage</dt><dd>${esc(s.coverage)}</dd>`:""}
       ${s.gate?`<dt>To convert</dt><dd>${esc(s.gate)}</dd>`:""}
       ${s.next?`<dt>Next</dt><dd>${esc(s.next)}${s.due?` <span class="${dd!==null&&dd<0?"overdue":"muted"}">· ${fmtD(s.due)}</span>`:""}</dd>`:""}
-    </dl>${/^ONT4[235]$/.test(s.code)&&window.SVTSiteContacts?SVTSiteContacts.render(s.code):""}</div>`;
+    </dl>${/^ONT4[2-5]$/.test(s.code)?siteProgressRow(s.code)+(window.SVTSiteContacts?SVTSiteContacts.render(s.code):""):""}</div>`;
 }
 function renderStations(){
   const mm=sitesOf("Middle Mile"), lm=sitesOf("Last Mile");
@@ -1099,10 +1185,7 @@ function renderReadiness(){
   const st=rdStats(); const d=GO_LIVE?days(GO_LIVE):null;
   const pct=st.n?Math.round(st.ready/st.n*100):0;
   const overdue=S.readiness.filter(r=>r.status!=="Ready"&&days(r.due)!==null&&days(r.due)<0).length;
-  $("#rd-sites").innerHTML=`<h3 style="margin-top:0">Where each site stands</h3>`+SVTSiteProgress.render({doneWord:"ready",
-    segs:[["Ready","#34d399",r=>r.status==="Ready"],["In progress","#f5b83d",r=>r.status==="In progress"],["Waiting or blocked","#ff8a92",r=>r.status==="Waiting"||r.status==="Blocked"],["Not started","#8a9bb3",r=>!["Ready","In progress","Waiting","Blocked"].includes(r.status)]],
-    note:"Shared items (Reach, Relay Garage, contracts) count toward both ONT42 and ONT43.",
-    rows:[["ONT42","Primary site",r=>r.site==="ONT42"||r.site==="ONT42 + ONT43"],["ONT43","Add-on site",r=>r.site==="ONT43"||r.site==="ONT42 + ONT43"],["ONT45","Planning, not yet in scope",r=>r.site==="ONT45"]].map(([code,role,fn])=>({code,role,items:S.readiness.filter(fn),isGate:r=>r.gate!=="Nice to have",shared:code==="ONT45"?0:S.readiness.filter(r=>r.site==="ONT42 + ONT43").length}))});
+  $("#rd-sites").innerHTML=`<h3 style="margin-top:0">Before launch: what must be done before any site can launch</h3><p class="small muted" style="margin:0 0 12px">Per-site progress is on each ONT site card under Stations.</p>`+SVTLaunchPath.renderReadiness(S.readiness.filter(r=>r.gate!=="Nice to have"),{link:id=>`data-edit="readiness:${esc(id)}"`});
   $("#rd-summary").innerHTML=`
     <div class="panel"><h3>Go-live target</h3><div class="big num" style="font-family:var(--f-head);font-size:30px;font-weight:700">${GO_LIVE?fmtD(GO_LIVE):"TBD"}</div>
       <div class="small muted">${GO_LIVE?(d>=0?d+" days away":"passed "+(-d)+" days ago")+". Not yet an agreed Amazon start date.":"Set once the operating model (VTC Fontana) is confirmed with Amazon and the Reach setup is complete."}</div></div>

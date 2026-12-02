@@ -14,6 +14,7 @@ window.SVTSiteContacts = (() => {
       ["Daniel Padilla", "ONT43 site team", "Coordinates units with SVT"],
       ["Leonardo Ruiz", "ONT43 site team", "Coordinates units with SVT"]
     ],
+    ONT44: [],
     ONT45: []
   };
   const PROGRAM = [
@@ -26,7 +27,7 @@ window.SVTSiteContacts = (() => {
   function render(site, o = {}) {
     const on = ONSITE[site] || [];
     let h = `<div class="sc"><div class="sc-h">Amazon on-site contacts <span>stay with the site after go-live</span></div>`;
-    h += on.length ? `<ul class="sc-list">${on.map(row).join("")}</ul>` : `<p class="sc-none">None named yet. To be confirmed with Evan once ${esc(site)} is in scope.</p>`;
+    h += on.length ? `<ul class="sc-list">${on.map(row).join("")}</ul>` : `<p class="sc-none">None named yet. To be confirmed with Evan.</p>`;
     if (o.program) h += `<div class="sc-h" style="margin-top:12px">Amazon program contacts <span>all ONT sites</span></div><ul class="sc-list">${PROGRAM.map(row).join("")}</ul>`;
     return h + `</div>`;
   }

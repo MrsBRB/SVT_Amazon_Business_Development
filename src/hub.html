@@ -438,6 +438,7 @@ section[data-view]>.head p{font-size:15px}
 <script>/*@LIVE_JS*/</script>
 <script>/*@SITEPROG_JS*/</script>
 <script>/*@SITECONTACTS_JS*/</script>
+<script>/*@LAUNCHPATH_JS*/</script>
 <script>
 (() => {
 const TERM_END = new Date("2027-01-31T23:59:59");
@@ -476,9 +477,9 @@ const SCHEMA = {
     ["title","Title","text",true],["url","Link","url"],["obj","Initiative","select",false,Object.keys(OBJS)],
     ["role","Role","select",false,["Core","Supporting","Retire"]],["kind","Kind","select",false,["Artifact","Meeting","Doc"]],["updated","Last updated","date"],["what","What it gives you","textarea"]]},
   readiness:{label:"Readiness item",fields:[
-    ["item","Item","text",true],["area","Area","select",false,["Contract & terms","Reach & Relay Garage","Site access & safety","People, parts & equipment","Billing","Scope & success measures","Communication","ONT43 site","ONT45 site"]],
+    ["item","Item","text",true],["area","Area","select",false,["Contract & terms","Reach & Relay Garage","Site access & safety","People, parts & equipment","Billing","Scope & success measures","Communication","ONT43 site","ONT44 site","ONT45 site"]],
     ["status","Status","select",false,["Not started","In progress","Waiting","Blocked","Ready"]],["gate","Blocks go-live?","select",false,["Gate","Nice to have"]],
-    ["site","Site","select",false,["ONT42 + ONT43","ONT42","ONT43","ONT45"]],["owner","Owner","text"],["due","Due","date"],["evidence","Evidence / where it stands","textarea"],["ref","Pilot dashboard id","text"],["order","Order","number"]]},
+    ["site","Site","select",false,["ONT42 to ONT45","ONT42 + ONT43","ONT42","ONT43","ONT44","ONT45"]],["owner","Owner","text"],["due","Due","date"],["evidence","Evidence / where it stands","textarea"],["ref","Pilot dashboard id","text"],["order","Order","number"]]},
   docs:{label:"Document",fields:[
     ["name","File name","text",true],["obj","Initiative","select",false,Object.keys(OBJS)],["category","Category","select",false,DOC_CATS],
     ["docDate","Document date","date"],["note","What it is / why it matters","textarea"]]},
@@ -607,6 +608,12 @@ function renderApproval(){
   $("#reg-tasks").innerHTML = listOr(openTasks("VA"),"No open approval actions.");
   $("#reg-log").innerHTML = listOr(S.log.filter(l=>l.obj==="VA").sort((a,b)=>(pd(b.date)||0)-(pd(a.date)||0)).slice(0,6),"No entries yet.",logLine);
 }
+const HUB_SP_SEG=[["Ready","#34d399",r=>r.status==="Ready"],["In progress","#f5b83d",r=>r.status==="In progress"],["Waiting or blocked","#ff8a92",r=>r.status==="Waiting"||r.status==="Blocked"],["Not started","#8a9bb3",r=>!["Ready","In progress","Waiting","Blocked"].includes(r.status)]];
+const HUB_SP_ROWS=[["ONT42","Primary site",r=>r.site==="ONT42"||r.site==="ONT42 + ONT43"||r.site==="ONT42 to ONT45"],["ONT43","Add-on site",r=>r.site==="ONT43"||r.site==="ONT42 + ONT43"||r.site==="ONT42 to ONT45"],["ONT44","In Reach setup (Evan, Dec 2)",r=>r.site==="ONT44"||r.site==="ONT42 to ONT45"],["ONT45","In Reach setup (Evan, Dec 2)",r=>r.site==="ONT45"||r.site==="ONT42 to ONT45"]];
+function siteProgressRow(code){
+  const r=HUB_SP_ROWS.find(x=>x[0]===code); if(!r||!window.SVTSiteProgress) return "";
+  return `<div class="sc"><div class="sc-h">Launch progress</div><div style="margin-top:8px">${SVTSiteProgress.render({doneWord:"ready",segs:HUB_SP_SEG,rows:[{code,role:r[1],items:S.readiness.filter(r[2]),isGate:x=>x.gate!=="Nice to have",shared:S.readiness.filter(x=>x.site==="ONT42 to ONT45"||(/^ONT4[23]$/.test(code)&&x.site==="ONT42 + ONT43")).length}]})}</div></div>`;
+}
 function siteCard(s){
   const L=lvl(s.stage); let lad=""; for(let i=0;i<LADDER.length;i++) lad+=`<i class="${L>=i?"f":""}" title="${LADDER[i]}"></i>`;
   const pill=s.stage==="Blocked"?"bad":L>=lvl("Live")?"ok":L>=lvl("Pilot agreed")?"info":"";
@@ -621,7 +628,7 @@ function siteCard(s){
       ${s.coverage?`<dt>Coverage</dt><dd>${esc(s.coverage)}</dd>`:""}
       ${s.gate?`<dt>To convert</dt><dd>${esc(s.gate)}</dd>`:""}
       ${s.next?`<dt>Next</dt><dd>${esc(s.next)}${s.due?` <span class="${dd!==null&&dd<0?"overdue":"muted"}">· ${fmtD(s.due)}</span>`:""}</dd>`:""}
-    </dl>${/^ONT4[235]$/.test(s.code)&&window.SVTSiteContacts?SVTSiteContacts.render(s.code):""}</div>`;
+    </dl>${/^ONT4[2-5]$/.test(s.code)?siteProgressRow(s.code)+(window.SVTSiteContacts?SVTSiteContacts.render(s.code):""):""}</div>`;
 }
 function renderStations(){
   const mm=sitesOf("Middle Mile"), lm=sitesOf("Last Mile");
@@ -641,10 +648,7 @@ function renderReadiness(){
   const st=rdStats(); const d=GO_LIVE?days(GO_LIVE):null;
   const pct=st.n?Math.round(st.ready/st.n*100):0;
   const overdue=S.readiness.filter(r=>r.status!=="Ready"&&days(r.due)!==null&&days(r.due)<0).length;
-  $("#rd-sites").innerHTML=`<h3 style="margin-top:0">Where each site stands</h3>`+SVTSiteProgress.render({doneWord:"ready",
-    segs:[["Ready","#34d399",r=>r.status==="Ready"],["In progress","#f5b83d",r=>r.status==="In progress"],["Waiting or blocked","#ff8a92",r=>r.status==="Waiting"||r.status==="Blocked"],["Not started","#8a9bb3",r=>!["Ready","In progress","Waiting","Blocked"].includes(r.status)]],
-    note:"Shared items (Reach, Relay Garage, contracts) count toward both ONT42 and ONT43.",
-    rows:[["ONT42","Primary site",r=>r.site==="ONT42"||r.site==="ONT42 + ONT43"],["ONT43","Add-on site",r=>r.site==="ONT43"||r.site==="ONT42 + ONT43"],["ONT45","Planning, not yet in scope",r=>r.site==="ONT45"]].map(([code,role,fn])=>({code,role,items:S.readiness.filter(fn),isGate:r=>r.gate!=="Nice to have",shared:code==="ONT45"?0:S.readiness.filter(r=>r.site==="ONT42 + ONT43").length}))});
+  $("#rd-sites").innerHTML=`<h3 style="margin-top:0">Before launch: what must be done before any site can launch</h3><p class="small muted" style="margin:0 0 12px">Per-site progress is on each ONT site card under Stations.</p>`+SVTLaunchPath.renderReadiness(S.readiness.filter(r=>r.gate!=="Nice to have"),{link:id=>`data-edit="readiness:${esc(id)}"`});
   $("#rd-summary").innerHTML=`
     <div class="panel"><h3>Go-live target</h3><div class="big num" style="font-family:var(--f-head);font-size:30px;font-weight:700">${GO_LIVE?fmtD(GO_LIVE):"TBD"}</div>
       <div class="small muted">${GO_LIVE?(d>=0?d+" days away":"passed "+(-d)+" days ago")+". Not yet an agreed Amazon start date.":"Set once the operating model (VTC Fontana) is confirmed with Amazon and the Reach setup is complete."}</div></div>
