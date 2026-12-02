@@ -108,7 +108,7 @@ window.SVTReport = (() => {
     const pct = gates.length ? Math.round(gDone / gates.length * 100) : 0;
     const k = cfg.kpis || [
       {label:"Launch gates complete", v:`${gDone}/${gates.length}`, sub:`${pct}% of gates`, tone:"green"},
-      {label:"Days to proposed go-live", v: cfg.goLive ? Math.max(0, days(now, cfg.goLive)) : "—", sub: cfg.goLive ? `${fmt(cfg.goLive, {month:"short", day:"numeric", year:"numeric"})} · ${cfg.goLiveConfirmed ? "confirmed" : "unconfirmed"}` : "", tone:""},
+      {label: cfg.goLive ? "Days to proposed go-live" : "Go-live date", v: cfg.goLive ? Math.max(0, days(now, cfg.goLive)) : "TBD", sub: cfg.goLive ? `${fmt(cfg.goLive, {month:"short", day:"numeric", year:"numeric"})} · ${cfg.goLiveConfirmed ? "confirmed" : "unconfirmed"}` : "To be confirmed", tone:""},
       {label:"In progress", v: items.filter(i => i.st === "prog").length, sub:"Active now", tone:""},
       {label:"Waiting on input", v: items.filter(i => i.st === "wait").length, sub:"Team and partners", tone:""},
       {label:"Blocked / past due", v: items.filter(i => i.st !== "done" && (i.st === "blocked" || (i.due && D(i.due) < now))).length, sub:"Need a decision", tone:"red"}];

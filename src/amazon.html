@@ -63,8 +63,8 @@ function vOverview(){
   const g=gates(),done=g.filter(t=>t.status==="Done").length,m=meta();
   const latest=S.activity.slice().sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,5);
   const next=tasksSorted().filter(t=>t.status!=="Done"&&t.gate).sort((a,b)=>(a.priority==="High"?0:1)-(b.priority==="High"?0:1)).slice(0,3);
-  const gl=m.goLiveLabel||fmtDue(m.goLive||"2026-12-07").replace(/, \d{4}$/,"");
-  return `<div class="hero sp-hero"><div class="sp-top"><div><span class="eyebrow">Task progress by site</span><h2>Where each site stands</h2></div><div class="heroTags" style="margin-top:0"><span>Proposed go-live: ${esc(gl)} · ${m.goLiveConfirmed?"confirmed":"unconfirmed"}</span><span>Gates complete: ${ready?done+" of "+g.length:"—"}</span></div></div>${ready?SVTSiteProgress.render({doneWord:"done",segs:AM_SEG,note:"Pilot-wide tasks (Reach, Relay Garage, agreements) count toward every site.",rows:AM_SITES.map(([code,role,fn])=>({code,role,items:S.tasks.filter(fn),isGate:t=>!!t.gate,shared:S.tasks.filter(t=>AM_SHARED.includes(t.site)).length}))}):'<p class="sp-sub">Loading…</p>'}</div>
+  const gl=m.goLive?(m.goLiveLabel||fmtDue(m.goLive).replace(/, \d{4}$/,"")):"TBD";
+  return `<div class="hero sp-hero"><div class="sp-top"><div><span class="eyebrow">Task progress by site</span><h2>Where each site stands</h2></div><div class="heroTags" style="margin-top:0"><span>Go-live: ${esc(gl)}${m.goLive?" · "+(m.goLiveConfirmed?"confirmed":"unconfirmed"):""}</span><span>Gates complete: ${ready?done+" of "+g.length:"—"}</span></div></div>${ready?SVTSiteProgress.render({doneWord:"done",segs:AM_SEG,note:"Pilot-wide tasks (Reach, Relay Garage, agreements) count toward every site.",rows:AM_SITES.map(([code,role,fn])=>({code,role,items:S.tasks.filter(fn),isGate:t=>!!t.gate,shared:S.tasks.filter(t=>AM_SHARED.includes(t.site)).length}))}):'<p class="sp-sub">Loading…</p>'}</div>
   <div class="stats"><article><span>Open launch gates</span><strong>${ready?g.length-done:"—"}</strong><small>Awaiting evidence or confirmation</small></article><article><span>Waiting on input</span><strong>${ready?S.tasks.filter(t=>t.status.startsWith("Awaiting")).length:"—"}</strong><small>Team and partner dependencies</small></article><article><span>In progress</span><strong>${ready?S.tasks.filter(t=>t.status==="In progress").length:"—"}</strong><small>Active actions</small></article><article><span>Blocked</span><strong>${ready?S.tasks.filter(t=>t.status==="Blocked").length:"—"}</strong><small>Resolve before proceeding</small></article></div>
   <div class="alert"><b>Confirm the launch commitment</b><p>${esc(m.commitmentNote||"Go-live is proposed for after Thanksgiving. Validate Reach onboarding/training and the 2–3 business day Amazon connection lead time before confirming the date.")}</p></div>
   ${siteDemand()}
@@ -105,26 +105,26 @@ function vStandup(){
 const ST={"Done":"done","In progress":"prog","Awaiting response":"wait","Awaiting confirmation":"wait","Blocked":"blocked","Not started":"todo"};
 const LOGO_SRC="data:image/png;base64,__LOGO__";
 function reportCfg(){
-  const m=meta(), gl=m.goLive||"2026-12-07", R=SVTReport;
+  const m=meta(), gl=m.goLive||"", R=SVTReport, pe=gl||"2026-12-31";
   const items=tasksSorted().map(t=>({id:t.id,title:t.title,st:ST[t.status]||"todo",label:t.status,gate:!!t.gate,due:t.due,owner:t.owner,stream:t.stream}));
   const by=id=>items.find(i=>i.id===id)||{};
   const extra=[];
-  const cut=R.addBiz(gl,-3);
-  if(by("handoff").st==="todo") extra.push({lv:R.days(new Date(),cut)<=1?"high":"med",t:`Amazon connection hasn't started. It takes 2–3 business days after Reach sends the setup details, so they need to reach Amazon by ${R.fmt(cut)} to hold ${R.fmt(gl)}.`});
+  const cut=gl?R.addBiz(gl,-3):null;
+  if(by("handoff").st==="todo") extra.push({lv:R.days(new Date(),cut)<=1?"high":"med",t:`Amazon connection hasn't started. It takes 2–3 business days after Reach sends the setup details, ${cut?`, so they need to reach Amazon by ${R.fmt(cut)} to hold ${R.fmt(gl)}`:" before a go-live date can be set"}.`});
   if(by("activate").st!=="done") extra.push({lv:"med",t:"Reach service-provider activation isn't complete. Location setup, users and training all follow it."});
-  if(!m.goLiveConfirmed) extra.push({lv:"med",t:`${R.fmt(gl)} is a proposed go-live, not a commitment. Confirm it once onboarding, training and the Amazon connection have dates.`});
+  if(!m.goLiveConfirmed) extra.push({lv:"med",t:gl?`${R.fmt(gl)} is a proposed go-live, not a commitment. Confirm it once onboarding, training and the Amazon connection have dates.`:"Go-live date is TBD. It will be set once onboarding, training and the Amazon connection have dates."});
   return {id:"rp-amazon",logo:LOGO_SRC,eyebrow:"SVT Fleet Solutions × Amazon Middle Mile",title:"ONT42 / ONT43 Pilot · Progress Report",subtitle:"ONT42 primary · ONT43 add-on · Reach web and mobile with a native Relay Garage connection",
-    items,goLive:gl,goLiveConfirmed:!!m.goLiveConfirmed,range:["2026-11-02","2027-01-10"],
+    items,goLive:gl||null,goLiveConfirmed:!!m.goLiveConfirmed,range:["2026-11-02","2027-01-10"],
     phases:[{label:"Scope & site selection",start:"2026-11-06",end:"2026-11-17",ids:["scope","visitheld"]},
       {label:"Reach onboarding & activation",start:"2026-11-16",end:"2026-11-25",ids:["intake","session","agreement","activate"]},
       {label:"Location setup & users",start:"2026-11-18",end:"2026-11-25",ids:["location","hours"]},
-      {label:"Amazon connection (Relay Garage)",start:"2026-11-30",end:R.addBiz(gl,-1),ids:["handoff","connection"]},
-      {label:"Training & end-to-end test",start:"2026-11-30",end:R.addBiz(gl,-1),ids:["training","test"]},
-      {label:"Site & service readiness",start:"2026-11-17",end:gl,ids:["visit","coi","avetta","access","ont42","techs","units","parts","backlog","invoicing","preauth"]},
-      {label:"ONT42 go-live",milestone:true,date:gl,note:`Proposed ${R.fmt(gl)}${m.goLiveConfirmed?"":" · unconfirmed"}`},
+      {label:"Amazon connection (Relay Garage)",start:"2026-11-30",end:R.addBiz(pe,-1),ids:["handoff","connection"]},
+      {label:"Training & end-to-end test",start:"2026-11-30",end:R.addBiz(pe,-1),ids:["training","test"]},
+      {label:"Site & service readiness",start:"2026-11-17",end:pe,ids:["visit","coi","avetta","access","ont42","techs","units","parts","backlog","invoicing","preauth"]},
+      ...(gl?[{label:"ONT42 go-live",milestone:true,date:gl,note:`Proposed ${R.fmt(gl)}${m.goLiveConfirmed?"":" · unconfirmed"}`}]:[]),
       {label:"ONT43 add-on",start:"2026-12-14",end:"2026-12-23",ids:["ont43","ont43lot","ont43req"]},
-      {label:"Pilot measurement",start:gl,end:"2027-01-08",ids:["measures"]}],
-    lines:[{date:"2026-11-26",label:"THANKSGIVING",color:"#8a96a6"},{date:gl,label:"GO-LIVE",color:"#1c365e"}],
+      {label:"Pilot measurement",start:pe,end:"2027-01-08",ids:["measures"]}],
+    lines:[{date:"2026-11-26",label:"THANKSGIVING",color:"#8a96a6"},...(gl?[{date:gl,label:"GO-LIVE",color:"#1c365e"}]:[])],
     progress:STREAMS.map(s=>({label:s,match:i=>i.stream===s})).filter(g=>items.some(g.match)),
     extraRisks:extra,timelineNote:"Planned windows from the proposed launch plan. Dates are not commitments.",
     confidential:"Prepared for Amazon Middle Mile",footNote:"Shared pilot status from SVT Fleet Solutions",source:"Source: Amazon pilot view, live records"};

@@ -355,7 +355,7 @@ window.SVTReport = (() => {
     const pct = gates.length ? Math.round(gDone / gates.length * 100) : 0;
     const k = cfg.kpis || [
       {label:"Launch gates complete", v:`${gDone}/${gates.length}`, sub:`${pct}% of gates`, tone:"green"},
-      {label:"Days to proposed go-live", v: cfg.goLive ? Math.max(0, days(now, cfg.goLive)) : "—", sub: cfg.goLive ? `${fmt(cfg.goLive, {month:"short", day:"numeric", year:"numeric"})} · ${cfg.goLiveConfirmed ? "confirmed" : "unconfirmed"}` : "", tone:""},
+      {label: cfg.goLive ? "Days to proposed go-live" : "Go-live date", v: cfg.goLive ? Math.max(0, days(now, cfg.goLive)) : "TBD", sub: cfg.goLive ? `${fmt(cfg.goLive, {month:"short", day:"numeric", year:"numeric"})} · ${cfg.goLiveConfirmed ? "confirmed" : "unconfirmed"}` : "To be confirmed", tone:""},
       {label:"In progress", v: items.filter(i => i.st === "prog").length, sub:"Active now", tone:""},
       {label:"Waiting on input", v: items.filter(i => i.st === "wait").length, sub:"Team and partners", tone:""},
       {label:"Blocked / past due", v: items.filter(i => i.st !== "done" && (i.st === "blocked" || (i.due && D(i.due) < now))).length, sub:"Need a decision", tone:"red"}];
@@ -495,7 +495,10 @@ window.SVTSiteProgress = (() => {
 <script>
 (() => {
 const DEMAND={"ONT42":{"records":108,"units":49,"categories":[["Transmission",37],["Engine",34],["Accessories",11],["Check Engine Light",10],["Brakes",7],["Electrical",6],["HVAC",5],["Fuel",4],["Exhaust",4],["Body",3],["Chassis",2],["Doors",1],["Steering",1],["APU",1]],"components":[["Transmission Assembly",30],["Engine Assembly",18],["Accessories Components",7],["Air Conditioning",5],["Coolant",5],["CEL Overall Issue",5],["Engine Shutdown",4],["Exhaust System",4]],"models":[{"model":"FREIGHTLINER NEW CASCADIA PRL-23K","records":69,"units":21},{"model":"FREIGHTLINER CASCADIA PRL-23K","records":27,"units":17},{"model":"VOLVO VNL64T300","records":5,"units":4},{"model":"FREIGHTLINER Cascadia","records":2,"units":2},{"model":"INTERNATIONAL LT625 6x4","records":1,"units":1},{"model":"VOLVO VNR64T300","records":1,"units":1},{"model":"Inventory match unavailable","records":1,"units":1},{"model":"VOLVO VNL64T760","records":1,"units":1},{"model":"PETERBILT 579","records":1,"units":1}],"dateRange":["2025-09-12","2026-10-26"]},"ONT43":{"records":17,"units":12,"categories":[["Transmission",6],["Electrical",5],["Engine",4],["Suspension",1],["HVAC",1],["Fuel",1],["Body",1]],"components":[["Engine Assembly",3],["Transmission Assembly",3],["Electrical System",2],["Solenoid Assembly",2],["Modules",1],["Cooling System",1],["Suspension Assembly",1],["Air Conditioning",1]],"models":[{"model":"FREIGHTLINER NEW CASCADIA PRL-23K","records":11,"units":7},{"model":"FREIGHTLINER Cascadia","records":3,"units":2},{"model":"VOLVO VNL64T300","records":3,"units":3}],"dateRange":["2025-10-03","2026-10-27"]}};
-const GO_LIVE="2026-12-07";
+// Go-live is TBD (Brooke, Dec 2, 2026): set a "YYYY-MM-DD" date here once Amazon and SVT confirm it.
+const GO_LIVE="";
+const GL_TXT=()=>GO_LIVE?fmtD(GO_LIVE):"TBD";
+const PLAN_END=GO_LIVE||"2026-12-31";
 const AREAS=["Contract & terms","Reach & Relay Garage","Site access & safety","People, parts & equipment","Billing","Scope & success measures","Communication","ONT43 site","ONT45 site"];
 const STAT=["Not started","In progress","Waiting","Blocked","Ready"];
 const SITES=["ONT42 + ONT43","ONT42","ONT43","ONT45"];
@@ -564,12 +567,11 @@ function siteProgress(){
     rows:SP_SITES.map(([code,role,fn])=>({code,role,items:S.readiness.filter(fn),isGate,shared:code==="ONT45"?0:S.readiness.filter(r=>r.site==="ONT42 + ONT43").length}))})}
 function vOverview(){
   const g=gates(),done=g.filter(r=>r.status==="Ready").length,all=S.readiness;
-  const cut=SVTReport.addBiz(GO_LIVE,-3);
   const next=items().filter(r=>r.status!=="Ready"&&isGate(r)).sort((a,b)=>(a.due?0:1)-(b.due?0:1)||String(a.due).localeCompare(String(b.due))).slice(0,3);
   const latest=S.updates.slice().sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,5);
-  return `<div class="hero sp-hero"><div class="sp-top"><div><span class="eyebrow">Task progress by site</span><h2>Where each site stands</h2></div><div class="heroTags" style="margin-top:0"><span>Proposed go-live: ${esc(fmtD(GO_LIVE))} · unconfirmed</span><span>${days(GO_LIVE)>=0?days(GO_LIVE)+" days to go":"Target passed"}</span><span>Gates ready: ${ready?done+" of "+g.length:"—"}</span></div></div>${siteProgress()}</div>
+  return `<div class="hero sp-hero"><div class="sp-top"><div><span class="eyebrow">Task progress by site</span><h2>Where each site stands</h2></div><div class="heroTags" style="margin-top:0"><span>Go-live: ${GO_LIVE?esc(fmtD(GO_LIVE))+" · unconfirmed":"TBD"}</span>${GO_LIVE?`<span>${days(GO_LIVE)>=0?days(GO_LIVE)+" days to go":"Target passed"}</span>`:""}<span>Gates ready: ${ready?done+" of "+g.length:"—"}</span></div></div>${siteProgress()}</div>
   <div class="stats"><article><span>Open launch gates</span><strong>${ready?g.length-done:"—"}</strong><small>Must be Ready before go-live</small></article><article><span>Waiting on others</span><strong>${ready?all.filter(r=>r.status==="Waiting").length:"—"}</strong><small>Team and partner dependencies</small></article><article><span>In progress</span><strong>${ready?all.filter(r=>r.status==="In progress").length:"—"}</strong><small>Active items</small></article><article><span>Blocked</span><strong>${ready?all.filter(r=>r.status==="Blocked").length:"—"}</strong><small>Resolve before proceeding</small></article></div>
-  <div class="alert"><b>Hold the ${esc(fmtD(GO_LIVE))} target</b><p>Amazon needs 2–3 business days after Reach sends the setup details. The Reach signature, then location details (hours, users, roles), have to reach Amazon by ${esc(SVTReport.fmt(cut))}.</p></div>
+  <div class="alert"><b>Go-live date: TBD</b><p>The date will be set once SVT confirms the operating model with Amazon (VTC Fontana) and the Reach setup is complete. Amazon needs 2–3 business days after Reach sends the setup details, so the Reach signature and location details (hours, users, roles) come first.</p></div>
   ${siteDemand()}
   <div class="sectionhead"><h2>Next team actions</h2><button class="link" data-tab="board">View board →</button></div>
   <div class="cards">${next.map(card).join("")||'<div class="empty">No open launch gates.</div>'}</div>
@@ -719,7 +721,7 @@ function vSites(){
 const GROUPS=[["Launch decisions & blockers",5,r=>r.status==="Blocked"||["Scope & success measures","Contract & terms"].includes(r.area)],["Reach onboarding & training",8,r=>r.area==="Reach & Relay Garage"],["Site readiness & vehicle / WO review",8,r=>["Site access & safety","ONT43 site"].includes(r.area)],["People, parts, billing",5,r=>["People, parts & equipment","Billing"].includes(r.area)],["Other open items",6,()=>true]];
 function vStandup(){
   const open=items().filter(r=>r.status!=="Ready"),used=new Set();
-  return `<article class="panel"><div class="between"><h2>Weekly pilot standup · 35 minutes</h2><span class="status">${ready?open.length:"—"} open items</span></div><p>ONT42 primary · ONT43 add-on. Proposed ${esc(fmtD(GO_LIVE))} launch remains unconfirmed.</p><p><b>Attendees:</b> Brooke, Mike, Lon, Mark; VVG IT as needed. Meeting time: to be agreed.</p><p><b>For every open item:</b> owner update → blocker or decision → next step → committed date → completion evidence.</p></article>
+  return `<article class="panel"><div class="between"><h2>Weekly pilot standup · 35 minutes</h2><span class="status">${ready?open.length:"—"} open items</span></div><p>ONT42 primary · ONT43 add-on. Go-live date: TBD.</p><p><b>Attendees:</b> Brooke, Mike, Lon, Mark; VVG IT as needed. Meeting time: to be agreed.</p><p><b>For every open item:</b> owner update → blocker or decision → next step → committed date → completion evidence.</p></article>
   ${GROUPS.map(([t,min,fn],i)=>{const l=open.filter(r=>!used.has(r.id)&&fn(r));l.forEach(r=>used.add(r.id));return `<details class="panel compact"${i===0?" open":""}><summary>${min} min · ${t}<span>${l.length} items</span></summary>${l.length?`<div class="tablewrap"><table><thead><tr><th>Open item</th><th>Owner</th><th>Status</th><th>Committed date</th></tr></thead><tbody>${l.map(r=>`<tr><td><button data-open="${esc(r.id)}">${isGate(r)?"Gate · ":""}${esc(r.item)}</button></td><td>${esc(r.owner||"Assign at standup")}</td><td>${esc(r.status)}</td><td>${r.due?esc(fmtD(r.due)):"Agree at standup"}</td></tr>`).join("")}</tbody></table></div>`:"<p>No open items in this group.</p>"}</details>`}).join("")}
   <article class="panel"><h3>3 min · Read back commitments</h3><p>One owner and one date per next step. Close items only with evidence. Keep the future Excede integration separate from launch prerequisites.</p></article>`;
 }
@@ -965,24 +967,24 @@ function vTeam(){
 const ST={"Ready":"done","In progress":"prog","Waiting":"wait","Blocked":"blocked","Not started":"todo"};
 function reportCfg(){
   const R=SVTReport, it=items().map(r=>({id:r.id,title:r.item,st:ST[r.status]||"todo",label:r.status,gate:isGate(r),due:r.due,owner:r.owner,area:r.area}));
-  const by=id=>it.find(i=>i.id===id)||{}, cut=R.addBiz(GO_LIVE,-3), extra=[];
-  if(by("rd01").st!=="done") extra.push({lv:"high",t:`Reach agreement isn't signed. Activation, location setup and training all wait on it, and setup details must reach Amazon by ${R.fmt(cut)} to hold ${R.fmt(GO_LIVE)}.`});
+  const by=id=>it.find(i=>i.id===id)||{}, extra=[];
+  if(by("rd01").st!=="done") extra.push({lv:"high",t:`Reach agreement isn't signed. Activation, location setup and training all wait on it, and Amazon needs 2–3 business days after the setup details arrive before the go-live date can be set.`});
   if(by("rd07").st!=="done") extra.push({lv:"high",t:`Location details for Reach (hours, users, roles) are still outstanding${by("rd07").owner?" with "+by("rd07").owner:""}. They gate the Amazon connection.`});
   if(by("rd24").st==="todo") extra.push({lv:"med",t:"Operating model (off site nearby, ONT43, or mobile plus off site) isn't decided after the Nov 17 visit. Amazon is waiting on SVT's recommendation."});
   return {id:"rp-team",logo:LOGO_SRC,eyebrow:"SVT Fleet Solutions · Internal team report",title:"ONT Pilot · Progress Report",subtitle:"Launch checklist status, owners and blockers for the SVT and VVG team",
-    items:it,goLive:GO_LIVE,goLiveConfirmed:false,range:["2026-11-02","2027-01-10"],
+    items:it,goLive:GO_LIVE||null,goLiveConfirmed:false,range:["2026-11-02","2027-01-10"],
     phases:[{label:"Scope & site visit",start:"2026-11-06",end:"2026-11-17",ids:["rd13","rd14"]},
       {label:"Reach agreement & onboarding",start:"2026-11-16",end:"2026-11-25",ids:["rd01","rd02","rd04","rd05","rd06"]},
       {label:"Location setup & service hours",start:"2026-11-18",end:"2026-11-25",ids:["rd07","rd18"]},
-      {label:"Amazon connection",start:"2026-11-30",end:R.addBiz(GO_LIVE,-1),ids:["rd08","rd09"]},
-      {label:"Training & mobile app",start:"2026-11-30",end:R.addBiz(GO_LIVE,-1),ids:["rd10","rd11"]},
-      {label:"Site & service readiness",start:"2026-11-17",end:GO_LIVE,ids:["rd15","rd16","rd17","rd19","rd20","rd21","rd22","rd23","rd24","rd34","rd35","rd36","rd37","rd38"]},
-      {label:"Launch date & measures",start:"2026-11-18",end:GO_LIVE,ids:["rd25","rd26","rd27","rd28"]},
-      {label:"ONT42 go-live",milestone:true,date:GO_LIVE,note:`Proposed ${R.fmt(GO_LIVE)} · unconfirmed`},
+      {label:"Amazon connection",start:"2026-11-30",end:R.addBiz(PLAN_END,-1),ids:["rd08","rd09"]},
+      {label:"Training & mobile app",start:"2026-11-30",end:R.addBiz(PLAN_END,-1),ids:["rd10","rd11"]},
+      {label:"Site & service readiness",start:"2026-11-17",end:PLAN_END,ids:["rd15","rd16","rd17","rd19","rd20","rd21","rd22","rd23","rd24","rd34","rd35","rd36","rd37","rd38"]},
+      {label:"Launch date & measures",start:"2026-11-18",end:PLAN_END,ids:["rd25","rd26","rd27","rd28"]},
+      ...(GO_LIVE?[{label:"ONT42 go-live",milestone:true,date:GO_LIVE,note:`Proposed ${R.fmt(GO_LIVE)} · unconfirmed`}]:[]),
       {label:"ONT43 add-on",start:"2026-12-14",end:"2026-12-23",ids:["rd31","rd32","rd33"]},
       {label:"ONT45 planning",start:"2026-11-23",end:"2027-01-08",ids:["rd39","rd40","rd41","rd42","rd43","rd44","rd45"]},
       {label:"IT integration (background)",start:"2026-11-17",end:"2027-01-15",ids:["rd12"]}],
-    lines:[{date:"2026-11-26",label:"THANKSGIVING",color:"#8a96a6"},{date:GO_LIVE,label:"GO-LIVE"}],
+    lines:[{date:"2026-11-26",label:"THANKSGIVING",color:"#8a96a6"},...(GO_LIVE?[{date:GO_LIVE,label:"GO-LIVE"}]:[])],
     progress:AREAS.map(a=>({label:a,match:i=>i.area===a})).filter(g=>it.some(g.match)),
     extraRisks:extra,maxNext:9,timelineNote:"Planned windows from the proposed launch plan. Dates are not commitments.",
     confidential:"Internal · SVT and VVG team",footNote:"Do not forward to Amazon. Amazon has its own report.",source:"Source: SVT team launch checklist, live records"};

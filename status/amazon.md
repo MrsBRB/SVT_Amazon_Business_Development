@@ -2,8 +2,8 @@
 
 _Snapshot 2026-12-02. Live version: https://claude.ai/artifact/FVQgNvfAAnkuC6uZiwc668. Edit the live page, not this file._
 
-**Go-live target:** 2026-12-07 (unconfirmed)  
-**Last synced:** 2026-12-02T16:05:35Z
+**Go-live target:**  (unconfirmed)  
+**Last synced:** 2026-12-02T18:05:31Z
 
 **Launch gates complete:** 5 of 25
 

@@ -1,12 +1,12 @@
 [
   {
-    "commitmentNote": "Go-live is proposed for Monday, December 7, after Thanksgiving, to allow time to prepare. Reach's setup details need to reach Amazon by December 2 for the 2–3 business day connection. Confirm the date once onboarding and training are scheduled.",
-    "goLive": "2026-12-07",
+    "commitmentNote": "The go-live date is TBD. It will be set once the operating model is confirmed and Reach onboarding, training and the Amazon connection (2–3 business days after setup details) have dates.",
+    "goLive": "",
     "goLiveConfirmed": false,
-    "goLiveLabel": "Dec 7",
-    "goLiveNote": "Proposed for after Thanksgiving to allow prep time; to confirm with Amazon.",
+    "goLiveLabel": "TBD",
+    "goLiveNote": "To be confirmed once the operating model and Reach setup are in place.",
     "id": "status",
     "source": "https://claude.ai/artifact/57pZLpxJVW2gb8xTgxj77H",
-    "syncedAt": "2026-12-02T16:05:35Z"
+    "syncedAt": "2026-12-02T18:05:31Z"
   }
 ]

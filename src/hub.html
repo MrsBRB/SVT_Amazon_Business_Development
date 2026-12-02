@@ -492,7 +492,9 @@ const SCHEMA = {
 };
 const S = {tasks:[],regsteps:[],sites:[],log:[],sources:[],schedules:[],readiness:[],docs:[],techs:[],ros:[],drafts:[]};
 let draftFilter="open";
-const GO_LIVE="2026-12-07";
+// Go-live is TBD (Brooke, Dec 2, 2026). Set "YYYY-MM-DD" once confirmed.
+const GO_LIVE="";
+const PLAN_END=GO_LIVE||"2026-12-31";
 let rdFilter="open";
 let viewerName="", assets=null, docFilter="all", docUsage=null;
 let db=null, canWrite=false, objFilter="all", srcFilter="use", schFilter="tied";
@@ -551,7 +553,7 @@ function renderLanes(){
     <h2>Station Conversions · Middle Mile</h2>
     <div class="top"><span class="big num">${mm.length}</span><span class="meta">sites tracked${mmTop?` · lead: ${esc(mmTop.code)} (${esc(mmTop.stage)})`:""}</span></div>
     <div class="bar"><i style="width:${mmPct}%"></i></div>
-    <div class="meta">${(()=>{const r=rdStats();return r.n?`Launch readiness: ${r.ready}/${r.n} gates ready · go-live target ${fmtD(GO_LIVE)} (${days(GO_LIVE)}d)`:(mmTop&&mmTop.next?esc(mmTop.next):"Add the first site");})()}</div>
+    <div class="meta">${(()=>{const r=rdStats();return r.n?`Launch readiness: ${r.ready}/${r.n} gates ready · go-live ${GO_LIVE?fmtD(GO_LIVE)+" ("+days(GO_LIVE)+"d)":"TBD"}`:(mmTop&&mmTop.next?esc(mmTop.next):"Add the first site");})()}</div>
     <div class="next"><b>Next action</b>${nx(openTasks("MM")[0])}</div>
   </button>
   <button class="lane" data-go="stations">
@@ -635,7 +637,7 @@ function rdStats(){
     waiting:g.filter(r=>r.status==="Waiting").length,all:S.readiness.length};
 }
 function renderReadiness(){
-  const st=rdStats(); const d=days(GO_LIVE);
+  const st=rdStats(); const d=GO_LIVE?days(GO_LIVE):null;
   const pct=st.n?Math.round(st.ready/st.n*100):0;
   const overdue=S.readiness.filter(r=>r.status!=="Ready"&&days(r.due)!==null&&days(r.due)<0).length;
   $("#rd-sites").innerHTML=`<h3 style="margin-top:0">Where each site stands</h3>`+SVTSiteProgress.render({doneWord:"ready",
@@ -643,8 +645,8 @@ function renderReadiness(){
     note:"Shared items (Reach, Relay Garage, contracts) count toward both ONT42 and ONT43.",
     rows:[["ONT42","Primary site",r=>r.site==="ONT42"||r.site==="ONT42 + ONT43"],["ONT43","Add-on site",r=>r.site==="ONT43"||r.site==="ONT42 + ONT43"],["ONT45","Planning, not yet in scope",r=>r.site==="ONT45"]].map(([code,role,fn])=>({code,role,items:S.readiness.filter(fn),isGate:r=>r.gate!=="Nice to have",shared:code==="ONT45"?0:S.readiness.filter(r=>r.site==="ONT42 + ONT43").length}))});
   $("#rd-summary").innerHTML=`
-    <div class="panel"><h3>Go-live target</h3><div class="big num" style="font-family:var(--f-head);font-size:30px;font-weight:700">${fmtD(GO_LIVE)}</div>
-      <div class="small muted">${d>=0?d+" days away":"passed "+(-d)+" days ago"}. Reach's estimate, not an agreed Amazon start date. Mike's Nov 13 debrief mentioned Jan 1; confirm with Evan.</div></div>
+    <div class="panel"><h3>Go-live target</h3><div class="big num" style="font-family:var(--f-head);font-size:30px;font-weight:700">${GO_LIVE?fmtD(GO_LIVE):"TBD"}</div>
+      <div class="small muted">${GO_LIVE?(d>=0?d+" days away":"passed "+(-d)+" days ago")+". Not yet an agreed Amazon start date.":"Set once the operating model (VTC Fontana) is confirmed with Amazon and the Reach setup is complete."}</div></div>
     <div class="panel"><h3>Gates ready</h3><div class="num" style="font-family:var(--f-head);font-size:30px;font-weight:700">${st.ready}/${st.n} <span class="small muted">(${pct}%)</span></div>
       <div class="bar" style="background:var(--panel-2);margin-top:6px"><i style="width:${pct}%;background:var(--ok)"></i></div></div>
     <div class="panel"><h3>Attention</h3><div class="small">${st.blocked} blocked · ${st.waiting} waiting on others · ${overdue} past due</div>
@@ -809,7 +811,7 @@ function renderOverview(){
   if(!$("#ov-sites")) return;
   const rp=regProgress(), rs=rdStats(), techs=S.techs, ros=S.ros, openRo=ros.filter(RO_OPEN);
   const conf=techs.filter(t=>t.status==="Confirmed").length;
-  $("#ov-kpis").innerHTML=`<div><b>${rp.done}/${rp.n}</b><span>vendor approval steps</span></div><div><b>${S.sites.length}</b><span>sites tracked</span></div><div><b>${VEH.length}</b><span>tractors in pilot scope</span></div><div><b>${fmtD(GO_LIVE)}</b><span>pilot go-live (proposed)</span></div><div><b>${conf}/${techs.length}</b><span>technicians confirmed</span></div><div><b>${openRo.length}</b><span>open repair orders</span></div>`;
+  $("#ov-kpis").innerHTML=`<div><b>${rp.done}/${rp.n}</b><span>vendor approval steps</span></div><div><b>${S.sites.length}</b><span>sites tracked</span></div><div><b>${VEH.length}</b><span>tractors in pilot scope</span></div><div><b>${GO_LIVE?fmtD(GO_LIVE):"TBD"}</b><span>pilot go-live</span></div><div><b>${conf}/${techs.length}</b><span>technicians confirmed</span></div><div><b>${openRo.length}</b><span>open repair orders</span></div>`;
   const order={"Middle Mile":0,"Last Mile":1};
   const sites=S.sites.slice().sort((a,b)=>(order[a.track]??2)-(order[b.track]??2)||(+a.priority||99)-(+b.priority||99));
   const inSite=(code,list,key="site")=>list.filter(x=>x[key]===code||(x[key]==="Both sites"&&/^ONT4[23]$/.test(code)));
@@ -1008,23 +1010,23 @@ function renderReport(){
   const last=regs[regs.length-1];
   if(last&&last.st!=="done") extra.push({lv:left<45?"high":"med",t:`No written Amazon confirmation naming SVT FLEET LLC yet. ${left} days left in the Initial Term to earn the $5,000 vendor-approval incentive.`});
   const t02=S.tasks.find(t=>t.id==="t02"); if(t02&&t02.status!=="Done") extra.push({lv:t02.due&&days(t02.due)<=0?"high":"med",t:`Evan hasn't confirmed whether Relay Garage setup means approved vendor status.${t02.due?` Follow-up due ${fmtD(t02.due)}; Phil Hines is the fallback.`:""}`});
-  if(rs.n&&rs.ready<rs.n) extra.push({lv:days(GO_LIVE)<=7?"high":"med",t:`Pilot launch: ${rs.ready}/${rs.n} gates ready with ${Math.max(0,days(GO_LIVE))} days to the proposed ${fmtD(GO_LIVE)} go-live.`});
+  if(rs.n&&rs.ready<rs.n) extra.push(GO_LIVE?{lv:days(GO_LIVE)<=7?"high":"med",t:`Pilot launch: ${rs.ready}/${rs.n} gates ready with ${Math.max(0,days(GO_LIVE))} days to the proposed ${fmtD(GO_LIVE)} go-live.`}:{lv:"med",t:`Pilot launch: ${rs.ready}/${rs.n} gates ready. Go-live date is TBD until the operating model and Reach setup are confirmed.`});
   const t20=S.tasks.find(t=>t.id==="t20"); if(t20&&t20.status!=="Done") extra.push({lv:"med",t:"Exhibit A incentive for middle-mile pilot work isn't agreed with Mike. Agree it before more ONT42 work."});
   const ids=(g)=>items.filter(i=>i.grp===g).map(i=>i.id);
   const rdIds=k=>S.readiness.filter(r=>k.includes(r.id)).map(r=>"rd:"+r.id);
   R.render(el,{id:"rp-hub",logo:"data:image/png;base64,__LOGO__",eyebrow:"Brooke Benkert · Internal only",title:"Amazon BD · Progress Report",subtitle:"Vendor Approval (Exhibit A #3) and Station Conversions, Middle Mile and Last Mile",
-    items,goLive:GO_LIVE,goLiveConfirmed:false,range:["2026-11-01","2027-03-31"],maxRisks:6,maxNext:8,
-    kpis:[{label:"Vendor approval steps",v:`${rp.done}/${rp.n}`,sub:rp.cur?("Now: "+rp.cur.title).slice(0,40):"",tone:"green"},{label:"Pilot gates ready",v:`${rs.ready}/${rs.n}`,sub:`Go-live proposed ${fmtD(GO_LIVE)}`},{label:"Days left in Initial Term",v:left,sub:"Ends Jan 31, 2027"},{label:"Open actions",v:openT.length,sub:`${S.tasks.filter(t=>t.status==="Doing").length} doing now`},{label:"Waiting on others",v:S.tasks.filter(t=>t.status==="Waiting").length,sub:"Chase on day 3",tone:"red"}],
+    items,goLive:GO_LIVE||null,goLiveConfirmed:false,range:["2026-11-01","2027-03-31"],maxRisks:6,maxNext:8,
+    kpis:[{label:"Vendor approval steps",v:`${rp.done}/${rp.n}`,sub:rp.cur?("Now: "+rp.cur.title).slice(0,40):"",tone:"green"},{label:"Pilot gates ready",v:`${rs.ready}/${rs.n}`,sub:GO_LIVE?`Go-live proposed ${fmtD(GO_LIVE)}`:"Go-live TBD"},{label:"Days left in Initial Term",v:left,sub:"Ends Jan 31, 2027"},{label:"Open actions",v:openT.length,sub:`${S.tasks.filter(t=>t.status==="Doing").length} doing now`},{label:"Waiting on others",v:S.tasks.filter(t=>t.status==="Waiting").length,sub:"Chase on day 3",tone:"red"}],
     summary:`Vendor approval: ${rp.done} of ${rp.n} steps done${rp.cur?`, current step “${rp.cur.title}”`:""}. ONT pilot: ${rs.ready} of ${rs.n} launch gates ready. ${openT.length} open actions, ${S.tasks.filter(t=>t.status==="Waiting").length} waiting on others.`,
     phases:[{label:"Vendor Approval (Exhibit A #3)",start:"2026-10-13",end:"2027-01-31",ids:ids("reg")},
-      {label:"ONT42 / ONT43 pilot launch",start:"2026-11-10",end:GO_LIVE,ids:ids("rd")},
-      {label:"Pilot go-live",milestone:true,date:GO_LIVE,note:`Proposed ${fmtD(GO_LIVE)}`},
+      {label:"ONT42 / ONT43 pilot launch",start:"2026-11-10",end:PLAN_END,ids:ids("rd")},
+      ...(GO_LIVE?[{label:"Pilot go-live",milestone:true,date:GO_LIVE,note:`Proposed ${fmtD(GO_LIVE)}`}]:[]),
       {label:"ONT43 add-on",start:"2026-12-14",end:"2026-12-23",ids:rdIds(["rd31","rd32","rd33"])},
       {label:"EWR40 expansion case",start:"2026-12-14",end:"2027-01-22",ids:["s:ewr40","t:t22"]},
       {label:"PHL corridor and BOS42",start:"2027-01-04",end:"2027-03-15",ids:["s:ewr-phl","s:bos42"]},
       {label:"Last Mile: Amazon-level access",start:"2027-01-04",end:"2027-03-31",ids:[...ids("lm-sites"),...ids("tasks-LM")]},
       {label:"Initial Term ends",milestone:true,date:"2027-01-31",note:"Jan 31, 2027 · incentive deadline",risk:last&&last.st!=="done"}],
-    lines:[{date:"2026-11-26",label:"THANKSGIVING",color:"#8a96a6"},{date:GO_LIVE,label:"GO-LIVE"},{date:"2027-01-31",label:"TERM END",color:"#e01e2e"}],
+    lines:[{date:"2026-11-26",label:"THANKSGIVING",color:"#8a96a6"},...(GO_LIVE?[{date:GO_LIVE,label:"GO-LIVE"}]:[]),{date:"2027-01-31",label:"TERM END",color:"#e01e2e"}],
     progress:[{label:"Vendor Approval path",match:i=>i.grp==="reg"},{label:"Pilot launch gates",match:i=>i.grp==="rd"},{label:"Actions · Vendor Approval",match:i=>i.grp==="tasks-VA"},{label:"Actions · Middle Mile",match:i=>i.grp==="tasks-MM"},{label:"Actions · Last Mile",match:i=>i.grp==="tasks-LM"},{label:"Middle Mile sites live",match:i=>i.grp==="mm-sites"},{label:"Last Mile markets open",match:i=>i.grp==="lm-sites"}],
     nextItems:tasks,nextTitle:"Next actions",extraRisks:extra,timelineNote:"Planned windows. Bars fill as linked steps, gates and actions complete.",
     confidential:"Confidential · Brooke only",footNote:"Includes Exhibit A incentive details. Do not forward.",source:"Source: Amazon BD hub, live records"});
