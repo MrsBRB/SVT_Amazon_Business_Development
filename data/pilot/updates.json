@@ -42,5 +42,13 @@
     "date": "2026-12-02",
     "id": "u-20261202-golive-tbd",
     "text": "Go-live date changed from the proposed Mon Dec 7 to TBD. It will be set once the operating model is confirmed with Amazon (VTC Fontana) and the Reach agreement, location setup and training are done."
+  },
+  {
+    "at": "2026-12-02T23:00:00Z",
+    "by": "",
+    "byName": "Brooke Benkert",
+    "date": "2026-12-02",
+    "id": "u-del-rd10-20261202",
+    "text": "Removed from the checklist: Mike signs off on technicians using the Reach mobile app (no longer needed, Brooke Dec 2)."
   }
 ]

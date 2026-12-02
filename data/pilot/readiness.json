@@ -142,21 +142,6 @@
     "updatedAt": "2026-11-17T19:00:00Z"
   },
   {
-    "amazon": "Hide",
-    "area": "Reach & Relay Garage",
-    "due": "2026-11-18",
-    "evidence": "Reach (Kuldeep) recommends technicians use the mobile app, which works offline, and dispatchers use the web portal. Agreed on the Nov 16 call as the most streamlined setup; Brooke to confirm with Mike.",
-    "gate": "Gate",
-    "id": "rd10",
-    "item": "Mike signs off on technicians using the Reach mobile app",
-    "order": 10,
-    "owner": "Brooke (Mike signs off)",
-    "ref": "p1-ti-10",
-    "site": "ONT42 + ONT43",
-    "status": "Not started",
-    "updatedAt": "2026-11-17T21:00:00Z"
-  },
-  {
     "amazon": "Show",
     "amazonText": "Reach training completed (dispatchers and technicians)",
     "area": "Reach & Relay Garage",

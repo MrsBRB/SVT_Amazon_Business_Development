@@ -5,6 +5,7 @@
 <style>
 /*@SHELL_CSS*/
 /*@REPORT_CSS*/
+.del-btn{background:none;border:1px solid var(--red);color:var(--red);font-weight:600;border-radius:4px;padding:11px 16px}.del-btn:hover{background:var(--red);color:#fff}
 .kv{display:grid;grid-template-columns:120px 1fr;gap:8px 14px;font-size:14px;margin:12px 0 0}.kv dt{color:var(--muted);font-weight:600}.kv dd{margin:0;min-width:0}
 @media(max-width:700px){.kv{grid-template-columns:1fr}}
 </style>
@@ -197,7 +198,13 @@ function openDrawer(t){
   ${ro?"":`<label>Team update<textarea name="update" placeholder="Progress, blocker or confirmation suitable for this audience"></textarea></label>`}
   ${(e.comments||[]).map(c=>`<div class="comment">${esc(c.text)}<small>${esc(c.actor||"Project team member")} · ${esc(fmtAt(c.at))}</small></div>`).join("")}
   <div id="dr-err" role="alert" class="alert" hidden></div>
-  ${ro?"":`<button class="primary" id="dr-save">Save update</button>`}</form></div>`;
+  ${ro?"":`<div class="between"><button class="primary" id="dr-save">Save update</button>${isNew?"":`<button type="button" class="del-btn" id="dr-del">Delete action</button>`}</div>`}</form></div>`;
+  const del=$("#dr-del");if(del)del.addEventListener("click",async()=>{if(del.dataset.armed!=="1"){del.dataset.armed="1";del.textContent="Click again to delete";return}
+    del.disabled=true;try{const now=new Date().toISOString();
+      for(const x of S.tasks.filter(y=>y.blockedBy===t.id))await db.doc("tasks/"+x.id).update({status:x.status==="Blocked"?(x.resumeStatus&&x.resumeStatus!=="Done"?x.resumeStatus:"Not started"):x.status,blockedBy:"",resumeStatus:""});
+      await SVTLive.saving(db.doc("tasks/"+t.id).delete());
+      await db.collection("activity").doc().set({title:t.title,status:"Removed",note:"Action removed from the board.",actor:viewerName||"Project team member",at:now,taskId:t.id});
+      closeDrawer();toast("Action deleted")}catch(x){del.disabled=false;const er=$("#dr-err");er.hidden=false;er.innerHTML="<b>Couldn't delete</b><p>"+esc((x&&x.message)||"Try again.")+"</p>"}});
   const f=$("#dr");
   f.status.addEventListener("change",()=>{$("#blk-wrap").hidden=f.status.value!=="Blocked"});
   setTimeout(()=>(f.querySelector("input:not([disabled])")||f.querySelector("[data-close]")).focus(),0);

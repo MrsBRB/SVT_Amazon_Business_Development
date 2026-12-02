@@ -52,6 +52,7 @@
 .sh-link{background:none;border:0;padding:0;color:var(--ink);font-size:13px}.sh-link:hover{text-decoration:underline}
 .sh-profile{margin-top:24px}.sh-ph{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}.sh-ph h2{font-size:28px}
 .sh-sec{padding-top:18px}.sh-sec h3{font-size:20px;margin:0}.sh-form{display:grid;gap:4px;margin-top:12px}.sh-form label{font-weight:600;font-size:13px;display:grid;gap:6px;margin:6px 0}.sh-form .primary{justify-self:start;margin-top:8px}
+.del-btn{background:none;border:1px solid var(--red);color:var(--red);font-weight:600;border-radius:4px;padding:11px 16px}.del-btn:hover{background:var(--red);color:#fff}
 .upform{display:grid;gap:10px}.upform .row{display:flex;gap:12px;justify-content:flex-end}
 @media(max-width:700px){.rdrow{grid-template-columns:1fr}.kv{grid-template-columns:1fr}}
 </style>
@@ -554,7 +555,7 @@ function reportCfg(){
       {label:"Reach agreement & onboarding",start:"2026-11-16",end:"2026-11-25",ids:["rd01","rd02","rd04","rd05","rd06"]},
       {label:"Location setup & service hours",start:"2026-11-18",end:"2026-11-25",ids:["rd07","rd18"]},
       {label:"Amazon connection",start:"2026-11-30",end:R.addBiz(PLAN_END,-1),ids:["rd08","rd09"]},
-      {label:"Training & mobile app",start:"2026-11-30",end:R.addBiz(PLAN_END,-1),ids:["rd10","rd11"]},
+      {label:"Training & mobile app",start:"2026-11-30",end:R.addBiz(PLAN_END,-1),ids:["rd11"]},
       {label:"Site & service readiness",start:"2026-11-17",end:PLAN_END,ids:["rd15","rd16","rd17","rd19","rd20","rd21","rd22","rd23","rd24","rd34","rd35","rd36","rd37","rd38"]},
       {label:"Launch date & measures",start:"2026-11-18",end:PLAN_END,ids:["rd25","rd26","rd27","rd28"]},
       ...(GO_LIVE?[{label:"ONT42 go-live",milestone:true,date:GO_LIVE,note:`Proposed ${R.fmt(GO_LIVE)} · unconfirmed`}]:[]),
@@ -596,7 +597,13 @@ function openDrawer(id,preset){
   ${ro?"":`<label>Add a note<textarea name="addnote" placeholder="What changed, who confirmed it. Today's date is added for you."></textarea></label>`}
   <details class="nt-edit"><summary>${ro?"Show the notes as written":"Edit all notes"}</summary>${fld(FIELDS[7])}</details>${fld(FIELDS[8])}
   ${ro?"":`<label>Team update (optional)<textarea name="note" placeholder="Posts to Updates with your name"></textarea></label>`}
-  <div id="dr-err" role="alert" class="alert" hidden></div>${ro?"":`<button class="primary" id="dr-save">${rec?"Save":"Add item"}</button>`}</form></div>`;
+  <div id="dr-err" role="alert" class="alert" hidden></div>${ro?"":`<div class="between"><button class="primary" id="dr-save">${rec?"Save":"Add item"}</button>${rec?`<button type="button" class="del-btn" id="dr-del">Delete item</button>`:""}</div>`}</form></div>`;
+  const del=$("#dr-del");if(del)del.addEventListener("click",async()=>{if(del.dataset.armed!=="1"){del.dataset.armed="1";del.textContent="Click again to delete";return}
+    del.disabled=true;try{const now=new Date().toISOString(),uid=user?await user.id():null;
+      for(const r of S.readiness.filter(x=>x.blockedBy===rec.id))await db.doc("readiness/"+r.id).update({status:r.status==="Blocked"?(r.resumeStatus&&r.resumeStatus!=="Ready"?r.resumeStatus:"Not started"):r.status,blockedBy:"",resumeStatus:"",updatedAt:now,updatedBy:viewerName||""});
+      await SVTLive.saving(db.doc("readiness/"+rec.id).delete());
+      await db.collection("updates").doc().set({text:`Removed from the checklist: ${rec.item}`,at:now,date:now.slice(0,10),by:uid||"",byName:viewerName||""});
+      closeDrawer();toast("Item deleted")}catch(x){del.disabled=false;const er=$("#dr-err");er.hidden=false;er.innerHTML="<b>Couldn't delete</b><p>"+esc((x&&x.message)||"Try again.")+"</p>"}});
   const f=$("#dr");setTimeout(()=>((preset&&preset.status==="Blocked"&&f.blockedBy)||f.querySelector("input:not([disabled])")||f.querySelector("[data-close]")).focus(),0);
   f.status.addEventListener("change",()=>{$("#blk-wrap").hidden=f.status.value!=="Blocked"});
   f.addEventListener("submit",async e=>{e.preventDefault();if(ro)return;const fd=new FormData(f),err=$("#dr-err"),btn=$("#dr-save"),body={};
