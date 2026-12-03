@@ -164,15 +164,15 @@
     "order": 29,
     "owner": "Brooke Benkert / Amazon",
     "priority": "Low",
-    "rev": 2,
+    "rev": 3,
     "site": "Project-wide",
     "src": [
       "rd27"
     ],
-    "status": "In progress",
+    "status": "Done",
     "stream": "Launch readiness",
     "title": "Assess possible wider ONT coverage",
-    "updatedAt": "2026-11-20T22:26:00Z",
+    "updatedAt": "2026-12-03T16:05:38.000Z",
     "updatedBy": "Automatic status sync"
   },
   {

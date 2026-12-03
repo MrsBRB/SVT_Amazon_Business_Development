@@ -126,6 +126,15 @@
     "title": "Confirm ONT43 site requirements"
   },
   {
+    "actor": "Automatic status sync",
+    "at": "2026-12-03T16:05:38.000Z",
+    "id": "a-202612031605-coverage",
+    "note": "Status updated from SVT's launch checklist.",
+    "status": "Done",
+    "taskId": "coverage",
+    "title": "Assess possible wider ONT coverage"
+  },
+  {
     "actor": "Brooke",
     "at": "2026-12-01T20:58:34.106Z",
     "id": "x1e0fjlz00no9lioq9eq",

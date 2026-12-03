@@ -1,9 +1,9 @@
 # ONT Pilot · Amazon View
 
-_Snapshot 2026-12-02. Live version: https://claude.ai/artifact/FVQgNvfAAnkuC6uZiwc668. Edit the live page, not this file._
+_Snapshot 2026-12-03. Live version: https://claude.ai/artifact/FVQgNvfAAnkuC6uZiwc668. Edit the live page, not this file._
 
 **Go-live target:**  (unconfirmed)  
-**Last synced:** 2026-12-02T22:23:08Z
+**Last synced:** 2026-12-03T16:05:38.000Z
 
 **Launch gates complete:** 6 of 25
 
@@ -39,12 +39,13 @@ _Snapshot 2026-12-02. Live version: https://claude.ai/artifact/FVQgNvfAAnkuC6uZi
 | 26 | Assess the ONT43 lot (surface, lighting, power, truck access) | In progress | Gate | SVT | Site readiness | ONT43 |  | rd31 |
 | 27 | Confirm ONT43 site requirements | Done | Gate | SVT / Amazon | Site readiness | ONT43 |  | rd32 |
 | 28 | Agree pilot measurement plan | Not started |  | Brooke Benkert / Amazon | Pilot performance | Project-wide |  | rd26 |
-| 29 | Assess possible wider ONT coverage | In progress |  | Brooke Benkert / Amazon | Launch readiness | Project-wide |  | rd27 |
+| 29 | Assess possible wider ONT coverage | Done |  | Brooke Benkert / Amazon | Launch readiness | Project-wide |  | rd27 |
 
 ## Updates
 
 | When | Action | Status | Update | By |
 |---|---|---|---|---|
+| 2026-12-03T16:05:38.000Z | Assess possible wider ONT coverage | Done | Status updated from SVT's launch checklist. | Automatic status sync |
 | 2026-12-02T22:05:46.000Z | Confirm ONT43 site requirements | Done | Status updated from SVT's launch checklist. | Automatic status sync |
 | 2026-12-01T20:58:34.106Z | Confirm pilot location setup details | In progress | Action details updated. | Brooke |
 | 2026-11-20T22:26:00Z | Assess possible wider ONT coverage | In progress | Status updated from SVT's launch checklist. | Automatic status sync |
