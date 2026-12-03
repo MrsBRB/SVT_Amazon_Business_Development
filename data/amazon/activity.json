@@ -127,6 +127,15 @@
   },
   {
     "actor": "Automatic status sync",
+    "at": "2026-12-03T22:23:18Z",
+    "id": "a-20261203-training",
+    "note": "Status updated from SVT's launch checklist.",
+    "status": "In progress",
+    "taskId": "training",
+    "title": "Complete dispatcher and technician training"
+  },
+  {
+    "actor": "Automatic status sync",
     "at": "2026-12-03T16:05:38.000Z",
     "id": "a-202612031605-coverage",
     "note": "Status updated from SVT's launch checklist.",

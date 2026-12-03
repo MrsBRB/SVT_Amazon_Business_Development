@@ -3,7 +3,7 @@
 _Snapshot 2026-12-03. Live version: https://claude.ai/artifact/FVQgNvfAAnkuC6uZiwc668. Edit the live page, not this file._
 
 **Go-live target:**  (unconfirmed)  
-**Last synced:** 2026-12-03T16:05:38.000Z
+**Last synced:** 2026-12-03T22:23:18Z
 
 **Launch gates complete:** 6 of 25
 
@@ -17,7 +17,7 @@ _Snapshot 2026-12-03. Live version: https://claude.ai/artifact/FVQgNvfAAnkuC6uZi
 | 4 | Reach service agreement signed | In progress | Gate | SVT | Reach onboarding | Project-wide |  | rd01 |
 | 5 | Complete Reach service-provider activation | In progress | Gate | SVT / Reach | Reach onboarding | Project-wide |  | rd06 |
 | 6 | Confirm pilot location setup details | In progress | Gate | Brooke Benkert / REACH | Reach onboarding | Project-wide |  | rd07 |
-| 7 | Complete dispatcher and technician training | Not started | Gate | SVT / Reach | Service readiness | Project-wide |  | rd11 |
+| 7 | Complete dispatcher and technician training | In progress | Gate | SVT / Reach | Service readiness | Project-wide |  | rd11 |
 | 8 | Confirm Reach → Amazon setup handoff | Blocked | Gate | Reach / Edmund Park | Technology readiness | Project-wide |  | rd08 |
 | 9 | Validate native Relay Garage event flow | Not started | Gate | Reach / Amazon | Technology readiness | Project-wide |  | rd09 |
 | 10 | Complete end-to-end pilot validation | Not started | Gate | SVT / Reach / Amazon | Technology readiness | Project-wide |  |  |
@@ -45,6 +45,7 @@ _Snapshot 2026-12-03. Live version: https://claude.ai/artifact/FVQgNvfAAnkuC6uZi
 
 | When | Action | Status | Update | By |
 |---|---|---|---|---|
+| 2026-12-03T22:23:18Z | Complete dispatcher and technician training | In progress | Status updated from SVT's launch checklist. | Automatic status sync |
 | 2026-12-03T16:05:38.000Z | Assess possible wider ONT coverage | Done | Status updated from SVT's launch checklist. | Automatic status sync |
 | 2026-12-02T22:05:46.000Z | Confirm ONT43 site requirements | Done | Status updated from SVT's launch checklist. | Automatic status sync |
 | 2026-12-01T20:58:34.106Z | Confirm pilot location setup details | In progress | Action details updated. | Brooke |

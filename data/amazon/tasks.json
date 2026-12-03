@@ -554,16 +554,16 @@
     "order": 7,
     "owner": "SVT / Reach",
     "priority": "High",
-    "rev": 1,
+    "rev": 2,
     "site": "Project-wide",
     "src": [
       "rd11"
     ],
-    "status": "Not started",
+    "status": "In progress",
     "stream": "Service readiness",
     "title": "Complete dispatcher and technician training",
-    "updatedAt": "2026-11-19T19:30:00Z",
-    "updatedBy": "SVT project team"
+    "updatedAt": "2026-12-03T22:23:18Z",
+    "updatedBy": "Automatic status sync"
   },
   {
     "blockedBy": "",
