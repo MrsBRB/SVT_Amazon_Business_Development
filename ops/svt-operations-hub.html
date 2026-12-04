@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SVT Operations Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: plain internal working tool for a fleet maintenance team; calm, compact, evidence first.
+   IDEA: a shop's process binder: process tabs, a feedback inbox, recommendation sheets and a Now/Next/Later board.
+   PICTURE: the working Assessment itself (process progress, top pain points, recommendations) at the top.
+   COLOUR and TYPE: SVT shell (navy sidebar, red accent, Barlow Semi Condensed + Source Sans 3) from shared/shell.css.
+   LAYOUT: fixed SVT sidebar; content panels; every record opens in the right-hand drawer, linked both ways. */
+:root{
+  --navy:#1c365e;--red:#e01e2e;--red-hover:#be1927;--steel:#5b6b7f;--gray:#e6e9ed;
+  --bg:#ffffff;--surface:#ffffff;--ink:#1c365e;--muted:#5b6b7f;--line:#e0e6ec;--line-2:#e9edf2;
+  --chip:#edf1f6;--chip-ink:#5c7086;--field:#ffffff;--field-line:#d9e0e8;--field-ink:#23364b;
+  --side:#1c365e;--side-ink:#e1e6ed;--side-muted:#d6dee8;--scrim:#0b1c32aa;
+  --f-head:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;--f-body:'Source Sans 3',Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1a2b;--surface:#16243a;--ink:#e6edf6;--muted:#a3b1c3;--line:#2a3a54;--line-2:#24344d;--gray:#1d2d47;
+  --chip:#22344f;--chip-ink:#c4d0de;--field:#122036;--field-line:#2f4260;--field-ink:#e6edf6;--side:#0f2242;--scrim:#000a;--red:#ff4b58;--red-hover:#e23a47;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1a2b;--surface:#16243a;--ink:#e6edf6;--muted:#a3b1c3;--line:#2a3a54;--line-2:#24344d;--gray:#1d2d47;
+  --chip:#22344f;--chip-ink:#c4d0de;--field:#122036;--field-line:#2f4260;--field-ink:#e6edf6;--side:#0f2242;--scrim:#000a;--red:#ff4b58;--red-hover:#e23a47;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px}
+button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit;background:var(--surface);border:1px solid var(--field-line);border-radius:7px;padding:10px 14px}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+h1,h2,h3{font-family:var(--f-head);font-weight:600;letter-spacing:0;color:var(--ink)}h1{font-size:32px;margin:10px 0}h2{font-size:22px}h3{font-size:15px}
+p{line-height:1.65;color:var(--muted)}small{color:var(--muted)}
+.shell{display:flex;min-height:100vh}
+aside{width:238px;position:fixed;inset:0 auto 0 0;background:var(--side);color:var(--side-ink);padding:32px 24px;display:flex;flex-direction:column;z-index:3}
+.brand{background:#fff;padding:16px;border-radius:4px;display:flex;align-items:center;justify-content:center;min-height:82px}.brand img{width:100%;max-width:160px;height:58px;object-fit:contain}
+.project{padding:32px 0 24px;border-bottom:1px solid #5b6b7f}.project h3{font-size:24px;line-height:1.4;margin:12px 0;color:#fff}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:1.4px;color:var(--muted);text-transform:uppercase}.project>.eyebrow{color:var(--side-muted)}
+.pill{display:inline-block;line-height:1.6;font-size:10px;letter-spacing:1px;border:1px solid #8090a7;color:#fff;padding:5px 8px;border-radius:4px}
+nav{margin:26px -10px}nav button{display:flex;align-items:center;gap:13px;background:none;border:0;color:#e1e6ed;width:100%;text-align:left;margin:6px 0;padding:13px;font-size:13px;border-radius:4px}
+nav button span{font-size:20px;width:20px}nav button[aria-current="page"]{background:#ffffff1a;color:#fff;box-shadow:inset 2px 0 #fff}nav button:hover{background:#ffffff12}
+.sidebottom{margin-top:auto;font-size:11px}.sidebottom p,.sidebottom small{color:var(--side-muted)}.live{color:#fff}
+main{margin-left:238px;width:calc(100% - 238px)}
+header.top{height:80px;display:flex;align-items:center;padding:0 38px;background:var(--navy);color:#fff;border-bottom:2px solid var(--red);font-size:12px;font-weight:600}header.top span{color:#d6dee8;margin-left:10px;font-weight:400}
+.content{max-width:1550px;margin:auto;padding:32px}
+.between{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.title{margin-bottom:24px}.title p{margin:0}.title .eyebrow:before{content:'';display:block;background:var(--red);height:2px;width:32px;margin-bottom:8px}.red{color:var(--red)}
+.primary{background:var(--red);border-color:var(--red);color:#fff;font-weight:700;padding:12px 19px;border-radius:4px}.primary:hover{background:var(--red-hover)}.primary:disabled{opacity:.6}
+.hero{background:var(--navy);border-radius:8px;padding:32px;display:flex;justify-content:space-between;color:#fff;gap:25px;align-items:center}
+.hero h2{font-size:32px;margin:13px 0 8px;color:#fff}.hero p{color:#e0e6ee;margin:0}.hero .eyebrow{color:#d6dee8}
+.heroTags{display:flex;gap:18px;font-size:11px;color:#e0e6ee;margin-top:25px;flex-wrap:wrap}
+.ring-wrap{display:grid;justify-items:center;gap:10px}.ring-key{display:grid;gap:4px;font-size:12px;font-weight:600;color:#e0e6ee}.ring-key i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}.ring .ring-prog{font-size:11px;margin-top:3px;color:#f5b83d;font-weight:700}
+.ring{width:155px;min-width:155px;height:155px;position:relative;display:grid;place-items:center}.ring svg{position:absolute;inset:0}.ring div{text-align:center;display:grid}.ring strong{font-family:var(--f-head);font-size:40px;font-weight:700;line-height:1}.ring span{font-size:11px;margin-top:5px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:24px 0}.stats article{background:var(--gray);border-radius:8px;padding:24px}
+.stats article>span{font-size:13px;color:var(--muted)}.stats strong{display:block;font-family:var(--f-head);font-size:40px;font-weight:700;line-height:1.1;margin:12px 0;color:var(--ink)}.stats article:first-child strong{color:var(--red)}.stats small{font-size:13px;display:block}
+.alert{background:var(--surface);border:1px solid var(--gray);border-left:2px solid var(--red);border-radius:4px;padding:16px 24px;margin:24px 0;font-size:13px}.alert b{color:var(--red)}.alert p{margin:5px 0 0}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:28px 0 14px;gap:12px;flex-wrap:wrap}.sectionhead h2{margin:0}.sectionhead .link{background:none;border:0;color:var(--red);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.task{text-align:left;display:block;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px}.task:hover{border-color:var(--steel)}
+.task .eyebrow{font-size:10px;letter-spacing:.8px}.gate{color:var(--ink);background:var(--gray);font-size:9px;font-weight:700;padding:4px 6px;border-radius:4px;white-space:nowrap}
+.task h3{font-size:18px;line-height:1.3;margin:16px 0 8px}.task p{font-size:13px;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;gap:7px;align-items:center;font-size:11px;color:var(--muted);margin:18px 0;flex-wrap:wrap}
+.status{display:inline-block;padding:5px 8px;background:var(--chip);color:var(--chip-ink);border-radius:4px;font-size:12px;white-space:nowrap}
+.status.s-done{background:#e3f1e8;color:#1f6b45}.status.s-blocked{background:#fbe3e5;color:#a0121c}.status.s-prog{background:#e3eaf4;color:#1c365e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .status.s-done{background:#163a2b;color:#8fe0b5}:root:not([data-theme="light"]) .status.s-blocked{background:#43191e;color:#ff9aa1}:root:not([data-theme="light"]) .status.s-prog{background:#1d3150;color:#a9c6ef}}
+.taskfoot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line-2);padding-top:13px;gap:5px;font-size:11px}.taskfoot small{font-size:10px}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:22px 0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:24px;min-width:0}.panel h2{margin-top:0}.panel p{font-size:14px}
+.track{padding:18px 0;border-top:1px solid var(--line-2)}.track p{margin:8px 0 12px}
+.activity{padding:15px 0;border-top:1px solid var(--line-2);font-size:14px}.activity small{font-size:12px}.activity p{margin:5px 0}
+article.activity{border-top:1px solid var(--line);padding:20px 24px;margin:12px 0}
+.toolbar{display:flex;gap:16px;margin-bottom:25px;flex-wrap:wrap}
+input,select,textarea{border:1px solid var(--field-line);border-radius:4px;background:var(--field);padding:11px;color:var(--field-ink);width:100%}
+.toolbar input{flex:1;min-width:220px}.toolbar select{width:200px}.toolbar button{white-space:nowrap}
+.board{display:grid;grid-template-columns:repeat(4,minmax(210px,1fr));gap:16px;overflow:auto}
+.column{background:var(--gray);border-radius:8px;padding:16px;min-width:210px}.column>h3{display:flex;justify-content:space-between;font-size:16px;margin:6px 3px 20px}.column>h3 span{color:var(--muted)}
+.column .task{margin-bottom:12px;padding:14px}.column .task .between{gap:4px;flex-wrap:wrap}
+.empty{text-align:center;font-size:11px;padding:25px 0;color:var(--muted)}
+.site h2{font-size:30px;margin:15px 0}
+.checklist{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.checklist button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;border-radius:0;border:0;border-bottom:1px solid var(--line-2);padding:16px 24px;font-size:14px;background:var(--surface)}.checklist button:last-child{border-bottom:0}
+footer{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:35px;padding-top:20px;font-size:12px;color:var(--muted)}footer span{text-align:right}
+.overlay{position:fixed;inset:0;background:var(--scrim);display:flex;justify-content:flex-end;z-index:5}
+.modal{width:600px;max-width:100%;background:var(--surface);overflow:auto;padding:32px}.modal h2{margin:0}
+.modal label{display:block;font-size:13px;font-weight:600;margin:13px 0}.modal input,.modal select,.modal textarea{display:block;margin-top:7px}
+.modal .twocol{gap:15px;margin:0}.modal textarea{min-height:80px}.modal .checkbox{display:flex;align-items:center;gap:10px}.checkbox input{width:auto;margin:0}
+.ro-note{font-size:13px;color:var(--muted);background:var(--gray);border-radius:4px;padding:10px 12px}
+.comment{padding:12px;border-left:2px solid var(--red);background:var(--surface);margin:10px 0;font-size:13px;white-space:pre-wrap;border-radius:4px}.comment small{display:block;margin-top:6px}
+.tablewrap{overflow:auto;border:1px solid var(--gray);border-radius:8px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}th{background:var(--gray);padding:16px;font-weight:600}td{padding:12px 16px;border-bottom:1px solid var(--gray)}
+td button{border:0;padding:0;text-align:left;color:var(--ink);background:none;font-weight:600}
+.compact{margin:12px 0;padding:16px 20px}.compact summary{cursor:pointer;font-weight:700;color:var(--ink);line-height:1.6}.compact summary span{float:right;font-weight:400;font-size:13px;color:var(--muted)}
+.compact[open] summary{border-bottom:1px solid var(--field-line);padding-bottom:10px;margin-bottom:12px}
+.sourceNote{font-size:12px;color:var(--muted)}
+.demandGrid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.demandGrid h3{margin:16px 0 10px}.demandGrid th:nth-child(n+2),.demandGrid td:nth-child(n+2){text-align:right}
+.demandGrid .tags{margin:8px 0}.demandGrid .tags span{background:var(--chip);color:var(--chip-ink);padding:4px 8px;border-radius:4px;font-size:12px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:6px;font-size:14px;z-index:9}
+@media(max-width:1100px){aside{width:205px}main{margin-left:205px;width:calc(100% - 205px)}.content{padding:25px}.stats{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}.hero h2{font-size:24px}.board{grid-template-columns:repeat(4,250px)}}
+@media(max-width:850px){.demandGrid{grid-template-columns:1fr}}
+@media(max-width:700px){aside{position:static;width:100%;padding:16px}.shell{display:block}.project,.sidebottom{display:none}.brand{width:160px;min-height:64px;padding:8px}.brand img{height:48px}
+  nav{display:flex;overflow:auto;margin:10px 0 0}nav button{white-space:nowrap;width:auto}nav button span{display:none}main{margin:0;width:100%}
+  header.top{padding:15px;height:auto;min-height:56px}.content{padding:24px 16px}.title{align-items:flex-start}h1{font-size:26px}.title .primary{font-size:12px;white-space:nowrap}
+  .hero{padding:24px;display:block}.hero h2{font-size:26px}.ring{margin-top:25px;width:110px;height:110px;min-width:110px}.ring strong{font-size:30px}
+  .twocol{grid-template-columns:1fr}.toolbar select{width:100%}.stats article{padding:16px}.stats strong{font-size:32px}.stats small{font-size:11px}
+  footer{display:block}footer span{display:block;text-align:left;margin-top:10px}.modal{padding:24px}.modal .twocol{grid-template-columns:1fr 1fr}.compact summary span{float:none;display:block}.compact{padding:12px}}
+
+/* Sidebar links (pages that route with anchors) */
+nav a{display:flex;align-items:center;gap:13px;color:#e1e6ed;text-decoration:none;margin:6px 0;padding:13px;font-size:13px;border-radius:4px}
+nav a span{font-size:20px;width:20px;text-align:center}nav a[aria-current="page"]{background:#ffffff1a;color:#fff;box-shadow:inset 2px 0 #fff}nav a:hover{background:#ffffff12}
+nav .navsep{border-top:1px solid #5b6b7f;margin:14px 10px}
+.side-links{font-size:12px;margin:0 0 14px}.side-links a{color:var(--side-muted);display:block;margin:4px 0}
+@media(max-width:700px){nav a{white-space:nowrap}nav a span{display:none}nav .navsep{display:none}}
+
+#sync{color:#fff;font-size:11px;margin:0 0 6px}#sync::before{content:"● ";color:#6fd3a0}#sync[data-state="saving"]::before{color:#f2bf62}#sync[data-state="offline"]::before{color:#ff8a92}
+.task p.blk{color:var(--red);margin-top:6px;-webkit-line-clamp:2}.blk-flag{color:var(--red);font-weight:600}
+
+/* Task progress by site (shared/siteprog.js). Text inherits the panel's color, so it works on the navy hero and on light panels. */
+.sp{display:grid;gap:14px}.sp-row{display:grid;grid-template-columns:150px 1fr 150px;gap:16px;align-items:center}
+.sp-name b,.sp-num b{display:block;font-family:var(--f-head,inherit);font-size:22px;line-height:1.1}
+.sp-name span,.sp-num span,.sp-sub{display:block;font-size:11.5px;opacity:.78}
+.sp-bar{display:flex;height:26px;border-radius:5px;overflow:hidden;background:rgba(127,140,160,.28)}
+.sp-bar i{display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;color:#0f1a2b}
+.sp-key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;font-size:12px;align-items:center}.sp-key i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}.sp-key .sp-sub{display:inline}
+.sp-hero{display:block}.sp-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}.sp-top h2{margin:8px 0 0}
+@media(max-width:700px){.sp-row{grid-template-columns:1fr;gap:6px}.sp-num{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.sp-num span{display:inline}}
+
+/* Amazon site contacts (shared/sitecontacts.js) */
+.sc{margin-top:16px;padding-top:14px;border-top:1px solid var(--line-2,#e9edf2)}
+.sc-h{font-size:12px;font-weight:700;color:var(--ink);text-transform:uppercase;letter-spacing:.8px}.sc-h span{font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted);margin-left:6px}
+.sc-list{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.sc-list li{border:1px solid var(--line,#e0e6ec);border-radius:6px;padding:9px 11px;display:grid;gap:2px;font-size:13px}
+.sc-list b{color:var(--ink)}.sc-list span{color:var(--muted)}.sc-list small{color:var(--muted);font-size:12px}
+.sc-none{font-size:13px;color:var(--muted);margin:6px 0 0}
+/* Before launch: summary plus drill-in launch actions (shared/launchpath.js). Text inherits the panel color (navy hero or light panel). */
+.lp-sumbox{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;margin:0 0 18px}
+.lp-big b{display:block;font-family:var(--f-head,inherit);font-size:52px;font-weight:700;line-height:1}.lp-big span{font-size:12px;opacity:.8;text-transform:uppercase;letter-spacing:.8px}
+.lp-bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:rgba(127,140,160,.28)}.lp-bar i{display:block}
+.lp-c-done{background:#34d399}.lp-c-prog{background:#f5b83d}.lp-c-wait{background:#ff8a92}.lp-c-blocked{background:#ff5c6c}.lp-c-todo{background:rgba(127,140,160,.45)}
+.lp-line{margin-top:8px;font-size:14px}.lp-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.lp-chip{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:2px 9px;border-radius:999px;color:#0f1a2b}
+.lp-chip.lp-done{background:#34d399}.lp-chip.lp-prog{background:#f5b83d}.lp-chip.lp-wait{background:#ff8a92}.lp-chip.lp-blocked{background:#ff5c6c}
+.lp{display:grid;gap:6px}
+.lp-step{border-radius:8px;background:rgba(127,140,160,.14);border-left:4px solid #8a9bb3}
+.lp-done.lp-step{border-left-color:#34d399}.lp-prog.lp-step{border-left-color:#f5b83d}.lp-wait.lp-step{border-left-color:#ff8a92}.lp-blocked.lp-step{border-left-color:#ff5c6c}
+.lp-step summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:28px 1fr 120px 44px 104px;gap:12px;align-items:center;padding:9px 12px}
+.lp-step summary::-webkit-details-marker{display:none}.lp-step summary:hover .lp-t{text-decoration:underline}
+.lp-step summary:focus-visible{outline:2px solid #f5b83d;outline-offset:2px;border-radius:6px}
+.lp-n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:rgba(127,140,160,.3)}
+.lp-done .lp-n{background:#34d399;color:#0f1a2b}
+.lp-t{font-size:15px;font-weight:600}.lp-t::after{content:" ▸";opacity:.6;font-size:12px}.lp-step[open] .lp-t::after{content:" ▾"}
+.lp-mini{height:6px;border-radius:3px;background:rgba(127,140,160,.3);overflow:hidden}.lp-mini i{display:block;height:100%;background:#34d399}
+.lp-cnt{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.lp-st{justify-self:end;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:2px 8px;border-radius:999px;background:rgba(127,140,160,.3);white-space:nowrap}
+.lp-done .lp-st{background:#34d399;color:#0f1a2b}.lp-prog .lp-st{background:#f5b83d;color:#0f1a2b}.lp-wait .lp-st{background:#ff8a92;color:#0f1a2b}.lp-blocked .lp-st{background:#ff5c6c;color:#0f1a2b}
+.lp-body{padding:0 12px 12px 52px}.lp-why{margin:0 0 8px;font-size:13px;opacity:.8}
+.lp-items{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.lp-item{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:baseline;padding:5px 6px;border-radius:4px;font-size:13.5px;line-height:1.35}
+.lp-item:hover{background:rgba(127,140,160,.18)}.lp-item:focus-visible{outline:2px solid #f5b83d}
+.lp-item i{width:10px;height:10px;border-radius:50%;background:rgba(127,140,160,.6);align-self:center}
+.lp-items .lp-done i{background:#34d399}.lp-items .lp-prog i{background:#f5b83d}.lp-items .lp-wait i{background:#ff8a92}.lp-items .lp-blocked i{background:#ff5c6c}
+.lp-items .lp-done span{opacity:.65;text-decoration:line-through}
+.lp-item em{font-style:normal;opacity:.7;margin-left:8px;font-size:12.5px}.lp-item small{font-size:11px;opacity:.75;color:inherit;white-space:nowrap}
+.lp-hint{margin:10px 0 0;font-size:12px;opacity:.7}
+@media(max-width:700px){.lp-sumbox{grid-template-columns:1fr;gap:10px}.lp-step summary{grid-template-columns:26px 1fr 40px;row-gap:6px}.lp-mini{grid-column:2}.lp-st{grid-column:2/4;justify-self:start}.lp-body{padding-left:12px}}
+/* Site picker and per-site roll-up pages */
+.site-pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.site-pick button{border:1px solid var(--line,#d6dee8);background:var(--surface,#fff);color:var(--ink);border-radius:8px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;text-align:left;line-height:1.2}
+.site-pick button small{display:block;font-weight:400;font-size:11.5px;color:var(--muted)}
+.site-pick button[aria-pressed="true"]{border-color:var(--navy,#1d3557);box-shadow:inset 0 -3px 0 var(--red,#d7263d)}
+/* Narrow cards (hub site cards): stack the progress row */
+.sc .sp-row{grid-template-columns:1fr;gap:6px}.sc .sp-num{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.sc .sp-num span{display:inline}
+/* Ad hoc refresh of the no-login copies (owner only, shared/live.js) */
+header.top{gap:14px}#rf{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.rf-btn{background:none;border:1px solid #8090a7;color:#fff;border-radius:4px;padding:7px 12px;font-size:12px;font-weight:600;white-space:nowrap}.rf-btn:hover{background:#ffffff1a}.rf-btn:disabled{opacity:.6;cursor:default}
+.rf-msg{font-size:12px;font-weight:400;color:#d6dee8}
+
+.content{max-width:1320px}
+.title h1{text-wrap:balance}
+.chip{display:inline-block;padding:3px 8px;border-radius:4px;background:var(--chip);color:var(--chip-ink);font-size:12px;white-space:nowrap;line-height:1.5}
+.chip.ok{background:#e3f1e8;color:#1f6b45}.chip.warn{background:#fdf0dc;color:#8a5300}.chip.bad{background:#fbe3e5;color:#a0121c}.chip.info{background:#e3eaf4;color:#1c365e}
+.chip.demo{background:#f3e8ff;color:#6b2fa0;font-weight:700;letter-spacing:.3px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip.ok{background:#163a2b;color:#8fe0b5}:root:not([data-theme="light"]) .chip.warn{background:#3d2c10;color:#f5c97a}:root:not([data-theme="light"]) .chip.bad{background:#43191e;color:#ff9aa1}:root:not([data-theme="light"]) .chip.info{background:#1d3150;color:#a9c6ef}:root:not([data-theme="light"]) .chip.demo{background:#33204a;color:#d9b8ff}}
+:root[data-theme="dark"] .chip.ok{background:#163a2b;color:#8fe0b5}:root[data-theme="dark"] .chip.warn{background:#3d2c10;color:#f5c97a}:root[data-theme="dark"] .chip.bad{background:#43191e;color:#ff9aa1}:root[data-theme="dark"] .chip.info{background:#1d3150;color:#a9c6ef}:root[data-theme="dark"] .chip.demo{background:#33204a;color:#d9b8ff}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.stats{margin:0 0 22px}.stats article{padding:18px 20px}.stats strong{font-size:34px;margin:8px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0}
+.panel h2{font-size:20px;margin:0 0 4px}.panel>p.sub{margin:0 0 12px;font-size:13px}
+.row-item{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line-2);border-radius:0;background:none;padding:12px 0;color:var(--ink);text-decoration:none}
+.row-item:first-of-type{border-top:0}.row-item:hover .ri-t{text-decoration:underline}
+.ri-t{font-weight:600;font-size:15px;color:var(--ink)}.ri-s{font-size:13px;color:var(--muted);margin-top:3px;line-height:1.45}
+.ri-why{font-size:13px;margin-top:5px;color:var(--ink);background:var(--gray);border-radius:4px;padding:6px 9px}
+.rank{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:12px;margin-right:8px;vertical-align:1px}
+.pbar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--gray);margin:10px 0 6px}.pbar i{display:block}
+.k-rev{background:#2e9e6b}.k-inr{background:#f2a93b}.k-ns{background:#b9c3cf}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.ptable td{vertical-align:top}.ptable td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.ptable th.n{text-align:right}
+.ptable a{color:var(--ink);font-weight:600;text-decoration:none}.ptable a:hover{text-decoration:underline}
+.sbtn{background:var(--red);border:1px solid var(--red);color:#fff;font-weight:700;padding:12px 20px;border-radius:4px;font-size:15px;white-space:nowrap;min-height:44px}.sbtn:hover{background:var(--red-hover)}
+.side-submit{width:100%;margin:0 0 14px}
+.ghost{background:none;border:1px solid var(--field-line);border-radius:4px;padding:9px 14px;color:var(--ink);font-weight:600;min-height:40px}
+.mini{background:none;border:1px dashed var(--field-line);border-radius:4px;padding:6px 10px;font-size:13px;color:var(--ink);margin-top:6px}
+.lnk{background:none;border:0;padding:0;color:var(--red);font-weight:600;font-size:13px;text-decoration:none;cursor:pointer}
+a.lnk:hover,.lnk:hover{text-decoration:underline}
+.empty-note{font-size:13.5px;color:var(--muted);background:var(--gray);border-radius:6px;padding:12px 14px;margin:6px 0}
+.field{margin:0 0 14px}.field h3{margin:0 0 4px;font-size:14px;text-transform:none}.field p{margin:0;white-space:pre-wrap;font-size:14px;color:var(--ink)}.field p.blank{color:var(--muted);font-style:italic}
+.qlist{margin:0;padding-left:20px;font-size:14px;color:var(--ink);line-height:1.5}.qlist li{margin:4px 0}
+.steps td,.steps th{padding:8px 10px;font-size:13.5px}
+.modal{width:680px}.modal h2{font-size:24px}.modal .lead{margin:6px 0 10px;font-size:13.5px}
+.modal fieldset{border:1px solid var(--line);border-radius:6px;padding:10px 14px 12px;margin:14px 0}.modal legend{font-weight:700;font-size:13px;padding:0 6px;color:var(--ink)}
+.modal .checks{display:flex;flex-wrap:wrap;gap:6px 16px}.modal .checks label{display:flex;gap:7px;align-items:center;margin:4px 0;font-weight:400}.modal .checks input{width:auto;margin:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.seg label{border:1px solid var(--field-line);border-radius:6px;padding:12px;display:flex!important;gap:9px;align-items:center;margin:0!important;cursor:pointer;font-weight:600}
+.seg label:has(input:checked){border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}.seg input{width:auto;margin:0!important}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px;position:sticky;bottom:-32px;background:var(--surface);padding:12px 0 6px;border-top:1px solid var(--line-2)}
+.rows{display:grid;gap:6px}.rows .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px;border:1px solid var(--line-2);border-radius:6px}
+.rows .row>input,.rows .row>select{flex:1 1 var(--w,140px);margin:0!important;padding:8px;font-size:14px}.rows .x{flex:0 0 34px;padding:6px;border-radius:4px}
+.orig{border-left:3px solid var(--steel);background:var(--gray);border-radius:4px;padding:10px 14px;margin:10px 0;font-size:14px}.orig p{margin:4px 0;color:var(--ink);white-space:pre-wrap}.orig small{display:block}
+.hist{font-size:12.5px;color:var(--muted);margin:4px 0;padding-left:14px;border-left:2px solid var(--line)}.hist b{color:var(--ink);font-weight:600}
+.trace{border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:12px 0;font-size:13.5px}.trace h3{margin:0 0 6px;font-size:14px}.trace ol{margin:0;padding-left:18px}.trace li{margin:5px 0}.trace .tq{color:var(--ink);font-style:italic}
+.trace a,.orig a{color:var(--ink)}a.chip{text-decoration:none}a.chip:hover{text-decoration:underline}
+.cond{display:none}.cond.on{display:block}
+.board3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rcard{display:block;text-align:left;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;margin:0 0 10px;color:var(--ink);text-decoration:none}.rcard:hover{border-color:var(--steel)}
+.rcard h3{font-size:17px;margin:4px 0 6px;line-height:1.25}.rcard p{font-size:13px;margin:4px 0;line-height:1.45}
+.metric{font-size:12.5px;color:var(--muted);margin:3px 0}.metric b{color:var(--ink)}.need{color:#a0121c;font-weight:700}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}.filters select,.filters input{width:auto;min-width:150px;padding:9px;flex:0 1 auto}.filters input{flex:1 1 220px}
+.inbox td{font-size:14px}.inbox td.t{max-width:420px}.inbox tr:hover td{background:var(--chip)}
+.inbox a{color:var(--ink);text-decoration:none;font-weight:600}.inbox a:hover{text-decoration:underline}
+.mx{display:grid;grid-template-columns:90px 1fr 1fr;gap:6px;font-size:12.5px;margin-top:8px}.mx div{background:var(--gray);border-radius:6px;padding:8px;min-height:60px}.mx .hd{background:none;min-height:0;padding:2px 4px;font-weight:700;color:var(--muted)}
+.mx a{display:block;color:var(--ink);font-size:12.5px;margin:2px 0}
+.p-win{background:#e3f1e8;color:#1f6b45}.p-major{background:#e3eaf4;color:#1c365e}.p-fill{background:var(--chip);color:var(--chip-ink)}.p-low{background:#fbe3e5;color:#a0121c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .p-win{background:#163a2b;color:#8fe0b5}:root:not([data-theme="light"]) .p-major{background:#1d3150;color:#a9c6ef}:root:not([data-theme="light"]) .p-low{background:#43191e;color:#ff9aa1}}
+:root[data-theme="dark"] .p-win{background:#163a2b;color:#8fe0b5}:root[data-theme="dark"] .p-major{background:#1d3150;color:#a9c6ef}:root[data-theme="dark"] .p-low{background:#43191e;color:#ff9aa1}
+.toast{max-width:min(560px,90vw)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:1100px){.grid3{grid-template-columns:1fr}.board3{grid-template-columns:1fr}}
+@media(max-width:850px){.grid2{grid-template-columns:1fr}}
+@media(max-width:600px){.seg{grid-template-columns:1fr}.ptable .hide-s{display:none}.stats{grid-template-columns:1fr 1fr}.modal .twocol{grid-template-columns:1fr}}
+</style></head><body>
+<div class="shell">
+<aside>
+  <div class="brand"><img src="data:image/png;base64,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" alt="SVT Fleet Solutions"></div>
+  <div class="project"><span class="eyebrow">Internal · SVT team</span><h3>Operations Hub</h3><span class="pill">PROCESS ASSESSMENT &amp; ROADMAP</span></div>
+  <nav id="nav" aria-label="Operations Hub views"></nav>
+  <div class="sidebottom"><button class="sbtn side-submit" data-act="submit">Submit feedback</button><p id="sync">Connecting…</p><p id="mode-note"></p><small>Daily dispatch, repair queues and work orders stay in the shop systems. This hub is for how the work gets done.</small></div>
+</aside>
+<main>
+  <header class="top"><div>SVT Fleet Solutions <span id="crumb">/ Operations Hub</span></div></header>
+  <section class="content">
+    <div id="view"><p>Loading the Operations Hub…</p></div>
+    <footer>SVT Fleet Solutions · Operations Hub<span>Internal to SVT. Work order numbers here are evidence for process problems only.</span></footer>
+  </section>
+</main>
+</div>
+<div id="drawer-root"></div><div id="toast-root" role="status" aria-live="polite"></div>
+<datalist id="people"></datalist><datalist id="metric-list"></datalist>
+<script>/* Live sync indicator + field-level save helper shared by all three dashboards.
+   SVTLive.seen(snapshot) after every onSnapshot delivery; SVTLive.saving(promise) around writes.
+   SVTLive.patch(db, path, before, after) writes only the fields this person changed, after
+   checking nobody else saved the record since it was opened. */
+window.SVTLive = (() => {
+  let last = null, pending = 0, offline = false, el = null;
+  const node = () => el || (el = document.getElementById("sync"));
+  function paint() {
+    const n = node(); if (!n) return;
+    const t = last ? last.toLocaleTimeString([], {hour:"numeric", minute:"2-digit"}) : "";
+    if (window.__SNAPSHOT) { n.textContent = "Read-only snapshot · " + new Date(window.__SNAPSHOT.at).toLocaleString([], {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"}); n.dataset.state = "live"; return; }
+    n.textContent = pending ? "Saving…" : offline ? "Offline · changes sync when you reconnect" : last ? `Live · synced ${t}` : "Connecting…";
+    n.dataset.state = pending ? "saving" : offline ? "offline" : "live";
+  }
+  function seen(snap) { const m = snap && snap.metadata; offline = !!(m && m.fromCache); last = new Date(); paint(); }
+  function failed() { offline = true; paint(); }
+  async function saving(p) { pending++; paint(); try { return await p; } finally { pending--; last = new Date(); paint(); } }
+  const same = (a, b) => JSON.stringify(a ?? "") === JSON.stringify(b ?? "");
+  // Returns {ok:true} or {conflict:true}. stamp = field that changes on every save (updatedAt or rev).
+  async function patch(db, path, before, after, stamp) {
+    const cur = await db.doc(path).get(), c = cur.exists ? cur.data() : null;
+    if (c && !same(c[stamp], before[stamp])) return {conflict:true, current:c};
+    const out = {};
+    Object.keys(after).forEach(k => { if (k !== "id" && !same(after[k], before[k])) out[k] = after[k]; });
+    if (!Object.keys(out).length) return {ok:true, nothing:true};
+    await saving(c ? db.doc(path).update(out) : db.doc(path).set(after));
+    return {ok:true};
+  }
+  setInterval(paint, 30000);
+  addEventListener("online", () => { offline = false; paint(); });
+  addEventListener("offline", () => { offline = true; paint(); });
+  // Ad hoc refresh of the no-login GitHub Pages copies: fires Brooke's scheduled refresh task
+  // through her Claude Code Remote connector. Shown only to the artifact owner, never on the public copy.
+  const REFRESH_TASK = "trig_01FPb8pjSbZYKoDQZFMxPbkh";
+  async function refreshButton(id) {
+    const box = document.getElementById(id);
+    if (!box || window.__SNAPSHOT || !window.claude || !window.claude.use) return;
+    const u = await window.claude.use("user");
+    if (!u || !(await u.isOwner().catch(() => false))) return;
+    box.innerHTML = '<button type="button" class="rf-btn" title="Update the no-login copies now instead of waiting for the next scheduled refresh">↻ Refresh no-login copy</button><span class="rf-msg" role="status"></span>';
+    box.hidden = false;
+    const btn = box.querySelector("button"), msg = box.querySelector(".rf-msg");
+    btn.addEventListener("click", async () => {
+      btn.disabled = true; msg.textContent = "Starting…";
+      try {
+        const mcp = await window.claude.use("mcp");
+        if (!mcp) throw {code: "unavailable"};
+        await mcp.callTool("Claude Code Remote", "fire_trigger", {trigger_id: REFRESH_TASK, text: "Ad hoc refresh requested from the dashboard button."}, {cache: false});
+        msg.textContent = "Started. The no-login copy updates in a few minutes.";
+        setTimeout(() => { btn.disabled = false; msg.textContent = ""; }, 180000);
+      } catch (e) {
+        const c = e && e.code;
+        msg.textContent = c === "not_granted" || c === "consent_denied" ? "Allow Claude Code Remote for this page to use this button."
+          : c === "server_not_connected" || c === "needs_reauth" ? "Connect Claude Code Remote in claude.ai Settings, Connectors."
+          : c === "unavailable" ? "Refresh isn't available in this view." : "Couldn't start the refresh. Try again in a minute.";
+        btn.disabled = false;
+      }
+    });
+  }
+  return {seen, failed, saving, patch, refreshButton};
+})();
+</script>
+<script>
+{
+/* ---------- Review templates (editable per process; SVT's actual workflow stays blank until the team fills it in) ---------- */
+const TEMPLATES=[
+ {key:"intake",name:"Fleet service intake and vehicle triage",questions:["How does a vehicle or repair request reach us (call, email, portal, PM schedule, roadside, drop-off)?","What information do we need at intake, and what is usually missing?","Who decides whether a vehicle is safe to run, needs to stay down, or needs a tow?","How do we decide which requests go first?","Where do requests get lost, duplicated or entered twice?","How does intake differ by site or by customer?"]},
+ {key:"setup",name:"Work order setup, diagnosis, and estimating",questions:["When is a work order opened, and by whom?","Which fields or complaint codes are often wrong or left blank?","How long does diagnosis usually take before an estimate goes out?","Who writes the estimate, and what standard labor times or price lists do we use?","How often does an estimate get revised after work starts, and why?","Where does a technician wait for information before diagnosing?"]},
+ {key:"auth",name:"Customer or fleet management company authorization",questions:["Who sends the estimate for approval, and through which portal, email or phone line?","Which customers or fleet management companies take longest to approve, and why?","What approval limits or pre-approved thresholds exist?","What happens to the vehicle and the bay while we wait for approval?","How do we follow up on an approval that hasn't come back, and when do we escalate?","How is the approval recorded on the work order?"]},
+ {key:"sched",name:"Scheduling, technician assignment, and shop capacity",questions:["How is work assigned to technicians today, and who decides?","How do we see bay and technician capacity for the next few days?","How do skills, certifications or tooling limit who can take a job?","What happens when a rush or roadside job arrives?","Where does a vehicle sit waiting for a bay or a technician?","How does scheduling differ between sites?"]},
+ {key:"parts",name:"Parts sourcing, backorders, and warranty review",questions:["Who orders parts, and from which vendors or systems?","How do we learn a part is backordered, and who tells the customer?","How do we check warranty coverage before ordering or replacing a part?","Where do parts get misplaced, mislabeled or returned?","How long does a vehicle typically wait on parts?","How are core returns and warranty parts tracked?"]},
+ {key:"repair",name:"Repair execution, quality checks, and return to service",questions:["How does a technician know the repair is approved and the parts are ready?","What quality check happens before a vehicle leaves, and who signs it off?","How often does a vehicle come back for the same issue (comeback)?","How is the vehicle released and the customer told it's ready?","What documentation or photos are required at completion?","Where does finished work wait before release?"]},
+ {key:"comms",name:"Customer updates, ETAs, and escalations",questions:["Who gives customers status updates, and how often?","How is an ETA set, and how often does it change?","Which customers expect updates through their own portal or system?","What triggers an escalation, and who handles it?","Where do customers hear about delays too late?","What updates do customers ask for that we can't easily give?"]},
+ {key:"closeout",name:"Work order closeout, warranty recovery, and billing handoff",questions:["What has to be complete before a work order can be closed?","Who reviews labor, parts and notes before invoicing?","How long after the repair is the work order closed and billed?","How are warranty claims filed and tracked to recovery?","What causes invoices to be rejected or disputed by customers or fleet management companies?","Where does closeout paperwork stall?"]}
+];
+const PSTAT=["Not Started","In Review","Reviewed"];
+const SUBSTAT=["New","In review","Needs clarification","Linked to recommendation","Deferred","Closed"];
+const FREQ=["Unknown","Daily","Several times a week","Weekly","Monthly","Rarely"];
+const IMPACT=["Unknown","Low","Medium","High"];
+const DOWNTIME=["Unknown","None","Adds hours","Adds a day or more"];
+const EFFORT=["Unknown","Low","Medium","High"];
+const RECSTAT=["Draft","Ready for Review","Accepted","Deferred","Declined"];
+const HORIZON=["Now","Next","Later"];
+const DELIVERY=["Not started","In progress","Piloting","Implemented","On hold"];
+const REQCAT=["","Clearer handoff","Template or checklist","Training","Better reporting","System change","Other"];
+const EVKIND=["Example","Work order","Source link","Interview note"];
+const BASIS=["Team-reported","Confirmed in review"];
+const DOCUPD=["Not decided","Yes, update the process review","No change needed","Process review updated"];
+const METRICS=[["Approval turnaround","Hours from estimate sent to customer or FMC authorization"],["Days waiting on parts","Days a vehicle waits for parts after approval"],["Vehicle downtime","Days out of service per repair event"],["Repair cycle time","Hours from check-in to return to service"],["ETA reliability","% of vehicles returned by the first promised ETA"],["Closeout lag","Days from repair complete to invoice sent"],["Comeback rate","% of repairs returning for the same issue within 30 days"],["Estimate revision rate","% of work orders with a revised estimate"],["Warranty recovery rate","% of eligible warranty claims recovered"],["Time to first update","Hours from intake to the first customer status update"]];
+const COLLS=["sites","processes","submissions","findings","recs","roadmap"];
+const VIEWS=[["assessment","Assessment","◎"],["processes","Process reviews","☰"],["findings","Pain points","!"],["inbox","Review inbox","✉"],["mine","My submissions","☺"],["recommendations","Recommendations","✓"],["roadmap","Roadmap","➜"],["settings","Settings","⚙"]];
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>{const s=String(u||"").trim();return /^https:\/\/[^\s]+$/i.test(s)?s:""};
+const linkOrText=u=>{const s=safeUrl(u);return s?`<a href="${esc(s)}" target="_blank" rel="noopener">${esc(s.length>60?s.slice(0,57)+"…":s)}</a>`:esc(u)};
+const nowIso=()=>new Date().toISOString();
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+const fmt=s=>{if(!s)return"";const d=/^\d{4}-\d\d-\d\d$/.test(s)?new Date(s+"T12:00"):new Date(s);return isNaN(d)?"":d.toLocaleDateString([],{month:"short",day:"numeric",year:"numeric"})};
+const newId=()=>Array.from(crypto.getRandomValues(new Uint8Array(14)),b=>"abcdefghijklmnopqrstuvwxyz0123456789"[b%36]).join("");
+const arr=v=>v==null||v===""?[]:Array.isArray(v)?v:[v];
+const opts=(list,sel,labels)=>list.map((o,i)=>`<option value="${esc(o)}"${o===(sel??"")?" selected":""}>${esc(labels?labels[i]:o||"—")}</option>`).join("");
+const clip=(s,n)=>{s=String(s||"");return s.length>n?s.slice(0,n-1)+"…":s};
+const demoChip=r=>r&&r.demo?' <span class="chip demo" title="Demonstration data. Remove it in Settings.">DEMO</span>':"";
+function toast(m){const r=$("#toast-root");r.innerHTML=`<div class="toast">${esc(m)}</div>`;clearTimeout(toast.t);toast.t=setTimeout(()=>r.innerHTML="",4200)}
+
+/* ---------- state ---------- */
+const S=Object.fromEntries(COLLS.map(c=>[c,[]]));
+let ready=false,canWrite=true,me={id:"",name:""},store=null,view="assessment",procKey="",baseHash="assessment",pendingOpen=null;
+const F={inbox:{status:"open",type:"",proc:"",site:"",q:""},findings:{proc:"",q:""}};
+const byId=(c,id)=>S[c].find(x=>x.id===id);
+
+/* ---------- storage adapters: claude.ai artifact db (shared, live) · local server (tools/serve_ops.py) · this browser only ---------- */
+function memStore(load,write,poll){
+  let D={};const subs={};
+  const list=c=>Object.entries(D[c]||{}).map(([id,v])=>({id,...v}));
+  const emit=c=>(subs[c]||[]).forEach(f=>f(list(c)));
+  const S0={async start(){D=(await load())||{};if(poll)setInterval(async()=>{try{const n=await load();if(n&&JSON.stringify(n)!==JSON.stringify(D)){D=n;COLLS.forEach(emit)}SVTLive.seen({metadata:{fromCache:false}})}catch(_){SVTLive.failed()}},poll)},
+    sub(c,f){(subs[c]=subs[c]||[]).push(f);setTimeout(()=>{SVTLive.seen({metadata:{fromCache:false}});f(list(c))},0)},
+    async get(c,id){return D[c]&&D[c][id]?JSON.parse(JSON.stringify(D[c][id])):null},
+    async op(op,c,id,data){const r=await SVTLive.saving(write(op,c,id,data,D));if(r)D=r;else{D[c]=D[c]||{};if(op==="set")D[c][id]=data;else if(op==="update")D[c][id]={...(D[c][id]||{}),...data};else delete D[c][id]}emit(c)},
+    reload(n){D=n;COLLS.forEach(emit)}};
+  return S0;
+}
+async function makeStore(){
+  if(window.claude&&window.claude.use){
+    const user=await window.claude.use("user").catch(()=>null),db=await window.claude.use("db").catch(()=>null);
+    if(!db)return null;
+    try{const w=user?await user.can("data.write"):null;canWrite=w!==false}catch(_){}
+    try{me.id=(user&&await user.id())||"";const m=user&&user.me?await user.me():null;me.name=(m&&m.name)||""}catch(_){}
+    $("#mode-note").textContent="Shared with everyone this page is shared with.";
+    return {mode:"claude",
+      sub(c,f){db.collection(c).onSnapshot(s=>{SVTLive.seen(s);f(s.docs.map(d=>({id:d.id,...d.data()})))},e=>{console.warn(c,e&&e.code);SVTLive.failed();f(null)})},
+      async get(c,id){const s=await db.doc(c+"/"+id).get();return s.exists?s.data():null},
+      async op(op,c,id,data){const d=db.doc(c+"/"+id);await SVTLive.saving(op==="set"?d.set(data):op==="update"?d.update(data):d.delete())}};
+  }
+  try{const r=await fetch("api/db",{cache:"no-store"});if(r.ok&&/json/.test(r.headers.get("content-type")||"")){
+    $("#mode-note").textContent="Local server: shared by everyone using this server.";
+    const s=memStore(async()=>(await fetch("api/db",{cache:"no-store"})).json(),async(op,coll,id,data)=>{const x=await fetch("api/db",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({op,coll,id,data})});if(!x.ok)throw new Error("save failed "+x.status);return x.json()},4000);
+    s.mode="server";return s}}catch(_){}
+  const K="svt-ops-db";
+  $("#mode-note").textContent="Saved in this browser only. Use the shared link or local server for team use.";
+  const s=memStore(async()=>{try{return JSON.parse(localStorage.getItem(K)||"{}")}catch(_){return {}}},async(op,c,id,data,D)=>{const n=JSON.parse(JSON.stringify(D));n[c]=n[c]||{};if(op==="set")n[c][id]=data;else if(op==="update")n[c][id]={...(n[c][id]||{}),...data};else delete n[c][id];try{localStorage.setItem(K,JSON.stringify(n))}catch(_){toast("This browser blocked saving.")}return n});
+  addEventListener("storage",e=>{if(e.key===K)try{s.reload(JSON.parse(e.newValue||"{}"))}catch(_){}});
+  s.mode="local";return s;
+}
+function localIdentity(){let o={};try{o=JSON.parse(localStorage.getItem("svt-ops-me")||"{}")}catch(_){}if(!o.id){o.id="u"+newId();try{localStorage.setItem("svt-ops-me",JSON.stringify(o))}catch(_){}}if(!me.id)me.id=o.id;if(!me.name)me.name=o.name||""}
+function rememberName(n){if(!n||store.mode==="claude")return;me.name=n;try{localStorage.setItem("svt-ops-me",JSON.stringify({id:me.id,name:n}))}catch(_){}}
+
+/* Field-level save: writes only changed fields; refuses if someone else changed the same field since it was opened. */
+async function save(c,id,before,after){
+  if(!canWrite){toast("You have view-only access. Ask the owner for Contributor access.");return false}
+  const now=nowIso(),patch={};
+  Object.keys(after).forEach(k=>{if(k!=="id"&&JSON.stringify(after[k]??"")!==JSON.stringify((before||{})[k]??""))patch[k]=after[k]});
+  if(before&&!Object.keys(patch).length)return true;
+  patch.updatedAt=now;patch.updatedBy=me.name||"";
+  const cur=await store.get(c,id);
+  if(cur&&before){const clash=Object.keys(patch).filter(k=>k!=="updatedAt"&&k!=="updatedBy"&&JSON.stringify(cur[k]??"")!==JSON.stringify(before[k]??""));
+    if(clash.length){toast(`${cur.updatedBy||"Someone"} changed ${clash.join(", ")} while you were editing. Reopen the record to see their change; your text is still in the form.`);return false}}
+  try{
+    if(cur)await store.op("update",c,id,patch);
+    else{const d={...after,...patch,createdAt:now,createdBy:me.name||""};delete d.id;Object.keys(d).forEach(k=>d[k]===undefined&&delete d[k]);await store.op("set",c,id,d)}
+  }catch(e){console.warn(e);toast("Couldn't save. Check your connection and try again.");return false}
+  return true;
+}
+const hist=(text)=>({at:nowIso(),by:me.name||"",text});
+
+/* ---------- relationships ---------- */
+function procs(){const docs=Object.fromEntries(S.processes.map(p=>[p.id,p]));
+  const list=TEMPLATES.map((t,i)=>({status:"Not Started",...t,order:i,...(docs[t.key]||{}),id:t.key,key:t.key,questions:(docs[t.key]&&Array.isArray(docs[t.key].questions))?docs[t.key].questions:t.questions}));
+  S.processes.filter(p=>!TEMPLATES.some(t=>t.key===p.id)&&p.name).sort((a,b)=>(a.order||99)-(b.order||99)).forEach(p=>list.push({status:"Not Started",questions:[],...p,key:p.id}));
+  return list}
+const procName=k=>k==="unsure"?"Unsure which process":((procs().find(p=>p.key===k)||{}).name||"");
+const procLink=k=>!k?"":k==="unsure"?'<span class="chip">Process unsure</span>':`<a class="chip info" href="#process-${esc(k)}">${esc(procName(k)||"Removed process")}</a>`;
+const sites=()=>[...S.sites].sort((a,b)=>(a.order??99)-(b.order??99)||String(a.name).localeCompare(b.name)).map(s=>s.name).filter(Boolean);
+const siteOpts=sel=>opts(["","Company-wide",...sites()],sel,["—","Company-wide",...sites()]);
+const subsOfFinding=f=>S.submissions.filter(s=>s.findingId===f.id);
+const recsOfFinding=f=>S.recs.filter(r=>arr(r.findingIds).includes(f.id));
+const subsOfRec=r=>{const fi=arr(r.findingIds);return S.submissions.filter(s=>s.recId===r.id||(s.findingId&&fi.includes(s.findingId)))};
+const rmOfRec=r=>r&&S.roadmap.find(x=>x.recId===r.id);
+const recOfSub=s=>byId("recs",s.recId)||(s.findingId&&S.recs.find(r=>arr(r.findingIds).includes(s.findingId)));
+const isOpen=s=>!["Closed","Deferred"].includes(s.status);
+function findingSites(f){const set=new Set(arr(f.sites));subsOfFinding(f).forEach(s=>s.site&&set.add(s.site));return [...set]}
+function findingProcs(f){const set=new Set(f.processKey?[f.processKey]:[]);subsOfFinding(f).forEach(s=>s.processKey&&s.processKey!=="unsure"&&set.add(s.processKey));return [...set]}
+function prio(r){const i=r.impact||"Unknown",e=r.effortLevel||"Unknown",f=r.frequency||"Unknown";
+  if(i==="Unknown"||e==="Unknown")return{label:"Needs discussion",cls:""};
+  const hi=i==="High"||(i==="Medium"&&/Daily|Several|Weekly/.test(f)),lowE=e!=="High";
+  return hi&&lowE?{label:"Quick win",cls:"p-win"}:hi?{label:"Major project",cls:"p-major"}:lowE?{label:"Fill-in",cls:"p-fill"}:{label:"Reconsider",cls:"p-low"}}
+const statChip=s=>{const c={"Reviewed":"ok","In Review":"warn","Accepted":"ok","Ready for Review":"warn","Declined":"bad","Deferred":"","Closed":"","Needs clarification":"warn","New":"info","Linked to recommendation":"ok","Implemented":"ok","Piloting":"warn","In progress":"info","On hold":"bad","Confirmed in review":"ok","Team-reported":"warn"}[s]??"";return `<span class="chip ${c}">${esc(s)}</span>`};
+const people=()=>{const n=new Set([me.name]);S.submissions.forEach(s=>{n.add(s.reviewer);n.add(s.byName)});S.recs.forEach(r=>n.add(r.decisionOwner));S.roadmap.forEach(r=>n.add(r.owner));procs().forEach(p=>n.add(p.reviewer));return [...n].filter(Boolean).sort()};
+function subOutcome(s){const r=recOfSub(s),rm=rmOfRec(r);
+  if(s.status==="Closed")return `Closed: ${s.closeReason||"no reason given"}`;
+  if(s.status==="Deferred")return `Deferred until ${fmt(s.deferUntil)||"a later review"}`;
+  if(rm)return `On the roadmap (${rm.horizon||"Later"} · ${rm.delivery||"Not started"}): ${rm.title}`;
+  if(r)return `Recommendation ${r.status}: ${r.title}`;
+  if(s.findingId){const f=byId("findings",s.findingId);return f?`Grouped under pain point: ${f.title}`:"Grouped under a pain point"}
+  return s.status==="Needs clarification"?"Reviewer asked a question":"Waiting for review"}
+
+/* ---------- layout ---------- */
+function nav(){const open=S.submissions.filter(s=>s.status==="New").length,mine=S.submissions.filter(s=>s.by===me.id&&s.status==="Needs clarification").length;
+  $("#nav").innerHTML=VIEWS.map(([k,l,i])=>`<a href="#${k}"${(view===k||(k==="processes"&&view==="process"))?' aria-current="page"':""}><span aria-hidden="true">${i}</span>${l}${k==="inbox"&&open?` <b class="chip" style="margin-left:auto">${open} new</b>`:""}${k==="mine"&&mine?` <b class="chip warn" style="margin-left:auto">${mine}</b>`:""}</a>`).join("")}
+const title=(eyebrow,h,p,btn=true,extra="")=>`<div class="between title"><div><div class="eyebrow red">${eyebrow}</div><h1>${h}</h1>${p?`<p>${p}</p>`:""}</div><div style="display:flex;gap:10px;flex-wrap:wrap">${extra}${btn?`<button class="sbtn" data-act="submit"${view==="process"?` data-proc="${esc(procKey)}"`:""}>Submit feedback</button>`:""}</div></div>`;
+
+function render(){nav();$("#people").innerHTML=people().map(p=>`<option value="${esc(p)}">`).join("");
+  $("#metric-list").innerHTML=METRICS.map(m=>`<option value="${esc(m[0])}">${esc(m[1])}</option>`).join("");
+  const v=$("#view");if(!ready)return;
+  const fn={assessment:vAssessment,processes:vProcesses,process:vProcess,findings:vFindings,inbox:vInbox,mine:vMine,recommendations:vRecs,roadmap:vRoadmap,settings:vSettings}[view]||vAssessment;
+  const y=scrollY;v.innerHTML=fn();scrollTo(0,y);
+  $("#crumb").textContent="/ Operations Hub / "+(view==="process"?procName(procKey):(VIEWS.find(x=>x[0]===view)||VIEWS[0])[1]);
+  bindView();
+}
+
+/* ---------- 1. Operations Assessment ---------- */
+function procProgress(){const P=procs(),n=P.length,c=s=>P.filter(p=>p.status===s).length;const r=c("Reviewed"),i=c("In Review"),ns=n-r-i;
+  return `<div class="pbar" role="img" aria-label="${r} reviewed, ${i} in review, ${ns} not started"><i class="k-rev" style="width:${r/n*100}%"></i><i class="k-inr" style="width:${i/n*100}%"></i><i class="k-ns" style="width:${ns/n*100}%"></i></div><div class="key"><span><i class="k-rev"></i>Reviewed ${r}</span><span><i class="k-inr"></i>In Review ${i}</span><span><i class="k-ns"></i>Not Started ${ns}</span></div>`}
+function painRow(f,rank){const subs=subsOfFinding(f),ss=findingSites(f),ps=findingProcs(f),ev=arr(f.evidence);
+  return `<a class="row-item" href="#finding-${esc(f.id)}"><div class="ri-t">${rank?`<span class="rank">${rank}</span>`:""}${esc(f.title)}${demoChip(f)}</div>
+  <div class="chips">${statChip(f.basis||"Team-reported")}<span class="chip ${subs.length?"info":""}">${subs.length} report${subs.length===1?"":"s"}</span>${f.impact&&f.impact!=="Unknown"?`<span class="chip">Impact: ${esc(f.impact)}</span>`:""}${f.frequency&&f.frequency!=="Unknown"?`<span class="chip">${esc(f.frequency)}</span>`:""}${f.downtime&&f.downtime!=="Unknown"&&f.downtime!=="None"?`<span class="chip bad">Downtime: ${esc(f.downtime)}</span>`:""}${ev.length?`<span class="chip">${ev.length} evidence</span>`:""}</div>
+  <div class="ri-s">${ps.map(k=>esc(procName(k))).join(" · ")||"Process not set"}${ss.length?" — "+ss.map(esc).join(", "):""}</div>
+  ${f.curated&&f.priorityWhy?`<div class="ri-why"><b>Why it's a priority:</b> ${esc(f.priorityWhy)}</div>`:""}</a>`}
+function recRow(r){const p=prio(r),fs=arr(r.findingIds).map(id=>byId("findings",id)).filter(Boolean);
+  return `<a class="row-item" href="#rec-${esc(r.id)}"><div class="ri-t">${esc(r.title)}${demoChip(r)}</div><div class="chips">${statChip(r.status||"Draft")}<span class="chip ${p.cls}">${p.label}</span>${rmOfRec(r)?'<span class="chip ok">On roadmap</span>':""}</div>
+  <div class="ri-s">Addresses: ${fs.length?fs.map(f=>esc(f.title)).join("; "):esc(clip(r.problem,120))||"—"}</div>
+  ${r.status==="Accepted"||r.status==="Declined"||r.status==="Deferred"?(r.rationale?`<div class="ri-s"><b>Decision:</b> ${esc(clip(r.rationale,160))}${r.decisionOwner?` (${esc(r.decisionOwner)})`:""}</div>`:""):`<div class="ri-s"><b>Decision needed:</b> ${esc(r.decisionsNeeded||"Not recorded yet")}</div>`}</a>`}
+function vAssessment(){
+  const P=procs(),open=S.submissions.filter(isOpen),reviewed=P.filter(p=>p.status==="Reviewed").length;
+  const top=S.findings.filter(f=>f.curated).sort((a,b)=>(+a.rank||99)-(+b.rank||99));
+  const cand=S.findings.filter(f=>!f.curated).sort((a,b)=>subsOfFinding(b).length-subsOfFinding(a).length).slice(0,4);
+  const recs=S.recs.filter(r=>!["Declined","Deferred"].includes(r.status)).sort((a,b)=>["Accepted","Ready for Review","Draft"].indexOf(a.status||"Draft")-["Accepted","Ready for Review","Draft"].indexOf(b.status||"Draft")||["Quick win","Major project","Needs discussion","Fill-in","Reconsider"].indexOf(prio(a).label)-["Quick win","Major project","Needs discussion","Fill-in","Reconsider"].indexOf(prio(b).label)).slice(0,5);
+  const confirmed=S.findings.filter(f=>f.basis==="Confirmed in review");
+  const reqs=S.submissions.filter(s=>s.type==="request"&&isOpen(s)),cats={};reqs.forEach(s=>{const c=s.category||"Other";cats[c]=(cats[c]||0)+1});
+  const rm=h=>S.roadmap.filter(x=>(x.horizon||"Later")===h);
+  const empty=!S.submissions.length&&!S.findings.length&&!S.recs.length&&!S.processes.length;
+  return title("Operations assessment","How the work gets done today","Process reviews, the team's pain points, recommended changes and the roadmap SVT has agreed to.")+
+  (empty?`<div class="alert"><b>Nothing recorded yet</b><p>Start a process review, or ask the team to use <b>Submit feedback</b>. Want to see how it works first? <button class="lnk" data-act="demo-load">Load labelled demonstration data</button>. You can remove it in one click from Settings.</p></div>`:"")+
+  `<div class="stats"><article><span>Processes reviewed</span><strong>${reviewed}/${P.length}</strong><small>${P.filter(p=>p.status==="In Review").length} in review</small></article>
+  <article><span>Open submissions</span><strong>${open.length}</strong><small>${S.submissions.filter(s=>s.status==="New").length} not yet reviewed</small></article>
+  <article><span>Pain points</span><strong>${S.findings.length}</strong><small>${confirmed.length} confirmed in review</small></article>
+  <article><span>On the roadmap</span><strong>${S.roadmap.length}</strong><small>${rm("Now").length} now · ${rm("Next").length} next · ${rm("Later").length} later</small></article></div>
+  <div class="grid2"><div class="panel"><div class="between"><h2>Top pain points</h2>${canWrite?`<button class="ghost" data-act="curate">Curate</button>`:""}</div><p class="sub">Picked by a reviewer, with the reason each one matters. Report counts include every grouped submission.</p>
+   ${top.length?top.map((f,i)=>painRow(f,i+1)).join(""):`<div class="empty-note">No top pain points chosen yet. ${S.findings.length?"Use <b>Curate</b> to pick them and record why each is a priority.":"Pain points appear here once submissions are grouped or a reviewer records a finding."}</div>`}
+   ${cand.length?`<h3 style="margin:16px 0 0">Other pain points, by reports</h3>${cand.map(f=>painRow(f)).join("")}`:""}</div>
+   <div class="panel"><div class="between"><h2>Leading recommendations</h2><a class="lnk" href="#recommendations">All recommendations</a></div><p class="sub">The problem each one addresses and the decision needed to move it forward.</p>
+   ${recs.length?recs.map(recRow).join(""):`<div class="empty-note">No recommendations yet. Create one from a pain point or from the inbox.</div>`}</div></div>
+  <div class="panel"><div class="between"><h2>Core processes</h2><a class="lnk" href="#processes">Open process reviews</a></div>${procProgress()}
+   <div class="tablewrap" style="margin-top:12px"><table class="ptable"><thead><tr><th>Process</th><th>Status</th><th class="hide-s">Reviewer</th><th class="n">Feedback</th><th class="n">Pain points</th><th class="n hide-s">Recs</th><th class="n hide-s">Roadmap</th></tr></thead><tbody>
+   ${P.map(p=>`<tr><td><a href="#process-${esc(p.key)}">${esc(p.name)}</a>${demoChip(p)}</td><td>${statChip(p.status)}</td><td class="hide-s">${esc(p.reviewer||"—")}</td><td class="n">${S.submissions.filter(s=>s.processKey===p.key).length}</td><td class="n">${S.findings.filter(f=>findingProcs(f).includes(p.key)).length}</td><td class="n hide-s">${S.recs.filter(r=>arr(r.processKeys).includes(p.key)).length}</td><td class="n hide-s">${S.roadmap.filter(r=>arr(r.processKeys).includes(p.key)).length}</td></tr>`).join("")}</tbody></table></div></div>
+  <div class="grid3" style="margin-top:18px">
+   <div class="panel"><h2>Where Operations is today</h2><p class="sub">${reviewed} of ${P.length} processes reviewed; ${confirmed.length} finding${confirmed.length===1?"":"s"} confirmed with evidence.</p>
+    ${confirmed.length?confirmed.slice(0,4).map(f=>`<a class="row-item" href="#finding-${esc(f.id)}"><div class="ri-t">${esc(f.title)}</div><div class="ri-s">${findingProcs(f).map(k=>esc(procName(k))).join(" · ")}</div></a>`).join(""):`<div class="empty-note">Current-state findings appear here once a reviewer confirms them.</div>`}</div>
+   <div class="panel"><h2>What the team wants to change</h2><p class="sub">${reqs.length} open improvement request${reqs.length===1?"":"s"}; ${S.submissions.filter(s=>s.type==="pain"&&isOpen(s)).length} open pain point reports.</p>
+    ${Object.keys(cats).length?`<div class="chips">${Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<span class="chip info">${esc(c)} · ${n}</span>`).join("")}</div>`+reqs.slice(-3).reverse().map(s=>`<a class="row-item" href="#sub-${esc(s.id)}"><div class="ri-s" style="color:var(--ink)">“${esc(clip(s.text,140))}”</div><div class="ri-s">${esc(s.site||"Site not given")} · ${fmt(s.at)}</div></a>`).join(""):`<div class="empty-note">No improvement requests yet.</div>`}</div>
+   <div class="panel"><h2>On the roadmap</h2><p class="sub">Accepted improvements, by planning horizon.</p>
+    ${S.roadmap.length?HORIZON.map(h=>rm(h).length?`<h3 style="margin:10px 0 2px">${h}</h3>`+rm(h).map(x=>`<a class="row-item" href="#roadmap-${esc(x.id)}"><div class="ri-t" style="font-size:14px">${esc(x.title)}</div><div class="chips">${statChip(x.delivery||"Not started")}${x.owner?`<span class="chip">${esc(x.owner)}</span>`:""}</div></a>`).join(""):"").join(""):`<div class="empty-note">Nothing accepted yet.</div>`}</div></div>`}
+
+/* ---------- 2. Process reviews ---------- */
+function vProcesses(){const P=procs();
+  return title("Process reviews","Core fleet operations processes","Each review records how work starts, who owns each step, handoffs, systems, where work stalls, and how the team wants it to work.",true,canWrite?`<button class="ghost" data-act="new-proc">Add a process</button>`:"")+
+  `<div class="panel" style="margin-bottom:18px">${procProgress()}</div><div class="cards">${P.map(p=>{const subs=S.submissions.filter(s=>s.processKey===p.key).length,fs=S.findings.filter(f=>findingProcs(f).includes(p.key)).length,rs=S.recs.filter(r=>arr(r.processKeys).includes(p.key)).length;
+  return `<a class="task" href="#process-${esc(p.key)}" style="text-decoration:none;color:var(--ink)"><div class="between">${statChip(p.status)}${demoChip(p)}</div><h3>${esc(p.name)}</h3><p>${p.howStarts?esc(clip(p.howStarts,150)):"Current workflow not documented yet."}</p><div class="tags"><span>${subs} feedback</span><span>· ${fs} pain points</span><span>· ${rs} recs</span></div><div class="taskfoot"><small>Reviewer: ${esc(p.reviewer||"not assigned")}</small><small>${p.updatedAt?"Updated "+fmt(p.updatedAt):""}</small></div></a>`}).join("")}</div>`}
+const fieldBlock=(h,v,ph)=>`<div class="field"><h3>${h}</h3>${v?`<p>${esc(v)}</p>`:`<p class="blank">${ph}</p>`}</div>`;
+function vProcess(){const p=procs().find(x=>x.key===procKey);if(!p)return title("Process reviews","Process not found","",false)+`<a class="lnk" href="#processes">Back to process reviews</a>`;
+  const subs=S.submissions.filter(s=>s.processKey===p.key),fs=S.findings.filter(f=>findingProcs(f).includes(p.key)),rs=S.recs.filter(r=>arr(r.processKeys).includes(p.key)),rm=S.roadmap.filter(r=>arr(r.processKeys).includes(p.key));
+  const docFlag=rm.filter(x=>x.docUpdate===DOCUPD[1]);const steps=arr(p.steps),vars=arr(p.variations);
+  return title(`<a class="lnk" href="#processes">Process reviews</a> / ${statChip(p.status)}`,esc(p.name)+demoChip(p),`Reviewer: ${esc(p.reviewer||"not assigned")}${p.updatedAt?` · last updated ${fmt(p.updatedAt)}${p.updatedBy?" by "+esc(p.updatedBy):""}`:""}`,true,canWrite?`<button class="ghost" data-act="edit-proc">Edit review</button>`:"")+
+  (docFlag.length?`<div class="alert"><b>Update this review</b><p>${docFlag.map(x=>`<a href="#roadmap-${esc(x.id)}">${esc(x.title)}</a>`).join(", ")} changed how this process works. Update the current state below.</p></div>`:"")+
+  `<div class="grid2"><div class="panel"><h2>Current state</h2><p class="sub">How the work happens today. Blank until the team documents it.</p>
+   ${fieldBlock("How work starts",p.howStarts,"What triggers this process, and what information arrives with it?")}
+   <div class="field"><h3>Steps and owners</h3>${steps.length?`<div class="tablewrap"><table class="steps"><thead><tr><th>Step</th><th>Owner</th><th>System</th><th>Hands off to</th></tr></thead><tbody>${steps.map(s=>`<tr><td>${esc(s.step)}</td><td>${esc(s.owner)}</td><td>${esc(s.system)}</td><td>${esc(s.handoff)}</td></tr>`).join("")}</tbody></table></div>`:`<p class="blank">Who owns each step, which system they use, and who they hand off to.</p>`}</div>
+   ${fieldBlock("Handoffs",p.handoffs,"Where does work change hands, and what gets passed along?")}
+   ${fieldBlock("Systems used",p.systems,"Shop system, customer or FMC portals, spreadsheets, email, paper.")}
+   ${fieldBlock("Where work stalls or gets repeated",p.stalls,"Waiting, re-entry, rework, missing information.")}</div>
+   <div class="panel"><h2>Target state</h2><p class="sub">How the team would like this process to work.</p>${fieldBlock("Desired workflow",p.target,"Describe the target workflow once the team agrees on it.")}
+   <div class="field"><h3>Site or customer variations</h3>${vars.length?vars.map(x=>`<p><b>${esc(x.scope)}:</b> ${esc(x.note)}</p>`).join(""):`<p class="blank">Record where this works differently by site or customer.</p>`}</div>
+   <div class="field"><h3>Interview questions</h3><ol class="qlist">${arr(p.questions).map(q=>`<li>${esc(q)}</li>`).join("")}</ol></div></div></div>
+  <div class="grid2"><div class="panel"><div class="between"><h2>Pain points and findings</h2>${canWrite?`<button class="ghost" data-act="new-finding" data-proc="${esc(p.key)}">Add finding</button>`:""}</div>${fs.length?fs.map(f=>painRow(f)).join(""):`<div class="empty-note">No findings recorded for this process.</div>`}</div>
+   <div class="panel"><h2>Team feedback</h2>${subs.length?subs.slice().reverse().map(subRow).join(""):`<div class="empty-note">No feedback linked yet. Use Submit feedback above; the process is filled in for you.</div>`}</div></div>
+  <div class="grid2"><div class="panel"><div class="between"><h2>Recommendations</h2>${canWrite?`<button class="ghost" data-act="new-rec" data-proc="${esc(p.key)}">New recommendation</button>`:""}</div>${rs.length?rs.map(recRow).join(""):`<div class="empty-note">No recommendations for this process.</div>`}</div>
+   <div class="panel"><h2>Roadmap items</h2>${rm.length?rm.map(rmRow).join(""):`<div class="empty-note">Nothing on the roadmap for this process.</div>`}</div></div>`}
+const subRow=s=>`<a class="row-item" href="#sub-${esc(s.id)}"><div class="ri-s" style="color:var(--ink)">${s.type==="request"?"Improvement request":"Pain point"}: “${esc(clip(s.text,150))}”${demoChip(s)}</div><div class="chips">${statChip(s.status||"New")}${s.site?`<span class="chip">${esc(s.site)}</span>`:""}<span class="chip">${fmt(s.at)}</span></div></a>`;
+const rmRow=x=>`<a class="row-item" href="#roadmap-${esc(x.id)}"><div class="ri-t">${esc(x.title)}${demoChip(x)}</div><div class="chips"><span class="chip info">${esc(x.horizon||"Later")}</span>${statChip(x.delivery||"Not started")}${x.owner?`<span class="chip">Owner: ${esc(x.owner)}</span>`:""}</div></a>`;
+
+/* ---------- Pain points ---------- */
+function vFindings(){let L=S.findings.slice();const f=F.findings;if(f.proc)L=L.filter(x=>findingProcs(x).includes(f.proc));if(f.q){const q=f.q.toLowerCase();L=L.filter(x=>(x.title+" "+(x.summary||"")).toLowerCase().includes(q))}
+  L.sort((a,b)=>(b.curated?1:0)-(a.curated?1:0)||(+a.rank||99)-(+b.rank||99)||subsOfFinding(b).length-subsOfFinding(a).length);
+  return title("Pain points","Pain points and findings","Each groups related submissions with the original examples. Team-reported until a reviewer confirms it with evidence.",true,canWrite?`<button class="ghost" data-act="curate">Curate top pain points</button><button class="ghost" data-act="new-finding">Add finding</button>`:"")+
+  `<div class="filters"><select data-f="findings.proc" aria-label="Process"><option value="">All processes</option>${procs().map(p=>`<option value="${esc(p.key)}"${f.proc===p.key?" selected":""}>${esc(p.name)}</option>`).join("")}</select><input data-f="findings.q" type="search" placeholder="Search pain points" value="${esc(f.q)}" aria-label="Search"></div>
+  <div class="panel">${L.length?L.map(x=>painRow(x,x.curated?(+x.rank||"★"):0)).join(""):`<div class="empty-note">No pain points match.</div>`}</div>`}
+
+/* ---------- 3. Team submissions: inbox and my submissions ---------- */
+function vInbox(){const f=F.inbox;let L=S.submissions.slice();
+  if(f.status==="open")L=L.filter(isOpen);else if(f.status)L=L.filter(s=>(s.status||"New")===f.status);
+  if(f.type)L=L.filter(s=>s.type===f.type);if(f.proc)L=L.filter(s=>(s.processKey||"")===(f.proc==="none"?"":f.proc));if(f.site)L=L.filter(s=>s.site===f.site);
+  if(f.q){const q=f.q.toLowerCase();L=L.filter(s=>[s.text,s.fix,s.link,s.byName].join(" ").toLowerCase().includes(q))}
+  L.sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+  return title("Team submissions","Review inbox","Assign a reviewer, link feedback to a process, group related reports under one pain point, and record the outcome. The original feedback is kept as evidence.")+
+  `<div class="filters"><select data-f="inbox.status" aria-label="Status"><option value="open"${f.status==="open"?" selected":""}>Open</option><option value=""${f.status===""?" selected":""}>All statuses</option>${SUBSTAT.map(s=>`<option${f.status===s?" selected":""}>${s}</option>`).join("")}</select>
+  <select data-f="inbox.type" aria-label="Type"><option value="">Both types</option><option value="pain"${f.type==="pain"?" selected":""}>Pain points</option><option value="request"${f.type==="request"?" selected":""}>Improvement requests</option></select>
+  <select data-f="inbox.proc" aria-label="Process"><option value="">All processes</option><option value="none"${f.proc==="none"?" selected":""}>No process yet</option><option value="unsure"${f.proc==="unsure"?" selected":""}>Unsure</option>${procs().map(p=>`<option value="${esc(p.key)}"${f.proc===p.key?" selected":""}>${esc(p.name)}</option>`).join("")}</select>
+  <select data-f="inbox.site" aria-label="Site"><option value="">All sites</option>${["Company-wide",...sites()].map(s=>`<option${f.site===s?" selected":""}>${esc(s)}</option>`).join("")}</select>
+  <input type="search" data-f="inbox.q" placeholder="Search feedback" value="${esc(f.q)}" aria-label="Search feedback"></div>
+  <div class="tablewrap"><table class="inbox"><thead><tr><th>Received</th><th>Feedback</th><th>Process</th><th>Site</th><th>Status</th><th>Reviewer</th></tr></thead><tbody>
+  ${L.length?L.map(s=>`<tr><td style="white-space:nowrap">${fmt(s.at)}</td><td class="t"><a href="#sub-${esc(s.id)}">${s.type==="request"?"Request":"Pain point"}: ${esc(clip(s.text,110))}</a>${demoChip(s)}${s.findingId?`<div class="ri-s">Grouped: ${esc(clip((byId("findings",s.findingId)||{}).title,60))}</div>`:""}</td><td>${esc(procName(s.processKey)||"—")}</td><td>${esc(s.site||"—")}</td><td>${statChip(s.status||"New")}</td><td>${esc(s.reviewer||"—")}</td></tr>`).join(""):`<tr><td colspan="6" class="empty">No submissions match these filters.</td></tr>`}</tbody></table></div>`}
+function vMine(){const L=S.submissions.filter(s=>s.by===me.id).sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+  return title("Team submissions","My submissions","Status and outcome of the feedback you sent. Reply here if a reviewer asks a question.")+
+  (L.length?L.map(s=>{const r=recOfSub(s),rm=rmOfRec(r);return `<div class="panel" style="margin-bottom:14px"><div class="between"><div class="chips">${statChip(s.status||"New")}<span class="chip">${s.type==="request"?"Improvement request":"Pain point"}</span><span class="chip">${fmt(s.at)}</span>${demoChip(s)}</div><a class="lnk" href="#sub-${esc(s.id)}">Open</a></div>
+   <p style="color:var(--ink);white-space:pre-wrap;margin:8px 0">${esc(s.text)}</p><div class="ri-why"><b>Outcome:</b> ${esc(subOutcome(s))}${s.outcome?`<br>${esc(s.outcome)}`:""}</div>
+   ${r?`<div class="ri-s" style="margin-top:6px">Recommendation: <a href="#rec-${esc(r.id)}">${esc(r.title)}</a>${rm?` · Roadmap: <a href="#roadmap-${esc(rm.id)}">${esc(rm.title)}</a>`:""}</div>`:""}
+   ${s.status==="Needs clarification"?`<div class="alert" style="margin:12px 0 0"><b>Question from ${esc(s.reviewer||"the reviewer")}</b><p>${esc(s.clarification||"")}</p><form data-form="reply" data-id="${esc(s.id)}" style="margin-top:8px"><label class="sr" for="rp-${esc(s.id)}">Your answer</label><textarea id="rp-${esc(s.id)}" name="reply" required placeholder="Your answer"></textarea><button class="primary" style="margin-top:8px">Send answer</button></form></div>`:""}
+   ${arr(s.history).slice(-4).map(h=>`<div class="hist">${fmt(h.at)} · <b>${esc(h.by||"")}</b> ${esc(h.text)}</div>`).join("")}</div>`}).join(""):`<div class="empty-note">You haven't sent feedback yet${store&&store.mode!=="claude"?" from this browser":""}. Use <b>Submit feedback</b>.</div>`)}
+
+/* ---------- 4. Recommendations ---------- */
+function vRecs(){const by=s=>S.recs.filter(r=>(r.status||"Draft")===s);const live=S.recs.filter(r=>!["Declined","Deferred"].includes(r.status));
+  const cell=(i,e)=>live.filter(r=>(r.impact==="High"||(r.impact==="Medium"&&/Daily|Several|Weekly/.test(r.frequency||"")))===i&&(r.effortLevel!=="High")===e&&r.impact&&r.impact!=="Unknown"&&r.effortLevel&&r.effortLevel!=="Unknown").map(r=>`<a href="#rec-${esc(r.id)}">${esc(clip(r.title,48))}</a>`).join("")||"<span style=\"color:var(--muted)\">—</span>";
+  const unk=live.filter(r=>!r.impact||r.impact==="Unknown"||!r.effortLevel||r.effortLevel==="Unknown");
+  return title("Recommendations","Recommended changes","Weigh each change before committing to it: the problem, the evidence, the proposed workflow, the expected benefit and effort, and the decision.",true,canWrite?`<button class="ghost" data-act="new-rec">New recommendation</button>`:"")+
+  `<div class="panel" style="margin-bottom:18px"><h2>Priority discussion</h2><p class="sub">Impact and how often it happens against estimated effort. A discussion aid, not a score: record the reasoning on each recommendation.</p>
+  <div class="mx"><div class="hd"></div><div class="hd">Low or medium effort</div><div class="hd">High effort</div><div class="hd">Higher impact</div><div>${cell(true,true)}</div><div>${cell(true,false)}</div><div class="hd">Lower impact</div><div>${cell(false,true)}</div><div>${cell(false,false)}</div></div>
+  ${unk.length?`<p class="sub" style="margin-top:10px">Impact or effort unknown: ${unk.map(r=>`<a href="#rec-${esc(r.id)}">${esc(clip(r.title,40))}</a>`).join(", ")}</p>`:""}</div>
+  ${RECSTAT.map(s=>by(s).length?`<div class="panel" style="margin-bottom:14px"><h2>${s} <span style="color:var(--muted);font-weight:400">${by(s).length}</span></h2>${by(s).map(recRow).join("")}</div>`:"").join("")||`<div class="empty-note">No recommendations yet.</div>`}`}
+
+/* ---------- 5. Roadmap ---------- */
+function vRoadmap(){
+  return title("Operations roadmap","Now, next and later","Accepted improvements only. The planning horizon is separate from delivery status. Add items from an accepted recommendation.",false)+
+  `<div class="board3">${HORIZON.map(h=>{const L=S.roadmap.filter(x=>(x.horizon||"Later")===h);return `<div class="column"><h3>${h}<span>${L.length}</span></h3>${L.length?L.map(x=>{const r=byId("recs",x.recId);return `<a class="rcard" href="#roadmap-${esc(x.id)}"><div class="chips">${statChip(x.delivery||"Not started")}${demoChip(x)}</div><h3>${esc(x.title)}</h3>
+  <p>${arr(x.processKeys).map(k=>esc(procName(k))).join(" · ")}</p>${x.outcome?`<p><b>Outcome:</b> ${esc(clip(x.outcome,120))}</p>`:""}
+  <p><b>Owner:</b> ${esc(x.owner||"Not set")}${x.milestone?` · <b>Milestone:</b> ${esc(x.milestone)}`:""}</p>${x.deps?`<p><b>Depends on:</b> ${esc(clip(x.deps,90))}</p>`:""}
+  ${arr(x.metrics).map(m=>`<div class="metric"><b>${esc(m.name)}</b>: ${m.baseline?`baseline ${esc(m.baseline)}`:`<span class="need">Baseline needed</span>`}${m.target?` → target ${esc(m.target)}`:""}${m.result?` · result ${esc(m.result)}`:""}</div>`).join("")}
+  ${r?`<p style="color:var(--muted)">From: ${esc(clip(r.title,70))}</p>`:""}</a>`}).join(""):`<div class="empty">Nothing here yet</div>`}</div>`}).join("")}</div>`}
+
+/* ---------- Settings ---------- */
+function vSettings(){const L=[...S.sites].sort((a,b)=>(a.order??99)-(b.order??99));const demo=COLLS.reduce((n,c)=>n+S[c].filter(x=>x.demo).length,0);
+  return title("Settings","Service centers, data and access","",false)+
+  `<div class="grid2"><div class="panel"><h2>Service centers</h2><p class="sub">Used for the site field on feedback, findings and variations. “Company-wide” is always available.</p>
+   ${L.length?L.map(s=>`<form class="row-item" data-form="site" data-id="${esc(s.id)}" style="display:flex;gap:8px;align-items:center"><label class="sr" for="site-${esc(s.id)}">Site name</label><input id="site-${esc(s.id)}" name="name" value="${esc(s.name)}" required>${demoChip(s)}<button class="ghost">Rename</button><button type="button" class="ghost" data-act="del-site" data-id="${esc(s.id)}">Remove</button></form>`).join(""):`<div class="empty-note">No service centers yet.</div>`}
+   <form data-form="add-site" style="display:flex;gap:8px;margin-top:12px"><label class="sr" for="new-site">New service center</label><input id="new-site" name="name" placeholder="Add a service center" required><button class="primary">Add</button></form></div>
+   <div class="panel"><h2>Demonstration data</h2><p class="sub">Sample records show how feedback becomes a pain point, a recommendation and a roadmap item. Each one is marked <span class="chip demo">DEMO</span>. Removing it never touches real records.</p>
+   <p>${demo} demonstration record${demo===1?"":"s"} loaded.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="ghost" data-act="demo-load"${demo?" disabled":""}>Load demonstration data</button><button class="ghost" data-act="demo-clear"${demo?"":" disabled"}>Remove demonstration data</button></div>
+   ${store&&store.mode!=="claude"?`<h2 style="margin-top:22px">Your name</h2><form data-form="name" style="display:flex;gap:8px"><label class="sr" for="my-name">Your name</label><input id="my-name" name="name" value="${esc(me.name)}" placeholder="Shown on your feedback and edits"><button class="ghost">Save</button></form>`:`<p class="sub" style="margin-top:16px">Signed in as ${esc(me.name||"you")}.</p>`}</div></div>
+  <div class="grid2"><div class="panel"><h2>Access and hosting</h2><p class="sub">Where this copy saves: ${esc({claude:"the shared claude.ai database (everyone this page is shared with)",server:"the local Operations Hub server",local:"this browser only"}[store&&store.mode]||"—")}.</p>
+   <p>Team members need <b>Contributor</b> access to submit feedback, and reviewers need Contributor or Editor access. Viewers can read only. For live company data, keep the page shared inside the SVT organization only, never by public link. Setup and hosting options are in <b>OPERATIONS_HUB.md</b> in the repository.</p></div>
+   <div class="panel"><h2>Export</h2><p class="sub">Copy every record as JSON for a backup or a move to another host.</p><button class="ghost" data-act="export">Copy all data</button></div></div>`}
+
+/* ---------- view events ---------- */
+function bindView(){
+  document.querySelectorAll("#view [data-f]").forEach(el=>{el.addEventListener(el.tagName==="INPUT"?"input":"change",()=>{const [a,b]=el.dataset.f.split(".");F[a][b]=el.value;clearTimeout(bindView.t);bindView.t=setTimeout(()=>{const id=el.dataset.f,pos=el.selectionStart;render();const n=document.querySelector(`[data-f="${id}"]`);if(n&&el.tagName==="INPUT"){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}},el.tagName==="INPUT"?250:0)})});
+  document.querySelectorAll("#view form[data-form]").forEach(f=>f.addEventListener("submit",async e=>{e.preventDefault();const t=f.dataset.form,v=Object.fromEntries(new FormData(f));
+    if(t==="add-site"){const n=v.name.trim();if(!n)return;if(sites().includes(n))return toast("That site is already listed.");await save("sites",newId(),null,{name:n,order:S.sites.length})}
+    if(t==="site"){const s=byId("sites",f.dataset.id);if(s&&v.name.trim())await save("sites",s.id,s,{...s,name:v.name.trim()});toast("Renamed. Existing records keep the old name.")}
+    if(t==="name"){rememberName(v.name.trim());toast("Saved.");render()}
+    if(t==="reply"){const s=byId("submissions",f.dataset.id);if(!s||!v.reply.trim())return;if(await save("submissions",s.id,s,{...s,status:"In review",history:[...arr(s.history),hist("Answered: "+v.reply.trim())]}))toast("Answer sent to the reviewer.")}
+  }));
+}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
+  if(a==="scrim"){if(e.target===b)closeDrawer();return}
+  if(a==="close")return closeDrawer();
+  if(a==="submit")return openSubmit(b.dataset.proc||"");
+  if(a==="curate")return openCurate();
+  if(a==="new-finding")return openFinding(null,{processKey:b.dataset.proc||""});
+  if(a==="new-rec")return openRec(null,{processKeys:b.dataset.proc?[b.dataset.proc]:[]});
+  if(a==="edit-proc")return openProcess(procKey);
+  if(a==="new-proc")return openProcess(null);
+  if(a==="addrow"){const box=b.previousElementSibling;box.insertAdjacentHTML("beforeend",rowHTML(JSON.parse(box.dataset.cols),{}));box.lastElementChild.querySelector("input,select").focus();return}
+  if(a==="delrow"){b.closest(".row").remove();return}
+  if(a==="del-site"){const s=byId("sites",b.dataset.id);if(!s)return;if(b.dataset.sure){await store.op("delete","sites",s.id);toast("Removed. Records that named it keep the name.")}else{b.dataset.sure="1";b.textContent="Confirm remove"}return}
+  if(a==="demo-load")return loadDemo();
+  if(a==="demo-clear"){if(!b.dataset.sure){b.dataset.sure="1";b.textContent="Confirm: remove demo data";return}return clearDemo()}
+  if(a==="export"){const out=Object.fromEntries(COLLS.map(c=>[c,S[c]]));try{await navigator.clipboard.writeText(JSON.stringify(out,null,1));toast("All data copied as JSON.")}catch(_){toast("Copy was blocked by the browser.")}return}
+});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#drawer-root").innerHTML)closeDrawer()});
+
+/* ---------- drawer ---------- */
+function drawer(html,mount){$("#drawer-root").innerHTML=`<div class="overlay" data-act="scrim"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="dh">${html}</section></div>`;
+  const m=$("#drawer-root .modal");if(!canWrite)m.querySelectorAll("form [type=submit],form button.primary").forEach(x=>x.disabled=true);
+  if(mount)mount(m);const h=m.querySelector("h2");if(h){h.tabIndex=-1;h.focus()}}
+function closeDrawer(silent){$("#drawer-root").innerHTML="";if(!silent&&/^(rec|finding|sub|roadmap)-/.test(location.hash.slice(1)))location.hash=baseHash}
+const roNote=()=>canWrite?"":`<p class="ro-note">You have view-only access. Ask the owner for Contributor access to make changes.</p>`;
+const actions=(label="Save")=>`<div class="actions"><button class="primary" type="submit">${label}</button><button type="button" data-act="close">Cancel</button><span class="sub" style="font-size:12px;color:var(--muted)" data-msg></span></div>`;
+function rowHTML(cols,r){return `<div class="row">${cols.map(c=>c.hidden?`<input type="hidden" data-c="${c.k}" value="${esc(r[c.k]||"")}">`:c.opts?`<select data-c="${c.k}" aria-label="${esc(c.l)}" style="--w:${c.w||130}px">${opts(c.opts,r[c.k])}</select>`:`<input data-c="${c.k}" placeholder="${esc(c.l)}" aria-label="${esc(c.l)}" value="${esc(r[c.k]||"")}" style="--w:${c.w||140}px"${c.list?` list="${c.list}"`:""}>`).join("")}<button type="button" class="x" data-act="delrow" aria-label="Remove row">×</button></div>`}
+const rowsEd=(name,cols,rows,add="+ Add row")=>`<div class="rows" data-rows="${name}" data-cols="${esc(JSON.stringify(cols))}">${arr(rows).map(r=>rowHTML(cols,r)).join("")}</div><button type="button" class="mini" data-act="addrow">${add}</button>`;
+const readRows=(root,name)=>[...root.querySelectorAll(`[data-rows="${name}"] .row`)].map(r=>Object.fromEntries([...r.querySelectorAll("[data-c]")].map(i=>[i.dataset.c,i.value.trim()]))).filter((o,i,a)=>{const row=root.querySelectorAll(`[data-rows="${name}"] .row`)[i];return [...row.querySelectorAll("input[data-c]:not([type=hidden])")].some(x=>x.value.trim())});
+const formVals=f=>{const o={};new FormData(f).forEach((v,k)=>{o[k]=k in o?[].concat(o[k],v):v});return o};
+function cond(form,sel,show){form.querySelectorAll(sel).forEach(x=>x.classList.toggle("on",show))}
+const histHTML=h=>arr(h).length?`<h3 style="margin:14px 0 4px;font-size:14px">History</h3>`+arr(h).map(x=>`<div class="hist">${fmt(x.at)} · <b>${esc(x.by||"")}</b> ${esc(x.text)}</div>`).join(""):"";
+
+/* Submit feedback */
+function openSubmit(pk){
+  drawer(`<h2 id="dh">Submit feedback</h2><p class="lead">Only the type and a short description are required. Add more if you have it.</p>${roNote()}
+  <form id="f"><fieldset><legend>What are you sending?</legend><div class="seg"><label><input type="radio" name="type" value="pain" required> Report a pain point</label><label><input type="radio" name="type" value="request"> Request an improvement</label></div></fieldset>
+  <label>Short description *<textarea name="text" required maxlength="3000" placeholder="What happened, or what would help? A work order number makes it easier to follow up."></textarea></label>
+  <details${pk?" open":""}><summary style="cursor:pointer;font-weight:700;margin:6px 0">Optional details</summary>
+  <div class="twocol"><label>Process<select name="processKey">${opts(["","unsure",...procs().map(p=>p.key)],pk,["Not specified","Unsure which process",...procs().map(p=>p.name)])}</select></label><label>Site<select name="site">${siteOpts("")}</select></label>
+  <label>How often<select name="frequency">${opts(FREQ,"Unknown",["Not sure",...FREQ.slice(1)])}</select></label><label>Impact<select name="impact">${opts(IMPACT,"Unknown",["Not sure",...IMPACT.slice(1)])}</select></label></div>
+  <label class="cond" data-req>Kind of improvement<select name="category">${opts(REQCAT,"",["Choose (optional)",...REQCAT.slice(1)])}</select></label>
+  <label>Example, work order number or link<input name="link" placeholder="e.g. WO 48213, or https://…"></label>
+  <label>Suggested fix<textarea name="fix" placeholder="What would make this better?"></textarea></label></details>
+  <label>Your name<input name="byName" value="${esc(me.name)}" ${store&&store.mode==="claude"&&me.name?"readonly":""} placeholder="So a reviewer can follow up"></label>${actions("Submit feedback")}</form>`,m=>{
+   const f=m.querySelector("#f");f.addEventListener("change",()=>cond(f,"[data-req]",f.type.value==="request"));
+   f.addEventListener("submit",async e=>{e.preventDefault();const v=formVals(f);if(!v.type||!v.text.trim())return;
+     rememberName((v.byName||"").trim());const id=newId();
+     const d={type:v.type,text:v.text.trim(),processKey:v.processKey||"",site:v.site||"",frequency:v.frequency,impact:v.impact,category:v.type==="request"?v.category||"":"",link:v.link.trim(),fix:v.fix.trim(),by:me.id,byName:(v.byName||"").trim(),at:nowIso(),status:"New",history:[hist("Submitted")]};
+     if(await save("submissions",id,null,d)){closeDrawer();toast("Thanks. Your feedback is in the review inbox. Follow it under My submissions.")}})})}
+
+/* Triage a submission */
+function openSub(id){const s=byId("submissions",id);if(!s)return toast("That submission was removed.");
+  const f=s.findingId&&byId("findings",s.findingId),r=recOfSub(s),rm=rmOfRec(r);
+  drawer(`<div class="chips">${statChip(s.status||"New")}<span class="chip">${s.type==="request"?"Improvement request":"Pain point"}</span>${demoChip(s)}</div><h2 id="dh">Review feedback</h2>
+  <div class="orig"><small>Original feedback · ${esc(s.byName||"Anonymous")} · ${fmt(s.at)}${s.site?" · "+esc(s.site):""}</small><p>${esc(s.text)}</p>
+  ${s.link?`<small>Example / reference: ${linkOrText(s.link)}</small>`:""}${s.fix?`<small>Suggested fix: ${esc(s.fix)}</small>`:""}<small>${[s.category,s.frequency!=="Unknown"&&s.frequency?"Happens: "+s.frequency:"",s.impact!=="Unknown"&&s.impact?"Impact: "+s.impact:""].filter(Boolean).map(esc).join(" · ")}</small></div>
+  <div class="ri-why"><b>Outcome the submitter sees:</b> ${esc(subOutcome(s))}</div>
+  <div class="chips" style="margin-top:8px">${s.processKey?procLink(s.processKey):""}${f?`<a class="chip info" href="#finding-${esc(f.id)}">Pain point: ${esc(clip(f.title,50))}</a>`:""}${r?`<a class="chip info" href="#rec-${esc(r.id)}">Rec: ${esc(clip(r.title,50))}</a>`:""}${rm?`<a class="chip ok" href="#roadmap-${esc(rm.id)}">Roadmap: ${esc(clip(rm.title,40))}</a>`:""}</div>${roNote()}
+  <form id="f"><div class="twocol"><label>Reviewer<input name="reviewer" list="people" value="${esc(s.reviewer||"")}" placeholder="Who is reviewing this"></label><label>Status<select name="status">${opts(SUBSTAT,s.status||"New")}</select></label></div>
+  <label>Process<select name="processKey">${opts(["","unsure",...procs().map(p=>p.key)],s.processKey||"",["Not linked","Unsure which process",...procs().map(p=>p.name)])}</select></label>
+  <label>Group under a pain point<select name="findingId">${opts(["",...S.findings.map(x=>x.id),"__new"],s.findingId||"",["Not grouped",...S.findings.map(x=>`${clip(x.title,60)} (${subsOfFinding(x).length} reports)`),"+ New pain point from this feedback"])}</select></label>
+  <label class="cond" data-nf>New pain point title<input name="newFinding" value="${esc(clip(s.text,90))}"></label>
+  <label>Link to a recommendation<select name="recId">${opts(["",...S.recs.map(x=>x.id),"__new"],s.recId||"",["Not linked",...S.recs.map(x=>`${clip(x.title,60)} (${x.status||"Draft"})`),"+ New draft recommendation"])}</select></label>
+  <label class="cond" data-nr>New recommendation title<input name="newRec" placeholder="e.g. Pre-approved repair limits for routine work"></label>
+  <label class="cond" data-cl>Question for the submitter *<textarea name="clarification" placeholder="What do you need to know?">${esc(s.clarification||"")}</textarea></label>
+  <label class="cond" data-df>Review again on *<input type="date" name="deferUntil" value="${esc(s.deferUntil||"")}"></label>
+  <label class="cond" data-cr>Reason for closing *<textarea name="closeReason" placeholder="e.g. Duplicate, already fixed, out of scope (dispatch / work order management)">${esc(s.closeReason||"")}</textarea></label>
+  <label>Outcome (visible to the submitter)<textarea name="outcome" placeholder="What happened with this feedback">${esc(s.outcome||"")}</textarea></label>
+  ${histHTML(s.history)}${actions()}</form>`,m=>{const fm=m.querySelector("#f");
+  const sync=()=>{cond(fm,"[data-nf]",fm.findingId.value==="__new");cond(fm,"[data-nr]",fm.recId.value==="__new");cond(fm,"[data-cl]",fm.status.value==="Needs clarification");cond(fm,"[data-df]",fm.status.value==="Deferred");cond(fm,"[data-cr]",fm.status.value==="Closed")};sync();fm.addEventListener("change",sync);
+  fm.addEventListener("submit",async e=>{e.preventDefault();const v=formVals(fm),cur=byId("submissions",id)||s,H=[...arr(cur.history)];
+    if(v.status==="Needs clarification"&&!v.clarification.trim())return toast("Add the question for the submitter.");
+    if(v.status==="Deferred"&&!v.deferUntil)return toast("Pick a date to review it again.");
+    if(v.status==="Closed"&&!v.closeReason.trim())return toast("Add a reason for closing.");
+    let fid=v.findingId,rid=v.recId;
+    if(fid==="__new"){if(!v.newFinding.trim())return toast("Name the new pain point.");fid=newId();
+      if(!await save("findings",fid,null,{...(cur.demo?{demo:true}:{}),title:v.newFinding.trim(),processKey:v.processKey==="unsure"?"":v.processKey,sites:cur.site?[cur.site]:[],basis:"Team-reported",summary:"",impact:cur.impact||"Unknown",frequency:cur.frequency||"Unknown",downtime:"Unknown",evidence:[],curated:false}))return;H.push(hist("Grouped under new pain point: "+v.newFinding.trim()))}
+    else if(fid&&fid!==cur.findingId){const fx=byId("findings",fid);if(fx){const ns=[...new Set([...arr(fx.sites),...(cur.site?[cur.site]:[])])];await save("findings",fid,fx,{...fx,sites:ns,processKey:fx.processKey||(v.processKey==="unsure"?"":v.processKey)});H.push(hist("Grouped under pain point: "+fx.title))}}
+    if(rid==="__new"){if(!v.newRec.trim())return toast("Name the new recommendation.");rid=newId();const fx=fid&&(byId("findings",fid));
+      if(!await save("recs",rid,null,{...(cur.demo?{demo:true}:{}),title:v.newRec.trim(),status:"Draft",problem:fx?fx.title:cur.text,processKeys:v.processKey&&v.processKey!=="unsure"?[v.processKey]:[],findingIds:fid?[fid]:[],impact:"Unknown",frequency:cur.frequency||"Unknown",effortLevel:"Unknown"}))return;H.push(hist("Linked to new recommendation: "+v.newRec.trim()))}
+    else if(rid&&rid!==cur.recId){const rx=byId("recs",rid);if(rx){await save("recs",rid,rx,{...rx,findingIds:[...new Set([...arr(rx.findingIds),...(fid?[fid]:[])])],processKeys:[...new Set([...arr(rx.processKeys),...(v.processKey&&v.processKey!=="unsure"?[v.processKey]:[])])]});H.push(hist("Linked to recommendation: "+rx.title))}}
+    let st=v.status;if((rid)&&["New","In review"].includes(st))st="Linked to recommendation";else if(fid&&st==="New")st="In review";
+    if(st!==(cur.status||"New"))H.push(hist("Status: "+st+(st==="Needs clarification"?" — "+v.clarification.trim():st==="Closed"?" — "+v.closeReason.trim():st==="Deferred"?" until "+fmt(v.deferUntil):"")));
+    if(v.processKey!==(cur.processKey||""))H.push(hist("Process: "+(procName(v.processKey)||"not linked")));
+    if(v.reviewer.trim()!==(cur.reviewer||""))H.push(hist("Reviewer: "+(v.reviewer.trim()||"none")));
+    if(v.outcome.trim()!==(cur.outcome||"")&&v.outcome.trim())H.push(hist("Outcome recorded"));
+    const ok=await save("submissions",id,cur,{...cur,reviewer:v.reviewer.trim(),status:st,processKey:v.processKey,findingId:fid||"",recId:rid||"",clarification:v.clarification.trim(),deferUntil:v.deferUntil||"",closeReason:v.closeReason.trim(),outcome:v.outcome.trim(),history:H});
+    if(ok){toast("Saved.");closeDrawer()}})})}
+
+/* Finding / pain point */
+function openFinding(id,def={}){const f=id?byId("findings",id):{basis:"Team-reported",impact:"Unknown",frequency:"Unknown",downtime:"Unknown",evidence:[],sites:[],...def};if(!f)return toast("That pain point was removed.");
+  const subs=id?subsOfFinding(f):[],recs=id?recsOfFinding(f):[],free=S.submissions.filter(s=>!s.findingId&&isOpen(s));
+  const evCols=[{k:"kind",l:"Kind",opts:EVKIND,w:120},{k:"text",l:"What it shows",w:230},{k:"ref",l:"WO # or ref",w:100},{k:"url",l:"https:// link",w:160},{k:"basis",l:"Basis",opts:BASIS,w:150},{k:"at",hidden:true},{k:"by",hidden:true}];
+  drawer(`<div class="chips">${statChip(f.basis||"Team-reported")}${id?`<span class="chip info">${subs.length} report${subs.length===1?"":"s"}</span>`:""}${demoChip(f)}</div><h2 id="dh">${id?"Pain point":"New pain point"}</h2>
+  ${id?`<div class="chips">${findingProcs(f).map(procLink).join("")}${recs.map(r=>`<a class="chip info" href="#rec-${esc(r.id)}">Rec: ${esc(clip(r.title,50))}</a>`).join("")}</div>`:""}${roNote()}
+  <form id="f"><label>Title *<input name="title" required value="${esc(f.title||"")}" placeholder="e.g. Repairs wait days for fleet management company approval"></label>
+  <div class="twocol"><label>Process<select name="processKey">${opts(["",...procs().map(p=>p.key)],f.processKey||"",["Not set",...procs().map(p=>p.name)])}</select></label><label>Basis<select name="basis">${opts(BASIS,f.basis||"Team-reported")}</select></label></div>
+  <fieldset><legend>Sites affected</legend><div class="checks">${["Company-wide",...sites()].map(n=>`<label><input type="checkbox" name="sites" value="${esc(n)}"${arr(f.sites).includes(n)?" checked":""}>${esc(n)}</label>`).join("")}</div></fieldset>
+  <label>What happens and who it affects<textarea name="summary" placeholder="Describe the problem, where it happens and who feels it">${esc(f.summary||"")}</textarea></label>
+  <div class="twocol"><label>Impact<select name="impact">${opts(IMPACT,f.impact)}</select></label><label>How often<select name="frequency">${opts(FREQ,f.frequency)}</select></label><label>Vehicle downtime effect<select name="downtime">${opts(DOWNTIME,f.downtime)}</select></label></div>
+  <fieldset><legend>Evidence</legend><p class="lead" style="margin-top:0">Examples, work order references, source links or interview notes. Mark which ones a reviewer confirmed.</p>${rowsEd("evidence",evCols,f.evidence,"+ Add evidence")}</fieldset>
+  <fieldset><legend>Top pain point</legend><label class="checkbox" style="display:flex"><input type="checkbox" name="curated" value="1"${f.curated?" checked":""}> Show in the top pain points</label><div class="twocol"><label>Rank<input type="number" min="1" name="rank" value="${esc(f.rank||"")}"></label></div><label>Why it's a priority<textarea name="priorityWhy" placeholder="e.g. Only a few reports, but each one keeps a tractor down 2+ days">${esc(f.priorityWhy||"")}</textarea></label></fieldset>
+  <fieldset><legend>Grouped submissions (${subs.length})</legend>${subs.length?subs.map(s=>`<div class="orig"><small><a href="#sub-${esc(s.id)}">${esc(s.byName||"Anonymous")} · ${fmt(s.at)}</a>${s.site?" · "+esc(s.site):""}</small><p>${esc(s.text)}</p>${s.link?`<small>Reference: ${linkOrText(s.link)}</small>`:""}</div>`).join(""):`<p class="lead">None yet.</p>`}
+  ${free.length?`<details><summary style="cursor:pointer;font-weight:600;margin-top:8px">Group more open submissions here (${free.length})</summary><div class="checks" style="display:grid">${free.map(s=>`<label><input type="checkbox" name="addSubs" value="${esc(s.id)}"> ${esc(clip(s.text,90))} <small>(${esc(s.site||"no site")}, ${fmt(s.at)})</small></label>`).join("")}</div></details>`:""}</fieldset>
+  ${actions()}${id&&canWrite?` <button type="button" class="ghost" data-act="rec-from-finding" style="margin-top:10px">Create a recommendation from this pain point</button>`:""}</form>`,m=>{const fm=m.querySelector("#f");
+  const rf=m.querySelector('[data-act="rec-from-finding"]');if(rf)rf.addEventListener("click",e=>{e.stopPropagation();openRec(null,{findingIds:[id],processKeys:findingProcs(f),problem:f.summary||f.title,impact:f.impact,frequency:f.frequency})});
+  fm.addEventListener("submit",async e=>{e.preventDefault();const v=formVals(fm),cur=id?byId("findings",id):null,fid=id||newId();
+    const ev=readRows(fm,"evidence").map(x=>({...x,at:x.at||nowIso(),by:x.by||me.name||""}));
+    if(v.curated&&!String(v.priorityWhy||"").trim())return toast("Record why it's a top pain point.");
+    const d={...(cur||{}),title:v.title.trim(),processKey:v.processKey,basis:v.basis,sites:arr(v.sites),summary:v.summary.trim(),impact:v.impact,frequency:v.frequency,downtime:v.downtime,evidence:ev,curated:!!v.curated,rank:v.rank||"",priorityWhy:(v.priorityWhy||"").trim()};
+    if(v.basis==="Confirmed in review"&&(!cur||cur.basis!=="Confirmed in review")){d.confirmedBy=me.name||"";d.confirmedAt=nowIso()}
+    if(!await save("findings",fid,cur,d))return;
+    for(const sid of arr(v.addSubs)){const s=byId("submissions",sid);if(s)await save("submissions",sid,s,{...s,findingId:fid,status:s.status==="New"?"In review":s.status,history:[...arr(s.history),hist("Grouped under pain point: "+d.title)]})}
+    toast("Pain point saved.");closeDrawer()})})}
+
+/* Curate top pain points */
+function openCurate(){const L=S.findings.slice().sort((a,b)=>(b.curated?1:0)-(a.curated?1:0)||(+a.rank||99)-(+b.rank||99)||subsOfFinding(b).length-subsOfFinding(a).length);
+  drawer(`<h2 id="dh">Curate top pain points</h2><p class="lead">Pick the pain points that matter most and say why. A frequent annoyance and a rare problem that keeps vehicles down can both earn a place, for different reasons.</p>${roNote()}
+  <form id="f">${L.length?L.map(f=>`<fieldset data-id="${esc(f.id)}"><legend>${esc(clip(f.title,70))}</legend><div class="chips">${statChip(f.basis||"Team-reported")}<span class="chip info">${subsOfFinding(f).length} reports</span><span class="chip">Impact: ${esc(f.impact||"Unknown")}</span><span class="chip">${esc(f.frequency||"Unknown")}</span><span class="chip">Downtime: ${esc(f.downtime||"Unknown")}</span><span class="chip">${arr(f.evidence).length} evidence</span></div>
+  <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><label class="checkbox" style="display:flex"><input type="checkbox" data-k="curated"${f.curated?" checked":""}> Top pain point</label><label style="display:flex;gap:8px;align-items:center;margin:0">Rank <input type="number" min="1" data-k="rank" value="${esc(f.rank||"")}" style="width:80px;margin:0"></label></div>
+  <label>Why it's a priority<textarea data-k="priorityWhy">${esc(f.priorityWhy||"")}</textarea></label></fieldset>`).join(""):`<div class="empty-note">No pain points yet.</div>`}${actions("Save top pain points")}</form>`,m=>{const fm=m.querySelector("#f");
+  fm.addEventListener("submit",async e=>{e.preventDefault();const sets=[...fm.querySelectorAll("fieldset[data-id]")].map(fs=>({id:fs.dataset.id,curated:fs.querySelector('[data-k="curated"]').checked,rank:fs.querySelector('[data-k="rank"]').value,priorityWhy:fs.querySelector('[data-k="priorityWhy"]').value.trim()}));
+    const miss=sets.find(x=>x.curated&&!x.priorityWhy);if(miss)return toast("Record why each top pain point is a priority.");
+    for(const x of sets){const f=byId("findings",x.id);if(f&&!await save("findings",f.id,f,{...f,curated:x.curated,rank:x.rank,priorityWhy:x.priorityWhy}))return}
+    toast("Top pain points saved.");closeDrawer()})})}
+
+/* Recommendation */
+function traceHTML(r){const fs=arr(r.findingIds).map(i=>byId("findings",i)).filter(Boolean),subs=subsOfRec(r);
+  return `<div class="trace"><h3>Trace to the original feedback</h3><ol>${fs.map(f=>`<li>Pain point: <a href="#finding-${esc(f.id)}">${esc(f.title)}</a> ${statChip(f.basis||"Team-reported")}${arr(f.evidence).length?` · ${arr(f.evidence).length} evidence item(s): ${arr(f.evidence).slice(0,3).map(x=>esc([x.kind,x.ref,x.text].filter(Boolean).join(" ")).slice(0,80)).join("; ")}`:""}</li>`).join("")}
+  ${subs.map(s=>`<li>Feedback from ${esc(s.byName||"Anonymous")}${s.site?" ("+esc(s.site)+")":""}, ${fmt(s.at)}: <a href="#sub-${esc(s.id)}" class="tq">“${esc(clip(s.text,140))}”</a></li>`).join("")}${!fs.length&&!subs.length?"<li>No linked pain points or feedback yet.</li>":""}</ol></div>`}
+function openRec(id,def={}){const r=id?byId("recs",id):{status:"Draft",impact:"Unknown",frequency:"Unknown",effortLevel:"Unknown",processKeys:[],findingIds:[],...def};if(!r)return toast("That recommendation was removed.");
+  const rm=id&&rmOfRec(r),p=prio(r);
+  drawer(`<div class="chips">${statChip(r.status||"Draft")}<span class="chip ${p.cls}">${p.label}</span>${demoChip(r)}${rm?`<a class="chip ok" href="#roadmap-${esc(rm.id)}">On roadmap: ${esc(rm.horizon||"Later")}</a>`:""}</div><h2 id="dh">${id?"Recommendation":"New recommendation"}</h2>
+  ${id?`<div class="chips">${arr(r.processKeys).map(procLink).join("")}</div>${traceHTML(r)}`:""}${roNote()}
+  <form id="f"><label>Title *<input name="title" required value="${esc(r.title||"")}"></label>
+  <fieldset><legend>Problem</legend><label>The problem<textarea name="problem">${esc(r.problem||"")}</textarea></label><label>Who or what it affects<input name="affects" value="${esc(r.affects||"")}" placeholder="e.g. Service advisors, technicians, FMC customers, vehicle uptime"></label>
+  <div class="checks" style="display:grid"><b style="font-size:13px">Processes</b>${procs().map(x=>`<label><input type="checkbox" name="processKeys" value="${esc(x.key)}"${arr(r.processKeys).includes(x.key)?" checked":""}>${esc(x.name)}</label>`).join("")}</div>
+  <div class="checks" style="display:grid;margin-top:8px"><b style="font-size:13px">Supporting pain points and findings</b>${S.findings.length?S.findings.map(x=>`<label><input type="checkbox" name="findingIds" value="${esc(x.id)}"${arr(r.findingIds).includes(x.id)?" checked":""}>${esc(clip(x.title,80))} (${subsOfFinding(x).length} reports, ${esc(x.basis||"Team-reported")})</label>`).join(""):"<span class='lead'>No pain points recorded yet.</span>"}</div></fieldset>
+  <fieldset><legend>Proposed change</legend><label>The change<textarea name="change">${esc(r.change||"")}</textarea></label><label>How the target workflow would work<textarea name="target" placeholder="Step by step: who does what, in which system, with which handoff">${esc(r.target||"")}</textarea></label>
+  <label>Expected operational benefit<textarea name="benefit">${esc(r.benefit||"")}</textarea></label><div class="twocol"><label>Estimated effort<input name="effort" value="${esc(r.effort||"")}" placeholder="e.g. 2 weeks, one advisor + IT"></label><label>Dependencies<input name="deps" value="${esc(r.deps||"")}"></label></div></fieldset>
+  <fieldset><legend>Pilot and measure</legend><label>Suggested pilot<textarea name="pilot" placeholder="Where, with whom, for how long">${esc(r.pilot||"")}</textarea></label><div class="twocol"><label>Success measure<input name="measure" list="metric-list" value="${esc(r.measure||"")}"></label><label>Baseline<input name="baseline" value="${esc(r.baseline||"")}" placeholder="Leave blank if not yet measured"></label></div>${r.measure&&!r.baseline?`<p class="need" style="font-size:13px;margin:0">Baseline needed</p>`:""}</fieldset>
+  <fieldset><legend>Priority discussion</legend><div class="twocol"><label>Impact<select name="impact">${opts(IMPACT,r.impact)}</select></label><label>How often the problem happens<select name="frequency">${opts(FREQ,r.frequency)}</select></label><label>Effort<select name="effortLevel">${opts(EFFORT,r.effortLevel)}</select></label></div><label>Priority reasoning<textarea name="priorityNote" placeholder="Why this ranks where it does; unknowns to resolve">${esc(r.priorityNote||"")}</textarea></label></fieldset>
+  <fieldset><legend>Decision</legend><div class="twocol"><label>Status<select name="status">${opts(RECSTAT,r.status||"Draft")}</select></label><label>Decision owner<input name="decisionOwner" list="people" value="${esc(r.decisionOwner||"")}"></label></div>
+  <label>Decisions needed to move forward<textarea name="decisionsNeeded">${esc(r.decisionsNeeded||"")}</textarea></label><label>Decision rationale<textarea name="rationale" placeholder="Required for Accepted, Deferred or Declined">${esc(r.rationale||"")}</textarea></label><label>Decision date<input type="date" name="decisionDate" value="${esc(r.decisionDate||"")}"></label></fieldset>
+  ${actions()}${canWrite?(rm?`<p class="lead">Already on the roadmap: <a href="#roadmap-${esc(rm.id)}">${esc(rm.title)}</a></p>`:`<button type="button" class="primary" data-act2="torm" style="margin-top:10px;background:var(--navy);border-color:var(--navy)">Save and add to roadmap</button><p class="lead">Available once the status is Accepted.</p>`):""}</form>`,m=>{const fm=m.querySelector("#f");
+  const doSave=async(toRm)=>{const v=formVals(fm),cur=id?byId("recs",id):null,rid=id||newId();
+    if(!v.title.trim())return toast("Give the recommendation a title.");
+    if(["Accepted","Deferred","Declined"].includes(v.status)&&(!v.rationale.trim()||!v.decisionOwner.trim()))return toast("Record the decision rationale and decision owner.");
+    if(toRm&&v.status!=="Accepted")return toast("Set the status to Accepted first.");
+    const d={...(cur||{}),title:v.title.trim(),problem:v.problem.trim(),affects:v.affects.trim(),processKeys:arr(v.processKeys),findingIds:arr(v.findingIds),change:v.change.trim(),target:v.target.trim(),benefit:v.benefit.trim(),effort:v.effort.trim(),deps:v.deps.trim(),pilot:v.pilot.trim(),measure:v.measure.trim(),baseline:v.baseline.trim(),impact:v.impact,frequency:v.frequency,effortLevel:v.effortLevel,priorityNote:v.priorityNote.trim(),status:v.status,decisionOwner:v.decisionOwner.trim(),decisionsNeeded:v.decisionsNeeded.trim(),rationale:v.rationale.trim(),decisionDate:v.decisionDate||(v.status!==(cur&&cur.status)&&["Accepted","Deferred","Declined"].includes(v.status)?today():(cur&&cur.decisionDate)||"")};
+    if(!await save("recs",rid,cur,d))return;
+    if(cur&&cur.status!==d.status){for(const s of subsOfRec({...d,id:rid}))await save("submissions",s.id,s,{...s,history:[...arr(s.history),hist(`Recommendation “${d.title}” is now ${d.status}`)]})}
+    if(toRm&&!rmOfRec({id:rid})){const xid=newId();
+      await save("roadmap",xid,null,{...(d.demo?{demo:true}:{}),recId:rid,title:d.title,processKeys:d.processKeys,outcome:d.benefit,owner:d.decisionOwner,milestone:"",deps:d.deps,horizon:"Now",delivery:"Not started",metrics:d.measure?[{name:d.measure,source:"",window:"",baseline:d.baseline,target:"",result:""}]:[],whatHappened:"",measured:"",docUpdate:"Not decided"});
+      for(const s of subsOfRec({...d,id:rid}))await save("submissions",s.id,byId("submissions",s.id),{...byId("submissions",s.id),history:[...arr(byId("submissions",s.id).history),hist(`Added to the roadmap: ${d.title}`)]});
+      toast("Added to the roadmap. Set its owner, milestone and measure.");closeDrawer(true);location.hash="roadmap-"+xid;return}
+    toast("Recommendation saved.");closeDrawer()};
+  fm.addEventListener("submit",e=>{e.preventDefault();doSave(false)});const t=m.querySelector('[data-act2="torm"]');if(t)t.addEventListener("click",()=>doSave(true))})}
+
+/* Roadmap item */
+function openRm(id){const x=byId("roadmap",id);if(!x)return toast("That roadmap item was removed.");const r=byId("recs",x.recId);
+  const mCols=[{k:"name",l:"Measure",list:"metric-list",w:170},{k:"source",l:"Data source",w:140},{k:"window",l:"Window (e.g. 30 days)",w:120},{k:"baseline",l:"Baseline",w:90},{k:"target",l:"Target",w:90},{k:"result",l:"Result",w:90}];
+  drawer(`<div class="chips"><span class="chip info">${esc(x.horizon||"Later")}</span>${statChip(x.delivery||"Not started")}${demoChip(x)}</div><h2 id="dh">${esc(x.title)}</h2>
+  <div class="chips">${arr(x.processKeys).map(procLink).join("")}${r?`<a class="chip info" href="#rec-${esc(r.id)}">Recommendation: ${esc(clip(r.title,50))}</a>`:""}</div>${r?traceHTML(r):""}${roNote()}
+  <form id="f"><label>Title<input name="title" value="${esc(x.title||"")}" required></label>
+  <div class="twocol"><label>Planning horizon<select name="horizon">${opts(HORIZON,x.horizon||"Later")}</select></label><label>Delivery status<select name="delivery">${opts(DELIVERY,x.delivery||"Not started")}</select></label><label>Owner *<input name="owner" list="people" value="${esc(x.owner||"")}" required></label><label>Milestone<input name="milestone" value="${esc(x.milestone||"")}" placeholder="e.g. Pilot live at one site by Feb 15"></label></div>
+  <label>Desired outcome<textarea name="outcome">${esc(x.outcome||"")}</textarea></label><label>Dependencies<input name="deps" value="${esc(x.deps||"")}"></label>
+  <fieldset><legend>Measures</legend><p class="lead" style="margin-top:0">Pick a suggestion or write your own. Leave the baseline blank until it's measured; the board shows “Baseline needed”.</p>${rowsEd("metrics",mCols,x.metrics,"+ Add measure")}</fieldset>
+  <fieldset><legend>Pilot or implementation results</legend><label>What happened<textarea name="whatHappened">${esc(x.whatHappened||"")}</textarea></label><label>What the team measured<textarea name="measured">${esc(x.measured||"")}</textarea></label><label>Update the process review?<select name="docUpdate">${opts(DOCUPD,x.docUpdate||"Not decided")}</select></label></fieldset>
+  ${actions()}</form>`,m=>{const fm=m.querySelector("#f");fm.addEventListener("submit",async e=>{e.preventDefault();const v=formVals(fm),cur=byId("roadmap",id);
+    const d={...cur,title:v.title.trim(),horizon:v.horizon,delivery:v.delivery,owner:v.owner.trim(),milestone:v.milestone.trim(),outcome:v.outcome.trim(),deps:v.deps.trim(),metrics:readRows(fm,"metrics"),whatHappened:v.whatHappened.trim(),measured:v.measured.trim(),docUpdate:v.docUpdate};
+    if(await save("roadmap",id,cur,d)){if(cur.delivery!==d.delivery&&r)for(const s of subsOfRec(r))await save("submissions",s.id,s,{...s,history:[...arr(s.history),hist(`Roadmap item “${d.title}” is now ${d.delivery}`)]});toast("Roadmap item saved.");closeDrawer()}})})}
+
+/* Process review editor */
+function openProcess(key){const p=key?procs().find(x=>x.key===key):{name:"",status:"Not Started",questions:[]};if(!p)return;
+  const stepCols=[{k:"step",l:"Step",w:170},{k:"owner",l:"Owner (role)",w:120},{k:"system",l:"System",w:110},{k:"handoff",l:"Hands off to",w:120}],varCols=[{k:"scope",l:"Site or customer",w:150},{k:"note",l:"How it differs",w:280}],qCols=[{k:"q",l:"Interview question",w:420}];
+  drawer(`<h2 id="dh">${key?"Edit process review":"Add a process"}</h2><p class="lead">Leave anything blank that the team hasn't confirmed yet.</p>${roNote()}
+  ${p.demo?`<p class="ro-note">This review holds demonstration content. Once you save it, it counts as real data and stays when demo data is removed, so delete the demo text first.</p>`:""}
+  <form id="f"><label>Process name *<input name="name" required value="${esc(p.name)}"></label><div class="twocol"><label>Review status<select name="status">${opts(PSTAT,p.status)}</select></label><label>Reviewer<input name="reviewer" list="people" value="${esc(p.reviewer||"")}"></label></div>
+  <fieldset><legend>Current state</legend><label>How work starts<textarea name="howStarts">${esc(p.howStarts||"")}</textarea></label><b style="font-size:13px">Steps, owners and systems</b>${rowsEd("steps",stepCols,p.steps,"+ Add step")}
+  <label>Handoffs<textarea name="handoffs">${esc(p.handoffs||"")}</textarea></label><label>Systems used<textarea name="systems">${esc(p.systems||"")}</textarea></label><label>Where work stalls or gets repeated<textarea name="stalls">${esc(p.stalls||"")}</textarea></label></fieldset>
+  <fieldset><legend>Target state</legend><label>How the team would like it to work<textarea name="target">${esc(p.target||"")}</textarea></label></fieldset>
+  <fieldset><legend>Site or customer variations</legend>${rowsEd("variations",varCols,p.variations,"+ Add variation")}</fieldset>
+  <fieldset><legend>Interview questions</legend>${rowsEd("questions",qCols,arr(p.questions).map(q=>({q})),"+ Add question")}</fieldset>${actions()}</form>`,m=>{
+  m.querySelectorAll('[data-rows="variations"] input[data-c="scope"]').forEach(i=>i.setAttribute("list","site-list"));
+  m.insertAdjacentHTML("beforeend",`<datalist id="site-list">${["Company-wide",...sites()].map(s=>`<option value="${esc(s)}">`).join("")}</datalist>`);
+  const fm=m.querySelector("#f");fm.addEventListener("submit",async e=>{e.preventDefault();const v=formVals(fm),k=key||("p"+newId().slice(0,10)),cur=S.processes.find(x=>x.id===k)||null;
+    const d={name:v.name.trim(),status:v.status,reviewer:v.reviewer.trim(),howStarts:v.howStarts.trim(),steps:readRows(fm,"steps"),handoffs:v.handoffs.trim(),systems:v.systems.trim(),stalls:v.stalls.trim(),target:v.target.trim(),variations:readRows(fm,"variations"),questions:readRows(fm,"questions").map(x=>x.q),...(key?{}:{order:100+S.processes.length}),...(cur&&cur.demo?{demo:false}:{})};
+    if(await save("processes",k,cur,{...(cur||{}),...d})){toast("Process review saved.");closeDrawer(true);if(!key)location.hash="process-"+k}})})}
+
+/* ---------- demonstration data (labelled, removable) ---------- */
+async function loadDemo(){if(!canWrite)return toast("View-only access.");const t=nowIso(),D={demo:true};
+  const ds=[["demoSiteA","Demo · North service center"],["demoSiteB","Demo · South service center"]];for(const [i,n] of ds)if(!byId("sites",i))await save("sites",i,null,{...D,name:n,order:90});
+  if(!S.processes.find(p=>p.id==="auth"))await save("processes","auth",null,{...D,name:TEMPLATES[2].name,questions:TEMPLATES[2].questions,status:"In Review",reviewer:"Demo reviewer",howStarts:"Demo: the service advisor emails the estimate to the customer or FMC portal after diagnosis.",steps:[{step:"Send estimate",owner:"Service advisor",system:"FMC portal / email",handoff:"Customer approver"},{step:"Chase approval",owner:"Service advisor",system:"Phone",handoff:"Technician"}],stalls:"Demo: no follow-up rule; vehicles wait in the bay over the weekend.",handoffs:"",systems:"",target:"",variations:[{scope:"Demo · North service center",note:"Uses the FMC portal; South uses email."}]});
+  const S1={...D,type:"pain",text:"Demo: Waited 3 days for approval on a brake job. The vehicle sat in a bay the whole time.",processKey:"",site:"Demo · North service center",frequency:"Weekly",impact:"High",link:"Demo WO 10001",fix:"",category:"",by:"demo",byName:"Demo technician",at:t,status:"New",history:[{at:t,by:"Demo technician",text:"Submitted"}]};
+  await save("submissions","demoSub1",null,S1);await save("submissions","demoSub2",null,{...S1,text:"Demo: Approvals through the customer portal take days and nobody follows up.",site:"Demo · South service center",byName:"Demo advisor",link:"",fix:"Set a follow-up rule at 4 hours"});
+  await save("submissions","demoSub3",null,{...S1,type:"request",category:"Template or checklist",text:"Demo: A checklist for what must be on the work order before closeout.",site:"Company-wide",impact:"Medium",frequency:"Daily",link:"",byName:"Demo billing"});
+  toast("Demonstration data loaded. Each record is marked DEMO.")}
+async function clearDemo(){if(!canWrite)return;let n=0;for(const c of COLLS)for(const x of S[c].filter(x=>x.demo)){await store.op("delete",c,x.id);n++}toast(`Removed ${n} demonstration record${n===1?"":"s"}.`)}
+
+/* ---------- routing ---------- */
+function route(){const h=decodeURIComponent(location.hash.slice(1))||"assessment",m=h.match(/^(process|rec|finding|sub|roadmap)-([A-Za-z0-9_-]+)$/);
+  if(m&&m[1]==="process"){view="process";procKey=m[2];baseHash=h;closeDrawer(true)}
+  else if(m){if(!baseHash||/^(rec|finding|sub|roadmap)-/.test(baseHash))baseHash="assessment";const fallback={rec:"recommendations",finding:"findings",sub:"inbox",roadmap:"roadmap"}[m[1]];if(!document.querySelector("#view .title")){view=fallback;baseHash=fallback}
+    render();if(!ready){pendingOpen=m;return}open(m);return}
+  else{view=VIEWS.some(v=>v[0]===h)?h:"assessment";baseHash=view;closeDrawer(true)}
+  render();scrollTo(0,0)}
+function open(m){({rec:openRec,finding:openFinding,sub:openSub,roadmap:openRm})[m[1]](m[2])}
+addEventListener("hashchange",route);
+
+/* ---------- start ---------- */
+(async()=>{
+  try{store=await makeStore()}catch(e){console.warn(e)}
+  if(!store){$("#view").innerHTML='<div class="alert"><b>Shared data isn\'t available here</b><p>Sign in to claude.ai with an account this page is shared with.</p></div>';$("#sync").textContent="Not connected";return}
+  localIdentity();if(store.start)await store.start();
+  const pend=new Set(COLLS),timer=setTimeout(()=>{if(!ready){ready=true;render();toast("Still loading some records. They'll appear when they arrive.")}},10000);
+  COLLS.forEach(c=>store.sub(c,rows=>{if(rows)S[c]=rows;pend.delete(c);if(!pend.size&&!ready){ready=true;clearTimeout(timer);route();if(pendingOpen){const p=pendingOpen;pendingOpen=null;open(p)}return}if(ready)render()}));
+})();
+route();
+}
+</script>
+</body></html>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Assemble the three published dashboards from src/ plus the shared design system.
+"""Assemble the published dashboards (plus the SVT Operations Hub, src/ops.html) from src/ plus the shared design system.
 
   python3 tools/build_pages.py
 
@@ -21,7 +21,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SH = ROOT / "shared"
 OUT = {"amazon.html": "amazon/ont-pilot-amazon-status.html",
        "pilot.html": "pilot/ont42-pilot-launch.html",
-       "hub.html": "hub/exhibit-a-priority-hub.html"}
+       "hub.html": "hub/exhibit-a-priority-hub.html",
+       "ops.html": "ops/svt-operations-hub.html"}
 parts = {
     "/*@SHELL_CSS*/": (SH / "shell.css").read_text(),
     "/*@REPORT_CSS*/": (SH / "report.css").read_text(),
@@ -44,5 +45,6 @@ for src, dst in OUT.items():
     s = p.read_text()
     for k, v in parts.items():
         s = s.replace(k, v)
+    (ROOT / dst).parent.mkdir(exist_ok=True)
     (ROOT / dst).write_text(s)
     print("built", dst, len(s))

@@ -19,3 +19,4 @@ The claude.ai artifact links are for Brooke only.
 - SVT Team (ONT Pilot · SVT Team View): https://claude.ai/artifact/57pZLpxJVW2gb8xTgxj77H → pilot/ont42-pilot-launch.html
 - Amazon View: https://claude.ai/artifact/FVQgNvfAAnkuC6uZiwc668 → amazon/ont-pilot-amazon-status.html
 - Amazon BD Hub (Brooke only, never public): https://claude.ai/artifact/KNGV7Q89vw2EJNrFfwq3uo → hub/exhibit-a-priority-hub.html
+- SVT Operations Hub (internal SVT ops team, never public, not part of change-one-change-all): https://claude.ai/artifact/2osZFKXgAVuXmAFb1ZVzVN → ops/svt-operations-hub.html (source src/ops.html; see OPERATIONS_HUB.md)

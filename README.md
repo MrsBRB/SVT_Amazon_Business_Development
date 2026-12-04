@@ -7,6 +7,8 @@ Dashboards for two SVT Fleet Solutions initiatives with Amazon:
 
 DSP outreach, DSP leads and routing workflows are out of scope for this repo.
 
+The repo also holds the **SVT Operations Hub**, an internal page for assessing fleet maintenance processes, collecting team feedback, recommending improvements and keeping an operations roadmap. See [`OPERATIONS_HUB.md`](OPERATIONS_HUB.md). It is never published to `docs/`.
+
 ## The three dashboards
 
 | Dashboard | Who it's for | Live page | Source code | Snapshot |
@@ -92,6 +94,8 @@ pilot/     Built: ONT Pilot · SVT Team
 amazon/    Built: ONT Pilot · Amazon View
 data/      JSON snapshots of each dashboard's database
 status/    Readable Markdown snapshots generated from data/
-tools/     build_pages.py (src + shared -> built pages), snapshot.py (data/ and status/), build_public.py (docs/)
+ops/       Built: SVT Operations Hub (internal)
+tools/     build_pages.py (src + shared -> built pages), snapshot.py (data/ and status/), build_public.py (docs/),
+           serve_ops.py + ops_e2e.js (Operations Hub local server and end-to-end check)
 docs/      Public read-only GitHub Pages site
 ```
