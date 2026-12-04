@@ -3,7 +3,7 @@
 _Snapshot 2026-12-04. Live version: https://claude.ai/artifact/FVQgNvfAAnkuC6uZiwc668. Edit the live page, not this file._
 
 **Go-live target:**  (unconfirmed)  
-**Last synced:** 2026-12-04T16:04:52Z
+**Last synced:** 2026-12-04T22:27:00Z
 
 **Launch gates complete:** 6 of 25
 
@@ -14,7 +14,7 @@ _Snapshot 2026-12-04. Live version: https://claude.ai/artifact/FVQgNvfAAnkuC6uZi
 | 1 | Pilot scope: ONT42 primary, ONT43 add-on | Done | Gate | Brooke Benkert | Launch readiness | Both sites |  |  |
 | 2 | Reach intake submitted | Done | Gate | Brooke Benkert | Reach onboarding | Project-wide |  | rd05 |
 | 3 | Reach onboarding session held | Done | Gate | SVT / Reach | Reach onboarding | Project-wide |  | rd04 |
-| 4 | Reach service agreement signed | In progress | Gate | SVT | Reach onboarding | Project-wide |  | rd01 |
+| 4 | Reach service agreement signed | Awaiting confirmation | Gate | SVT | Reach onboarding | Project-wide |  | rd01 |
 | 5 | Complete Reach service-provider activation | In progress | Gate | SVT / Reach | Reach onboarding | Project-wide |  | rd06 |
 | 6 | Confirm pilot location setup details | In progress | Gate | Brooke Benkert / REACH | Reach onboarding | Project-wide |  | rd07 |
 | 7 | Complete dispatcher and technician training | In progress | Gate | SVT / Reach | Service readiness | Project-wide |  | rd11 |
@@ -45,6 +45,7 @@ _Snapshot 2026-12-04. Live version: https://claude.ai/artifact/FVQgNvfAAnkuC6uZi
 
 | When | Action | Status | Update | By |
 |---|---|---|---|---|
+| 2026-12-04T22:27:00Z | Reach service agreement signed | Awaiting confirmation | Status updated from SVT's launch checklist. | Automatic status sync |
 | 2026-12-03T22:23:18Z | Complete dispatcher and technician training | In progress | Status updated from SVT's launch checklist. | Automatic status sync |
 | 2026-12-03T16:05:38.000Z | Assess possible wider ONT coverage | Done | Status updated from SVT's launch checklist. | Automatic status sync |
 | 2026-12-02T22:05:46.000Z | Confirm ONT43 site requirements | Done | Status updated from SVT's launch checklist. | Automatic status sync |

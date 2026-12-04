@@ -144,6 +144,15 @@
     "title": "Assess possible wider ONT coverage"
   },
   {
+    "actor": "Automatic status sync",
+    "at": "2026-12-04T22:27:00Z",
+    "id": "a-20261204-agreement",
+    "note": "Status updated from SVT's launch checklist.",
+    "status": "Awaiting confirmation",
+    "taskId": "agreement",
+    "title": "Reach service agreement signed"
+  },
+  {
     "actor": "Brooke",
     "at": "2026-12-01T20:58:34.106Z",
     "id": "x1e0fjlz00no9lioq9eq",

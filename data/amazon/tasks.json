@@ -54,16 +54,16 @@
     "order": 4,
     "owner": "SVT",
     "priority": "High",
-    "rev": 1,
+    "rev": 2,
     "site": "Project-wide",
     "src": [
       "rd01"
     ],
-    "status": "In progress",
+    "status": "Awaiting confirmation",
     "stream": "Reach onboarding",
     "title": "Reach service agreement signed",
-    "updatedAt": "2026-12-01T17:30:00Z",
-    "updatedBy": "SVT project team"
+    "updatedAt": "2026-12-04T22:27:00Z",
+    "updatedBy": "Automatic status sync"
   },
   {
     "blockedBy": "",
