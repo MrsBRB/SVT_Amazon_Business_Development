@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Captive Customer Transition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: internal project dashboard for SVT's site-takeover team; plain, finding-first, no decoration.
+   IDEA: the team's own startup checklist turned into a readiness board with a countdown to go-live.
+   PICTURE: readiness by category (stacked bars) beside the go-live countdown; then a suggested timeline.
+   COLOUR and TYPE: SVT shell from shared/shell.css (navy, red, Barlow Semi Condensed + Source Sans 3).
+   LAYOUT: SVT sidebar; overview, plan, timeline, equipment, recommendations, setup gaps; tasks open in a drawer. */
+/*@SHELL_CSS*/
+.content{max-width:1320px}.title h1{text-wrap:balance}
+.chip{display:inline-block;padding:3px 8px;border-radius:4px;background:var(--chip);color:var(--chip-ink);font-size:12px;white-space:nowrap;line-height:1.5}
+.c-done{background:#e3f1e8;color:#1f6b45}.c-prog{background:#e3eaf4;color:#1c365e}.c-wait{background:#fdf0dc;color:#8a5300}.c-block{background:#fbe3e5;color:#a0121c}.c-na{background:var(--chip);color:var(--muted)}
+.chip.moved{background:#e6f0fb;color:#0055aa}.chip.warn{background:#fdf0dc;color:#8a5300}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .c-done{background:#163a2b;color:#8fe0b5}:root:not([data-theme="light"]) .c-prog{background:#1d3150;color:#a9c6ef}:root:not([data-theme="light"]) .c-wait,:root:not([data-theme="light"]) .chip.warn{background:#3d2c10;color:#f5c97a}:root:not([data-theme="light"]) .c-block{background:#43191e;color:#ff9aa1}:root:not([data-theme="light"]) .chip.moved{background:#16304d;color:#9cc8f5}}
+:root[data-theme="dark"] .c-done{background:#163a2b;color:#8fe0b5}:root[data-theme="dark"] .c-prog{background:#1d3150;color:#a9c6ef}:root[data-theme="dark"] .c-wait,:root[data-theme="dark"] .chip.warn{background:#3d2c10;color:#f5c97a}:root[data-theme="dark"] .c-block{background:#43191e;color:#ff9aa1}:root[data-theme="dark"] .chip.moved{background:#16304d;color:#9cc8f5}
+.stats{margin:0 0 22px}.stats article{padding:18px 20px;min-width:0}.stats strong{font-size:clamp(24px,4.4vw,34px);margin:8px 0}
+.grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;margin:18px 0;align-items:start}.grid2.even{grid-template-columns:repeat(2,minmax(0,1fr))}
+.panel h2{font-size:20px;margin:0 0 4px}.panel>p.sub,.sub{margin:0 0 12px;font-size:13px;color:var(--muted)}
+.bars{display:grid;gap:9px}.brow{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr) 74px;gap:12px;align-items:center;font-size:13.5px}
+.brow a{color:var(--ink);text-decoration:none;font-weight:600}.brow a:hover{text-decoration:underline}.brow .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.sbar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--gray)}.sbar i{display:block}
+.k-done{background:#2e9e6b}.k-prog{background:#4f7fc4}.k-wait{background:#f2a93b}.k-block{background:#e01e2e}.k-own{background:#9fb0c4}.k-none{background:var(--gray)}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:12px}.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.countdown{background:var(--navy);color:#fff;border-radius:8px;padding:24px;display:grid;gap:8px;align-content:start}
+.countdown .big{font-family:var(--f-head);font-size:clamp(44px,6vw,64px);font-weight:700;line-height:1}.countdown p{color:#d6dee8;margin:0;font-size:14px}.countdown h2{color:#fff;margin:0;font-size:20px}
+.countdown form{display:grid;gap:8px;margin-top:8px}.countdown label{font-size:12px;color:#d6dee8;display:grid;gap:4px}.countdown input{padding:9px;min-height:40px}
+.countdown button{background:var(--red);border:0;color:#fff;font-weight:700;border-radius:4px;min-height:40px}
+.rec{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line-2)}.rec:first-of-type{border-top:0}
+.rec .num{width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.rec h3{margin:2px 0 4px;font-size:16px;line-height:1.3}.rec p{margin:4px 0;font-size:14px;line-height:1.5}.rec .why{color:var(--muted)}.rec .do{color:var(--ink)}
+.rec ul{margin:4px 0;padding-left:18px;font-size:13.5px;color:var(--muted)}.rec li{margin:2px 0}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}.filters select,.filters input{width:auto;min-width:150px;padding:9px;flex:0 1 auto}.filters input{flex:1 1 220px}
+.cat{margin:0 0 14px;padding:0;overflow:hidden}.cat>header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line-2);flex-wrap:wrap}
+.cat>header h2{font-size:18px;margin:0}.cat>header .sbar{width:180px}
+.tt{width:100%;border-collapse:collapse;font-size:14px}.tt th{background:none;padding:8px 14px;font-size:12px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line-2)}
+.tt td{padding:9px 14px;border-bottom:1px solid var(--line-2);vertical-align:top}.tt tr:last-child td{border-bottom:0}.tt tr{cursor:pointer}.tt tr:hover td{background:var(--chip)}
+.tt td.num{white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums;width:56px}.tt td.dt{white-space:nowrap;width:110px}.tt td.ow{width:120px}.tt td.st{width:150px}
+.sug{color:var(--muted);font-style:italic}.late{color:#a0121c;font-weight:700}
+.tl{position:relative}.tl-axis{position:relative;height:26px;margin-left:220px;border-bottom:1px solid var(--line)}
+.tl-axis span{position:absolute;transform:translateX(-50%);font-size:11.5px;color:var(--muted);white-space:nowrap;top:4px}.tl-axis span.gl{color:var(--red);font-weight:700}
+.tl-row{display:grid;grid-template-columns:208px minmax(0,1fr);gap:12px;align-items:center;min-height:34px;border-bottom:1px solid var(--line-2)}
+.tl-row b{font-size:13px;font-weight:600}.tl-track{position:relative;height:34px}
+.tl-bar{position:absolute;top:9px;height:16px;border-radius:4px;background:#9fb0c4;overflow:hidden}.tl-bar i{display:block;height:100%;background:#2e9e6b}
+.tl-gl{position:absolute;top:-26px;bottom:0;width:2px;background:var(--red);pointer-events:none}.tl-today{position:absolute;top:-26px;bottom:0;width:0;border-left:2px dashed var(--steel);pointer-events:none}
+.tl-dot{position:absolute;top:12px;width:10px;height:10px;border-radius:50%;background:var(--navy);border:2px solid var(--surface);transform:translateX(-50%)}
+.eq td,.eq th{padding:9px 12px;font-size:13.5px}.eq td.r,.eq th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.eq select{padding:6px;width:auto;min-width:88px}
+.share{display:flex;height:22px;border-radius:5px;overflow:hidden;margin:8px 0}.share i{display:grid;place-items:center;color:#fff;font-size:11px;font-style:normal;font-weight:700;white-space:nowrap;overflow:hidden}
+.issue{padding:10px 0;border-top:1px solid var(--line-2);font-size:14px}.issue:first-of-type{border-top:0}.issue b{color:var(--ink)}.issue p{margin:3px 0;font-size:13.5px}
+.modal{width:640px}.modal h2{font-size:22px;line-height:1.25}.modal .task-text{white-space:pre-line;color:var(--ink);font-size:15px;line-height:1.55;background:var(--gray);border-radius:6px;padding:12px 14px;margin:10px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.hist{font-size:12.5px;color:var(--muted);margin:4px 0;padding-left:14px;border-left:2px solid var(--line)}.hist b{color:var(--ink);font-weight:600}
+.ghost{background:none;border:1px solid var(--field-line);border-radius:4px;padding:9px 14px;color:var(--ink);font-weight:600;min-height:40px}
+.lnk{background:none;border:0;padding:0;color:var(--red);font-weight:600;font-size:13px;text-decoration:none;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.tablewrap{position:relative}
+.note-src{font-size:12px;color:var(--muted);margin-top:10px}
+@media(max-width:1000px){.grid2,.grid2.even{grid-template-columns:1fr}}
+@media(max-width:700px){.brow{grid-template-columns:1fr 60px}.brow .sbar{grid-column:1/-1;order:3}.tl-axis{margin-left:0}.tl-row{grid-template-columns:1fr}.tl-row b{padding-top:6px}
+  .tt thead{display:none}.tt tr{display:grid;grid-template-columns:48px 1fr;padding:6px 0;border-bottom:1px solid var(--line-2)}.tt td{border:0;padding:3px 10px;width:auto!important}.tt td.num{grid-row:span 4}.cat>header .sbar{width:100%}}
+</style></head><body>
+<div class="shell">
+<aside>
+  <div class="brand"><img src="data:image/png;base64,__LOGO__" alt="SVT Fleet Solutions"></div>
+  <div class="project"><span class="eyebrow">Internal · SVT team</span><h3>Captive Customer Transition</h3><span class="pill">SITE TAKEOVER PLAN</span></div>
+  <nav id="nav" aria-label="Transition dashboard views"></nav>
+  <div class="sidebottom"><p id="sync">Connecting…</p><p id="mode-note"></p><small id="srcnote"></small></div>
+</aside>
+<main>
+  <header class="top"><div>SVT Fleet Solutions <span id="crumb">/ Captive customer transition</span></div></header>
+  <section class="content"><div id="view"><p>Loading the transition plan…</p></div>
+    <footer>SVT Fleet Solutions · Captive customer site takeover<span>Internal to SVT. Suggested dates are a starting point for the team to adjust.</span></footer></section>
+</main>
+</div>
+<div id="drawer-root"></div><div id="toast-root" role="status" aria-live="polite"></div>
+<datalist id="owners"></datalist>
+<script>/*@LIVE_JS*/</script>
+<script>/*@STORE_JS*/</script>
+<script>
+{
+const PLAN=/*@TRANSITION*/null;
+const STATUS=["Not started","In progress","Waiting on customer","Blocked","Completed","N/A"];
+const SCLS={"Not started":"","In progress":"c-prog","Waiting on customer":"c-wait","Blocked":"c-block","Completed":"c-done","N/A":"c-na"};
+const EXTRA_OWNERS=["Customer","VVG"];
+/* Suggested windows, in days from go-live. Category windows are Claude's starting suggestion; per-task offsets come from the template's own wording. */
+const WIN={"Contract & Agreements":[-90,-60],"Pre Start Up":[-90,-75],"Account Setup":[-75,-45],"Financial":[-75,-30],"Environmental":[-90,-30],"Information Technology & Telecom":[-45,-7],"Maintenance Parameters":[-75,-21],"Personnel":[-90,-14],"Shop Tools & Equipment":[-60,-7],"Truck Equipment - RPM Only":[-30,0],"Fleet Buy Out":[-45,-7],"Safety & Security":[-45,-1],"Parts, Fluids & Fuel":[-45,0],"Training & Tech Orientation":[-30,-1],"Final Preparation":[-14,120]};
+const FIX={"3.4":[-85,"kick-off at the start of the 60–90 day window (3.6)"],"3.6":[-85,"template: 60–90 days on average"],"10.3":[-30,"template: 30 days prior to go-live"],"16.4":[-7,"template: a week prior to go-live"],"16.5":[0,"template: by day 1"],"14.4":[0,"template: on takeover day"],"11.10":[0,"readings for initial billing at takeover"],"5.5":[30,"template: 30 days from project start"],"5.6":[60,"template: 60 days from project start"],"5.7":[90,"template: 90 days from project start"],"16.14":[90,"template: 90-day follow-up"],"16.13":[120,"template: RCE close 120 days from target start"],"16.6":[30,"first customer billing"],"16.7":[7,"after go-live inspections are known"],"16.12":[30,"after the first month"],"16.2":[-30,"permit lead time"],"16.8":[-14,"before go-live"],"16.11":[7,"first week after go-live"]};
+const LONG=["1.1","1.3","2","2.4","1.8","4.1","4.2","4.3","5.4","6.1","6.2","6.8","6.9","6.10","6.13","9.1","9.2","9.3","9.6","9.7","9.10","10.3","12.1","16.2"];
+const VIEWS=[["overview","Overview","◎"],["plan","Plan","☰"],["timeline","Timeline","➜"],["equipment","Equipment & CapEx","⚒"],["recommendations","Recommendations","✓"],["setup","Setup gaps","!"]];
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const one=s=>String(s||"").replace(/\s*\n\s*/g," · ");const clip=(s,n)=>{s=one(s);return s.length>n?s.slice(0,n-1)+"…":s};
+const money=n=>"$"+Math.round(n).toLocaleString("en-US");
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const parse=s=>/^\d{4}-\d\d-\d\d$/.test(s||"")?new Date(s+"T12:00"):null;
+const fmt=s=>{const d=parse(s)||(s?new Date(s):null);return d&&!isNaN(d)?d.toLocaleDateString([],{month:"short",day:"numeric",year:"numeric"}):""};
+const short=s=>{const d=parse(s);return d?d.toLocaleDateString([],{month:"short",day:"numeric"}):""};
+const today=()=>ymd(new Date());
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
+const dayDiff=(a,b)=>Math.round((parse(a)-parse(b))/864e5);
+function toast(m){const r=$("#toast-root");r.innerHTML=`<div class="toast">${esc(m)}</div>`;clearTimeout(toast.t);toast.t=setTimeout(()=>r.innerHTML="",4200)}
+
+let ctx=null,ready=false,view="overview";const S={tasks:[],equipment:[],meta:[]};
+const F={cat:"",owner:"",status:"",q:"",show:"all"};
+const meta=()=>S.meta.find(x=>x.id==="plan")||{};
+const rec=t=>S.tasks.find(x=>x.id===t.key)||{};
+const status=t=>{const r=rec(t);return r.status||(t.na?"N/A":"Not started")};
+const owner=t=>{const r=rec(t);return r.owner||(t.na?"N/A":"")};
+const offset=t=>FIX[t.num]?FIX[t.num][0]:(WIN[t.cat]||[-60,-30])[1];
+const suggested=t=>meta().goLive?addDays(meta().goLive,offset(t)):"";
+const due=t=>rec(t).due||"";
+const open=t=>!["Completed","N/A"].includes(status(t));
+const late=t=>open(t)&&due(t)&&due(t)<today();
+const T=PLAN.tasks,CATS=PLAN.categories;
+const ownerList=()=>[...new Set([...PLAN.owners.filter(o=>o!=="N/A"),...EXTRA_OWNERS,...S.tasks.map(r=>r.owner).filter(Boolean)])];
+function tally(list){const c={done:0,prog:0,wait:0,block:0,own:0,none:0,n:list.length,na:0};list.forEach(t=>{const s=status(t);if(s==="N/A"){c.na++;return}if(s==="Completed")c.done++;else if(s==="In progress")c.prog++;else if(s==="Waiting on customer")c.wait++;else if(s==="Blocked")c.block++;else if(owner(t))c.own++;else c.none++});c.live=c.n-c.na;return c}
+const sbar=c=>{const L=c.live||1;return `<div class="sbar" role="img" aria-label="${c.done} completed, ${c.prog} in progress, ${c.wait} waiting on customer, ${c.block} blocked, ${c.own} assigned not started, ${c.none} unassigned">${[["done",c.done],["prog",c.prog],["wait",c.wait],["block",c.block],["own",c.own]].map(([k,v])=>v?`<i class="k-${k}" style="width:${v/L*100}%"></i>`:"").join("")}</div>`};
+const KEY=`<div class="key"><span><i class="k-done"></i>Completed</span><span><i class="k-prog"></i>In progress</span><span><i class="k-wait"></i>Waiting on customer</span><span><i class="k-block"></i>Blocked</span><span><i class="k-own"></i>Owner set, not started</span><span><i class="k-none" style="outline:1px solid var(--line)"></i>No owner</span></div>`;
+const chip=s=>`<span class="chip ${SCLS[s]||""}">${esc(s)}</span>`;
+const title=(eb,h,p,extra="")=>`<div class="between title"><div><div class="eyebrow red">${eb}</div><h1>${h}</h1>${p?`<p>${p}</p>`:""}</div>${extra}</div>`;
+
+function nav(){$("#nav").innerHTML=VIEWS.map(([k,l,i])=>`<a href="#${k}"${view===k?' aria-current="page"':""}><span aria-hidden="true">${i}</span>${l}</a>`).join("")}
+function render(){nav();if(!ready)return;$("#owners").innerHTML=ownerList().map(o=>`<option value="${esc(o)}">`).join("");
+  const y=scrollY;$("#view").innerHTML=({overview:vOverview,plan:vPlan,timeline:vTimeline,equipment:vEquip,recommendations:vRecs,setup:vSetup}[view]||vOverview)();scrollTo(0,y);
+  $("#crumb").textContent="/ Captive customer transition / "+(VIEWS.find(v=>v[0]===view)||VIEWS[0])[1];bind()}
+
+/* ---------- Overview ---------- */
+function vOverview(){const all=tally(T),m=meta(),gl=m.goLive,days=gl?dayDiff(gl,today()):null;
+  const dated=T.filter(t=>open(t)&&due(t)).length,lateN=T.filter(late).length,owned=T.filter(t=>open(t)&&owner(t)).length,openN=T.filter(open).length;
+  const head=all.done?`${all.done} of ${all.live} tasks complete`:owned?`${owned} of ${openN} open tasks have an owner`:`${all.live} open tasks, none assigned yet`;
+  const longOpen=T.filter(t=>LONG.includes(t.num)&&open(t));
+  return title("Captive customer transition · in process "+fmt(PLAN.asOf),esc(head),`The team's site takeover checklist (tab 3A, reorganized), with owners, dates and status tracked here. ${m.customer?"Customer: "+esc(m.customer)+". ":""}${m.location?"Location code: "+esc(m.location)+".":""}`)+
+  `<div class="stats"><article><span>Days to go-live</span><strong>${days===null?"—":days}</strong><small>${gl?fmt(gl):"Go-live date not set"}</small></article>
+   <article><span>Open tasks with an owner</span><strong>${owned}/${openN}</strong><small>${PLAN.counts.na} marked N/A in the workbook</small></article>
+   <article><span>Open tasks with a target date</span><strong>${dated}/${openN}</strong><small>${lateN?`<span class="late">${lateN} past due</span>`:"none past due"}</small></article>
+   <article><span>Completed</span><strong>${all.done}</strong><small>${all.wait} waiting on customer · ${all.block} blocked</small></article></div>
+  <div class="grid2"><div class="panel"><h2>Readiness by category</h2><p class="sub">Tab 3A order. Grey means no owner yet.</p><div class="bars">${CATS.map(c=>{const l=T.filter(t=>t.cat===c),k=tally(l);return `<div class="brow"><a href="#plan" data-cat="${esc(c)}">${esc(c)}</a>${sbar(k)}<span class="n">${k.done}/${k.live}${k.none?` · ${k.none}?`:""}</span></div>`}).join("")}</div>${KEY}<p class="note-src">“· n?” = tasks with no owner.</p></div>
+   <div><div class="countdown"><h2>Go-live</h2><div class="big">${days===null?"Not set":days<0?`+${-days} days`:`${days} days`}</div><p>${gl?`Target ${fmt(gl)}. Suggested dates on the Plan and Timeline count back from this.`:"Set the target go-live date. Every suggested date and the countdown count from it, the same way the workbook's “Days Until Go-Live” was meant to."}</p>
+    <form data-form="meta"><label>Target go-live date<input type="date" name="goLive" value="${esc(m.goLive||"")}"></label><label>Customer name<input name="customer" value="${esc(m.customer||"")}" placeholder="Captive customer"></label><label>Location code<input name="location" value="${esc(m.location||"")}"></label><button>Save plan details</button></form></div>
+    <div class="panel" style="margin-top:18px"><div class="between"><h2>Long-lead items</h2><a class="lnk" href="#plan" data-show="long">Show in plan</a></div><p class="sub">Permits, agreements, hiring and orders that set the pace. Date these first.</p>
+    ${longOpen.slice(0,8).map(t=>`<div class="issue" style="cursor:pointer" data-task="${t.key}"><b>${esc(t.num)}</b> ${esc(clip(t.text,90))} <span class="sub">· ${esc(owner(t)||"no owner")}${due(t)?" · "+short(due(t)):gl?` · suggested ${short(suggested(t))}`:""}</span></div>`).join("")}${longOpen.length>8?`<p class="sub">+${longOpen.length-8} more</p>`:""}</div></div></div>
+  <div class="panel"><div class="between"><h2>Top recommendations</h2><a class="lnk" href="#recommendations">All ${RECS().length} recommendations</a></div>${RECS().slice(0,4).map(recHTML).join("")}</div>`}
+
+/* ---------- Plan ---------- */
+function filtered(){let L=T;if(F.cat)L=L.filter(t=>t.cat===F.cat);if(F.owner)L=L.filter(t=>F.owner==="__none"?open(t)&&!owner(t):owner(t)===F.owner);if(F.status)L=L.filter(t=>status(t)===F.status);
+  if(F.show==="open")L=L.filter(open);if(F.show==="long")L=L.filter(t=>LONG.includes(t.num));if(F.show==="moved")L=L.filter(t=>t.moved);if(F.show==="late")L=L.filter(late);
+  if(F.q){const q=F.q.toLowerCase();L=L.filter(t=>(t.num+" "+t.text+" "+(rec(t).notes||"")).toLowerCase().includes(q))}return L}
+function vPlan(){const L=filtered(),gl=meta().goLive;
+  return title("Plan","Site takeover checklist",`${T.length} tasks in ${CATS.length} categories, in the team's reorganized order. Blue “moved” tags mark the ${PLAN.counts.moved} tasks the team moved; the original number is kept. Click a task to set its owner, date, status and notes.`,
+   `<div style="display:flex;gap:10px;flex-wrap:wrap">${gl?`<button class="ghost" data-act="fill-dates">Fill blank dates from suggestions</button>`:""}<button class="ghost" data-act="copy">Copy for Excel</button></div>`)+
+  `<div class="filters"><select data-f="cat" aria-label="Category"><option value="">All categories</option>${CATS.map(c=>`<option${F.cat===c?" selected":""}>${esc(c)}</option>`).join("")}</select>
+  <select data-f="owner" aria-label="Owner"><option value="">Any owner</option><option value="__none"${F.owner==="__none"?" selected":""}>No owner</option>${ownerList().map(o=>`<option${F.owner===o?" selected":""}>${esc(o)}</option>`).join("")}</select>
+  <select data-f="status" aria-label="Status"><option value="">Any status</option>${STATUS.map(s=>`<option${F.status===s?" selected":""}>${s}</option>`).join("")}</select>
+  <select data-f="show" aria-label="Show"><option value="all">All tasks</option>${[["open","Open only"],["long","Long-lead"],["late","Past due"],["moved","Moved by the team"]].map(([k,l])=>`<option value="${k}"${F.show===k?" selected":""}>${l}</option>`).join("")}</select>
+  <input type="search" data-f="q" placeholder="Search tasks and notes" value="${esc(F.q)}" aria-label="Search"></div>
+  ${CATS.map(c=>{const l=L.filter(t=>t.cat===c);if(!l.length)return"";const k=tally(T.filter(t=>t.cat===c));
+   return `<section class="panel cat"><header><h2>${esc(c)}</h2><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="sub" style="margin:0">${k.done}/${k.live} done · suggested ${winLabel(c)}</span>${sbar(k)}</div></header>
+   <table class="tt"><thead><tr><th>#</th><th>Task</th><th>Owner</th><th>Target</th><th>Status</th></tr></thead><tbody>${l.map(t=>{const d=due(t),s=status(t);return `<tr data-task="${t.key}" tabindex="0"><td class="num">${esc(t.num)}</td><td>${esc(clip(t.text,140))}${t.moved?` <span class="chip moved" title="Moved from ${esc(t.origCat)}">moved</span>`:""}${t.fix?` <span class="chip warn" title="${esc(t.fix)}">no. fixed</span>`:""}${rec(t).notes?`<div class="sub" style="margin:3px 0 0">${esc(clip(rec(t).notes,110))}</div>`:""}</td>
+   <td class="ow">${owner(t)?esc(owner(t)):`<span class="sug">No owner</span>`}</td><td class="dt">${d?`<span class="${late(t)?"late":""}">${short(d)}</span>`:gl&&open(t)?`<span class="sug">≈ ${short(suggested(t))}</span>`:"—"}</td><td class="st">${chip(s)}</td></tr>`}).join("")}</tbody></table></section>`}).join("")||`<div class="panel"><p class="sub">No tasks match these filters.</p></div>`}`}
+const winLabel=c=>{const w=WIN[c];if(!w)return"";const g=meta().goLive;return g?`${short(addDays(g,w[0]))}–${short(addDays(g,w[1]))}`:`${rel(w[0])} to ${rel(w[1])}`};
+const rel=n=>n===0?"go-live":n<0?`T−${-n}`:`T+${n}`;
+
+/* ---------- Timeline ---------- */
+function vTimeline(){const lo=-90,hi=120,X=n=>(n-lo)/(hi-lo)*100,g=meta().goLive;const ticks=[-90,-60,-30,0,30,60,90,120];
+  const tPos=g?dayDiff(today(),g):null;const fixed=T.filter(t=>FIX[t.num]);
+  return title("Timeline","Suggested schedule, counted back from go-live",`The workbook has no dates yet. These windows are a starting point: category windows are Claude's suggestion based on typical lead times; the dots are tasks whose timing is written into the template itself. ${g?"":"Set the go-live date on the Overview to see calendar dates."}`)+
+  `<div class="panel tl"><div class="tl-axis">${ticks.map(n=>`<span class="${n===0?"gl":""}" style="left:${X(n)}%">${g?short(addDays(g,n)):rel(n)}${n===0?" go-live":""}</span>`).join("")}</div>
+  ${CATS.map(c=>{const w=WIN[c],k=tally(T.filter(t=>t.cat===c));return `<div class="tl-row"><b>${esc(c)} <span class="sub">${k.done}/${k.live}</span></b><div class="tl-track"><div class="tl-gl" style="left:${X(0)}%"></div>${tPos!==null&&tPos>=lo&&tPos<=hi?`<div class="tl-today" style="left:${X(tPos)}%" title="Today"></div>`:""}
+   <div class="tl-bar" style="left:${X(w[0])}%;width:${X(w[1])-X(w[0])}%" title="${esc(c)}: ${winLabel(c)}"><i style="width:${k.live?k.done/k.live*100:0}%"></i></div>
+   ${T.filter(t=>t.cat===c&&FIX[t.num]).map(t=>`<span class="tl-dot" style="left:${X(FIX[t.num][0])}%" title="${esc(t.num)}: ${esc(FIX[t.num][1])}"></span>`).join("")}</div></div>`}).join("")}
+  <div class="key"><span><i style="background:#9fb0c4"></i>Suggested window</span><span><i class="k-done"></i>Share completed</span><span><i style="background:var(--navy);border-radius:50%"></i>Timing written into the template</span><span><i style="background:var(--red)"></i>Go-live</span>${tPos!==null?`<span><i style="border:1px dashed var(--steel);background:none"></i>Today</span>`:""}</div></div>
+  <div class="panel" style="margin-top:18px"><h2>Timing already in the template</h2><p class="sub">Use these as anchors when the team sets real dates.</p><table class="tt"><thead><tr><th>#</th><th>Task</th><th>When</th><th>Why</th></tr></thead><tbody>
+  ${fixed.sort((a,b)=>FIX[a.num][0]-FIX[b.num][0]).map(t=>`<tr data-task="${t.key}"><td class="num">${esc(t.num)}</td><td>${esc(clip(t.text,90))}</td><td class="dt">${g?short(addDays(g,FIX[t.num][0])):rel(FIX[t.num][0])}</td><td class="sub">${esc(FIX[t.num][1])}</td></tr>`).join("")}</tbody></table></div>`}
+
+/* ---------- Equipment ---------- */
+const need=e=>{const r=S.equipment.find(x=>x.id===e.key);return (r&&r.need)||e.need||""};
+function vEquip(){const E=PLAN.equipment,priced=E.filter(e=>e.price!=null),tot=priced.reduce((s,e)=>s+e.price,0),sorted=[...priced].sort((a,b)=>b.price-a.price),top=sorted.slice(0,5),topT=top.reduce((s,e)=>s+e.price,0);
+  const yes=E.filter(e=>need(e)==="YES"),yesT=yes.reduce((s,e)=>s+(e.price||0),0),dec=E.filter(e=>need(e)).length;const cols=["#1c365e","#e01e2e","#5b6b7f","#4f7fc4","#8a5300"];
+  return title("Equipment & CapEx",`${money(tot)} if every listed item is ordered`,`The transition equipment list has ${E.length} items (${priced.length} priced). “Need to order” is blank in the workbook, so the CapEx for tasks 5.2–5.3 can't be sized until the team marks each item. Mark them here.`)+
+  `<div class="stats"><article><span>Listed, if all ordered</span><strong>${money(tot)}</strong><small>${priced.length} priced items</small></article><article><span>Marked “Need to order”</span><strong>${money(yesT)}</strong><small>${yes.length} item${yes.length===1?"":"s"} marked YES</small></article><article><span>Decided</span><strong>${dec}/${E.length}</strong><small>YES, NO or N/A</small></article><article><span>Top 5 items</span><strong>${Math.round(topT/tot*100)}%</strong><small>of the listed total</small></article></div>
+  <div class="panel" style="margin-bottom:18px"><h2>Where the money is</h2><p class="sub">Five items make up ${money(topT)} of ${money(tot)}. Confirming these first (does the facility already have them? lease or buy? see tasks 5.1, 10.6, 10.8) settles most of the CapEx.</p>
+  <div class="share">${top.map((e,i)=>`<i style="width:${e.price/tot*100}%;background:${cols[i]}" title="${esc(e.item)} ${money(e.price)}">${e.price/tot>.08?esc(e.item.trim()):""}</i>`).join("")}<i style="width:${(tot-topT)/tot*100}%;background:#b9c3cf;color:#1c365e" title="${priced.length-5} other items">${priced.length-5} other items</i></div>
+  ${top.map((e,i)=>`<div class="sub" style="margin:2px 0"><i style="display:inline-block;width:10px;height:10px;background:${cols[i]};border-radius:2px;margin-right:6px"></i>${esc(e.item.trim())} · ${esc(e.vendor)} · ${money(e.price)}</div>`).join("")}
+  ${PLAN.issues.equipment&&PLAN.issues.equipment.length?`<p class="sub" style="margin-top:10px"><b>Fix in the workbook:</b> ${PLAN.issues.equipment.map(esc).join("; ")}. Prices carry no quote date; reconfirm before ordering.</p>`:""}</div>
+  <div class="tablewrap"><table class="eq"><thead><tr><th>Item</th><th>Vendor</th><th>Part number</th><th class="r">Price</th><th>Need to order</th></tr></thead><tbody>
+  ${[...sorted,...E.filter(e=>e.price==null)].map(e=>`<tr><td>${esc(e.item)}</td><td>${esc(e.vendor)}</td><td>${esc(e.part)}</td><td class="r">${e.price==null?"—":money(e.price)}</td><td><label class="sr" for="n-${e.key}">Need to order ${esc(e.item)}</label><select id="n-${e.key}" data-eq="${e.key}">${["","YES","NO","N/A"].map(o=>`<option value="${o}"${need(e)===o?" selected":""}>${o||"—"}</option>`).join("")}</select></td></tr>`).join("")}</tbody></table></div>`}
+
+/* ---------- Recommendations (evidence from the workbook plus live counts) ---------- */
+function RECS(){const I=PLAN.issues,openN=T.filter(open).length,unowned=T.filter(t=>open(t)&&!owner(t)).length,undated=T.filter(t=>open(t)&&!due(t)).length,gl=meta().goLive;
+  const cust=T.filter(t=>/customer/i.test(t.text)).length,vvg=T.filter(t=>/\bVVG\b/.test(t.text)).length;
+  const tot=PLAN.equipment.reduce((s,e)=>s+(e.price||0),0);
+  const R=[];
+  if(!gl)R.push({h:"Set the target go-live date and location code first",why:"Tab 1 (key dates, location code, customer, unit counts) is blank, and the “Days Until Go-Live” and “Target Go-Live” cells on the checklist are empty. Nothing in the plan can be dated without it.",do:"Agree the target go-live with the customer and enter it on the Overview. The Plan and Timeline then show a suggested date for every task."});
+  if(unowned)R.push({h:`Give every open task one owner (${unowned} of ${openN} have none)`,why:`No task in the workbook has an owner; only 3 are marked N/A. The owner list has five names (Mike, Lon, Megan, Michelle, Mark) but no way to assign the customer or VVG, though ${cust} tasks mention the customer and ${vvg} name VVG. Mark appears in the owner list but not on the Implementation Team tab. Task 3.8 (“Finalize Project Plan Checklist: individuals responsible for each task”) is the first job.`,do:"Assign owners in the kick-off call, category by category. Add “Customer” and “VVG” as owners (available here), add Mark to tab 2a, and fill in the customer team (tab 2b)."});
+  if(undated)R.push({h:`Date the long-lead items now (${undated} open tasks have no target date)`,why:"Environmental permits and EPA number (6.x), the business license and occupancy permit (16.2), recruiting, background checks and DOT files (9.x), the Grainger tool order 30 days out (10.3), and fleet inspections and PM data (12.1, 1.8, 2.4) all take weeks and gate go-live.",do:`Use “Long-lead” on the Plan, set those dates first, then ${gl?"use “Fill blank dates from suggestions” for the rest and adjust.":"set the go-live date and fill the rest from the suggested timeline."}`});
+  R.push({h:"Make tab 3A the single master checklist and retire tab 3",why:`Tab 3A (“TEMP”) is the team's reorganization: ${PLAN.counts.moved} tasks moved into better-fitting categories (blue). Tab 3 still holds the old order with the same 144 tasks, so updates can land in one copy and not the other.`,do:"Rename 3A to the Summary Checklist, delete or lock tab 3, and track status in one place (this dashboard or the workbook, not both). “Copy for Excel” exports this dashboard's version."});
+  R.push({h:"Fix task numbering so every task has one ID",why:`Excel stored ${I.numbering.filter(x=>/Excel/.test(x.note)).length} task numbers as numbers, so ${I.numbering.filter(x=>/Excel/.test(x.note)).map(x=>x.num).join(", ")} display as ${I.numbering.filter(x=>/Excel/.test(x.note)).map(x=>x.num.replace(/\.10$/,".1")).join(", ")} and collide with the real x.1 tasks. 16.111 is a typo for 16.11. ${I.gaps.map(g=>g.missing.join(" and ")).join(", ")} are missing. 3.8 and 4.6 are the same task.`,do:"Format the Task # column as text and retype the affected numbers; merge 4.6 into 3.8; note the gaps as intentionally removed. This dashboard already shows the corrected numbers."});
+  R.push({h:"Track waiting and blocked work, not just “In Process”",why:"The status dropdown offers only In Process, Completed and N/A, so the team can't tell untouched tasks from active ones, or see what is stuck on the customer.",do:"Use Not started, In progress, Waiting on customer, Blocked, Completed and N/A (as on this dashboard), and review Waiting and Blocked on every weekly call."});
+  R.push({h:`Size the CapEx from the equipment list (${money(tot)} if everything is ordered)`,why:`“Need to order” is blank for all ${PLAN.equipment.length} items, so tasks 5.2–5.3 (CapEx and tracking) can't start. Five items account for about two-thirds of the total.`,do:"Mark each item YES, NO or N/A on Equipment & CapEx, starting with the lifts and compressor, after confirming what the facility already has and what SVT buys from the customer or prior provider (5.1, 10.8)."});
+  R.push({h:"Tailor the inherited template to this site",why:`Several terms aren't defined anywhere in the workbook: ${[...new Set(I.terms.map(x=>x.term))].join(", ")} (tasks ${[...new Set(I.terms.map(x=>x.num))].join(", ")}). Placeholders remain (${I.placeholders.map(x=>x.num+" "+x.text).join("; ")}). ${I.crossrefs.map(x=>x.num+": "+x.note).join(" ")} The signage checklist includes full-service-branch items (fuel island, rental office, used vehicle sales).`,do:"Replace or define each term, fill the placeholders, fix the two cross-references, decide whether “Truck Equipment - RPM Only” applies, and trim the signage list to an on-site shop."});
+  R.push({h:"Fill the fleet list and PM data next",why:"Tabs 5 (Fleet List) and 6 (PM Data) are empty apart from one example row. Takeover inspections (11.2), the PM schedule (8.8, 16.11), past-due inspection billing (16.7) and initial billing readings (11.10) all depend on them.",do:"Ask the customer for the master fleet list and last-PM data (1.8, 2.4) at kick-off, with a date, and track it as Waiting on customer."});
+  R.push({h:"Add a go / no-go review and early-life checks",why:"The plan goes straight from final preparation to the 90-day review (16.14). There's no readiness gate before day one, and no defined measures; 8.10 asks for performance benchmarks but none are named.",do:"Add a go / no-go review about 14 days out (staffing, permits, tools, PM data, IT access), daily check-ins for the first week, and 3–5 measures agreed with the customer (for example PM compliance, vehicle downtime, repair turnaround, first-month billing accuracy)."});
+  return R}
+const recHTML=(r,i)=>`<div class="rec"><span class="num">${i+1}</span><div><h3>${esc(r.h)}</h3><p class="why"><b>Why:</b> ${esc(r.why)}</p><p class="do"><b>Do:</b> ${esc(r.do)}</p></div></div>`;
+function vRecs(){return title("Insights & recommendations","What to do next on the transition plan","Each recommendation is based on what's in the workbook (Nov 20, 2026 version) and on the live status here. The counts update as the team assigns owners and dates.")+`<div class="panel">${RECS().map(recHTML).join("")}</div>`}
+
+/* ---------- Setup gaps ---------- */
+function vSetup(){const I=PLAN.issues;
+  return title("Setup gaps","What the workbook still needs","Supporting tabs that feed the checklist, and data fixes found while building this dashboard.")+
+  `<div class="tablewrap" style="margin-bottom:18px"><table class="tt" style="cursor:default"><thead><tr><th>Tab</th><th>Holds</th><th>Filled</th><th>Finding</th></tr></thead><tbody>${PLAN.support.map(s=>`<tr style="cursor:default"><td style="white-space:nowrap"><b>${esc(s.tab)}</b></td><td>${esc(s.what)}</td><td style="white-space:nowrap">${s.total?`${s.filled}/${s.total}`:s.filled?s.filled:"Empty"}</td><td class="sub">${esc(s.note)}</td></tr>`).join("")}</tbody></table></div>
+  <div class="grid2 even"><div class="panel"><h2>Task numbering</h2>${I.numbering.map(x=>`<div class="issue"><b>${esc(x.num)}</b> <span class="sub">${esc(x.note)}</span><p>${esc(clip(x.text,90))}</p></div>`).join("")}${I.gaps.map(g=>`<div class="issue"><b>Missing</b> <span class="sub">${esc(g.missing.join(", "))}</span></div>`).join("")}${I.duplicates.length?`<div class="issue"><b>Duplicate</b> <span class="sub">${esc(I.duplicates.map(x=>x.num).join(" and "))}: ${esc(I.duplicates[0].text)}</span></div>`:""}</div>
+  <div class="panel"><h2>Wording to tailor</h2>${[...new Set(I.terms.map(x=>x.term))].map(term=>`<div class="issue"><b>${esc(term)}</b> <span class="sub">tasks ${esc(I.terms.filter(x=>x.term===term).map(x=>x.num).join(", "))}: not defined in the workbook</span></div>`).join("")}${I.placeholders.map(x=>`<div class="issue"><b>${esc(x.num)}</b> <span class="sub">placeholder left in: ${esc(x.text)}</span></div>`).join("")}${I.crossrefs.map(x=>`<div class="issue"><b>${esc(x.num)}</b> <span class="sub">${esc(x.note)}</span></div>`).join("")}</div></div>`}
+
+/* ---------- task drawer ---------- */
+function openTask(key){const t=T.find(x=>x.key===key);if(!t)return;const r=rec(t),gl=meta().goLive;
+  $("#drawer-root").innerHTML=`<div class="overlay" data-act="scrim"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="dh"><div class="eyebrow red">${esc(t.cat)}${t.moved?` · moved from ${esc(t.origCat)}`:""}</div><h2 id="dh" tabindex="-1">Task ${esc(t.num)}</h2>
+  <div class="task-text">${esc(t.text)}</div>${t.fix?`<p class="ro-note">Number corrected: ${esc(t.fix)}.</p>`:""}${!ctx.canWrite?`<p class="ro-note">You have view-only access.</p>`:""}
+  <form id="f"><div class="twocol"><label>Owner<input name="owner" list="owners" value="${esc(r.owner||(t.na?"N/A":""))}" placeholder="Who is responsible"></label><label>Status<select name="status">${STATUS.map(s=>`<option${status(t)===s?" selected":""}>${s}</option>`).join("")}</select></label>
+  <label>Target completion date<input type="date" name="due" value="${esc(r.due||"")}">${gl?`<small>Suggested: ${fmt(suggested(t))}${FIX[t.num]?` (${esc(FIX[t.num][1])})`:` (${esc(t.cat)} window ${winLabel(t.cat)})`}</small>`:""}</label><label>Waiting on<input name="waitingOn" value="${esc(r.waitingOn||"")}" placeholder="e.g. customer fleet list"></label></div>
+  <label>Conference call notes<textarea name="notes" placeholder="Decisions, blockers, next step">${esc(r.notes||"")}</textarea></label>
+  <div class="actions"><button class="primary" type="submit"${ctx.canWrite?"":" disabled"}>Save</button><button type="button" data-act="close">Cancel</button></div></form>
+  ${(r.history||[]).slice(-6).reverse().map(h=>`<div class="hist">${fmt(h.at)} · <b>${esc(h.by||"")}</b> ${esc(h.text)}</div>`).join("")}</section></div>`;
+  $("#dh").focus();
+  $("#f").addEventListener("submit",async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target)),cur=S.tasks.find(x=>x.id===t.key)||null;
+    const after={...(cur||{}),owner:v.owner.trim(),status:v.status,due:v.due,waitingOn:v.waitingOn.trim(),notes:v.notes.trim()};
+    const ch=[];if(after.status!==status(t))ch.push("status "+after.status);if(after.owner!==(cur&&cur.owner||""))ch.push("owner "+(after.owner||"none"));if(after.due!==(cur&&cur.due||""))ch.push("target "+(fmt(after.due)||"none"));
+    if(ch.length)after.history=[...((cur&&cur.history)||[]),ctx.hist(ch.join(", "))];
+    if(await ctx.save("tasks",t.key,cur,after)){$("#drawer-root").innerHTML="";toast(`Task ${t.num} saved.`)}})}
+
+/* ---------- events ---------- */
+function bind(){document.querySelectorAll("#view [data-f]").forEach(el=>el.addEventListener(el.tagName==="INPUT"?"input":"change",()=>{F[el.dataset.f]=el.value;clearTimeout(bind.t);bind.t=setTimeout(()=>{const pos=el.selectionStart;render();const n=document.querySelector(`[data-f="${el.dataset.f}"]`);if(n&&el.tagName==="INPUT"){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}},el.tagName==="INPUT"?250:0)}));
+  const mf=document.querySelector('#view form[data-form="meta"]');if(mf)mf.addEventListener("submit",async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(mf)),cur=meta();if(await ctx.save("meta","plan",cur.id?cur:null,{...cur,goLive:v.goLive,customer:v.customer.trim(),location:v.location.trim()}))toast("Plan details saved.")});
+  document.querySelectorAll("#view select[data-eq]").forEach(s=>s.addEventListener("change",async()=>{const cur=S.equipment.find(x=>x.id===s.dataset.eq)||null;await ctx.save("equipment",s.dataset.eq,cur,{...(cur||{}),need:s.value})}))}
+document.addEventListener("click",async e=>{const tr=e.target.closest("[data-task]");if(tr&&!e.target.closest("a"))return openTask(tr.dataset.task);
+  const c=e.target.closest("a[data-cat],a[data-show]");if(c){F.cat=c.dataset.cat||"";F.show=c.dataset.show||"all";F.owner=F.status=F.q="";return}
+  const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
+  if(a==="scrim"&&e.target===b||a==="close"){$("#drawer-root").innerHTML="";return}
+  if(a==="fill-dates"){const L=T.filter(t=>open(t)&&!due(t));if(!L.length)return toast("Every open task already has a date.");if(!b.dataset.sure){b.dataset.sure="1";b.textContent=`Confirm: date ${L.length} tasks`;return}
+    b.disabled=true;let n=0;for(const t of L){const cur=S.tasks.find(x=>x.id===t.key)||null;if(await ctx.save("tasks",t.key,cur,{...(cur||{}),due:suggested(t),history:[...((cur&&cur.history)||[]),ctx.hist("target "+fmt(suggested(t))+" (from suggested timeline)")]}))n++}toast(`${n} tasks dated from the suggested timeline. Adjust any that don't fit.`);return}
+  if(a==="copy"){const rows=[["Category","Task #","Task","Individual Responsible","Target Completion Date","Status","Conference Call Notes"],...T.map(t=>[t.cat,t.num,one(t.text),owner(t),due(t),status(t),one(rec(t).notes)])];
+    try{await navigator.clipboard.writeText(rows.map(r=>r.map(x=>String(x||"").replace(/\t/g," ")).join("\t")).join("\n"));toast("Copied. Paste into the Summary Checklist tab in Excel.")}catch(_){toast("Copy was blocked by the browser.")}}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#drawer-root").innerHTML="";if(e.key==="Enter"&&e.target.matches("tr[data-task]"))openTask(e.target.dataset.task)});
+function route(){const h=location.hash.slice(1);view=VIEWS.some(v=>v[0]===h)?h:"overview";render();scrollTo(0,0)}
+addEventListener("hashchange",route);
+$("#srcnote").textContent=`Source: ${PLAN.source}`;
+(async()=>{try{ctx=await SVTStore.init({colls:["tasks","equipment","meta"],lsKey:"svt-transition-db",note:t=>$("#mode-note").textContent=t,toast})}catch(e){console.warn(e)}
+  if(!ctx){$("#view").innerHTML='<div class="alert"><b>Shared data isn\'t available here</b><p>Sign in to claude.ai with an account this page is shared with.</p></div>';return}
+  const pend=new Set(Object.keys(S)),timer=setTimeout(()=>{if(!ready){ready=true;route()}},10000);
+  Object.keys(S).forEach(c=>ctx.store.sub(c,rows=>{if(rows)S[c]=rows;pend.delete(c);if(!pend.size&&!ready){ready=true;clearTimeout(timer);route();return}if(ready)render()}));
+})();
+nav();
+}
+</script>
+</body></html>

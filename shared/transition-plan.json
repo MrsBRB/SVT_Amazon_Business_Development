@@ -1,0 +1,2408 @@
+{
+ "source": "Transition_Plan_for_Captive_Customer_-_In_Process_11.20.26.xlsx",
+ "extracted": "2026-12-05",
+ "title": "Transition Plan for Captive Customer (in process)",
+ "asOf": "2026-11-20",
+ "categories": [
+  "Contract & Agreements",
+  "Pre Start Up",
+  "Account Setup",
+  "Financial",
+  "Environmental",
+  "Information Technology & Telecom",
+  "Maintenance Parameters",
+  "Personnel",
+  "Shop Tools & Equipment",
+  "Truck Equipment - RPM Only",
+  "Fleet Buy Out",
+  "Safety & Security",
+  "Parts, Fluids & Fuel",
+  "Training & Tech Orientation",
+  "Final Preparation"
+ ],
+ "tasks": [
+  {
+   "key": "t1_1",
+   "num": "1.1",
+   "text": "Complete a letter of intent; both Parties to sign",
+   "cat": "Contract & Agreements",
+   "origCat": "Contract & Agreements",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t1_2",
+   "num": "1.2",
+   "text": "Obtain up-dated fleet list of equipment customer is including in contract.",
+   "cat": "Contract & Agreements",
+   "origCat": "Contract & Agreements",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t1_3",
+   "num": "1.3",
+   "text": "Complete Access and Disclosure (A&D) Agreement",
+   "cat": "Contract & Agreements",
+   "origCat": "Contract & Agreements",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t1_4",
+   "num": "1.4",
+   "text": "SVT to complete an EDD (Express Due Diligence) Form",
+   "cat": "Contract & Agreements",
+   "origCat": "Contract & Agreements",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t1_5",
+   "num": "1.5",
+   "text": "Obtain pictures of facility for Implementation Team Members",
+   "cat": "Contract & Agreements",
+   "origCat": "Contract & Agreements",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t1_6",
+   "num": "1.6",
+   "text": "Identify person responsible for communicating with customer and establish a communication plan for the duration of the startup.",
+   "cat": "Contract & Agreements",
+   "origCat": "Contract & Agreements",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t1_7",
+   "num": "1.7",
+   "text": "Determine how mail for SVT should be addressed so it will be processed through the customer's mailroom/receiving process and received by SVT.\n- When can we begin having mail/supplies sent to the on-site location?",
+   "cat": "Contract & Agreements",
+   "origCat": "Contract & Agreements",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t2",
+   "num": "2",
+   "text": "Negotiate Agreements ( contracts Schedule Amendments, Scope of Work agreement for Specialized Equipment/Operations)",
+   "cat": "Contract & Agreements",
+   "origCat": "Contract & Agreements",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t2_1",
+   "num": "2.1",
+   "text": "Customer Leased Property: if location is leased, obtain signed leasing document",
+   "cat": "Contract & Agreements",
+   "origCat": "Contract & Agreements",
+   "moved": false,
+   "na": true,
+   "fix": null
+  },
+  {
+   "key": "t2_2",
+   "num": "2.2",
+   "text": "Draft OSMA with Legal and Real Estate departments",
+   "cat": "Contract & Agreements",
+   "origCat": "Contract & Agreements",
+   "moved": false,
+   "na": true,
+   "fix": null
+  },
+  {
+   "key": "t2_3",
+   "num": "2.3",
+   "text": "Present final OSMA and obtain customer signature",
+   "cat": "Contract & Agreements",
+   "origCat": "Contract & Agreements",
+   "moved": false,
+   "na": true,
+   "fix": null
+  },
+  {
+   "key": "t3_1",
+   "num": "3.1",
+   "text": "Identify SVT Implementation Team Members (Tab 2a )",
+   "cat": "Pre Start Up",
+   "origCat": "Pre Start Up",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t3_2",
+   "num": "3.2",
+   "text": "Identify Customer Implementation Team Members (Tab 2b)\n- Will customer attend weekly calls and/or receive copies of the checklist?",
+   "cat": "Pre Start Up",
+   "origCat": "Pre Start Up",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t3_3",
+   "num": "3.3",
+   "text": "Define start up parameters; schedule on-site visit",
+   "cat": "Pre Start Up",
+   "origCat": "Pre Start Up",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t3_4",
+   "num": "3.4",
+   "text": "Schedule Kick Off Call with Implementation Team",
+   "cat": "Pre Start Up",
+   "origCat": "Pre Start Up",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t3_5",
+   "num": "3.5",
+   "text": "Establish Start Up and Occupancy Dates (Tab 1 section 4)",
+   "cat": "Pre Start Up",
+   "origCat": "Pre Start Up",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t3_6",
+   "num": "3.6",
+   "text": "Establish Timeline for Start Up (60 - 90 days on average)",
+   "cat": "Pre Start Up",
+   "origCat": "Pre Start Up",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t3_7",
+   "num": "3.7",
+   "text": "Schedule SVT Internal Conference Calls for Status Updates",
+   "cat": "Pre Start Up",
+   "origCat": "Pre Start Up",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t3_8",
+   "num": "3.8",
+   "text": "Finalize Project Plan Checklist - Individuals Responsible for each task",
+   "cat": "Pre Start Up",
+   "origCat": "Pre Start Up",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t4_6",
+   "num": "4.6",
+   "text": "Finalize Project Plan Checklist - Individuals Responsible for each task",
+   "cat": "Pre Start Up",
+   "origCat": "Account Setup",
+   "moved": true,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t3_9",
+   "num": "3.9",
+   "text": "Setup/Distribute Implementation Team Group List",
+   "cat": "Pre Start Up",
+   "origCat": "Pre Start Up",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t4_1",
+   "num": "4.1",
+   "text": "Submit online request for new Decisiv Portal. (If needed)",
+   "cat": "Account Setup",
+   "origCat": "Account Setup",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t4_2",
+   "num": "4.2",
+   "text": "Email VVG for Excede Rooftop creation. (Claudia Lozano - clozano@vvgtruck.com)",
+   "cat": "Account Setup",
+   "origCat": "Account Setup",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t4_3",
+   "num": "4.3",
+   "text": "Have customer fill out credit application and obtain a copy of their W-9 to get them setup as a customer. (Email to: ar@svtfleet.com) Remind AR that doc delivery should be OFF.",
+   "cat": "Account Setup",
+   "origCat": "Account Setup",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t4_4",
+   "num": "4.4",
+   "text": "Is the customer going to need Estimates? (Identify amount threshold)",
+   "cat": "Account Setup",
+   "origCat": "Account Setup",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t5_1",
+   "num": "5.1",
+   "text": "If SVT is purchasing any parts, tools or equipment from the customer or previous service provider, have them provide a W-9 and either an invoice or detailed list of items to be purchased to include negotiated prices. Determine if we are crediting on their billing or how these items will be paid for.",
+   "cat": "Financial",
+   "origCat": "Financial",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t10_8",
+   "num": "10.8",
+   "text": "If SVT is purchasing tools/equipment from customer/prior service provider, compile a list of items along with negotiated prices.\n- Forward documents to BA\n- BA will process for payment",
+   "cat": "Financial",
+   "origCat": "Shop Tools & Equipment",
+   "moved": true,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t5_2",
+   "num": "5.2",
+   "text": "Determine if an CapEx is needed for Tools & Equipment cost & installation.",
+   "cat": "Financial",
+   "origCat": "Financial",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t5_3",
+   "num": "5.3",
+   "text": "Create the CapEx spreadsheet and track costs to be submitted to accounting.",
+   "cat": "Financial",
+   "origCat": "Financial",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t5_4",
+   "num": "5.4",
+   "text": "Obtain RCE # and communicate to implementation team.",
+   "cat": "Financial",
+   "origCat": "Financial",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t5_5",
+   "num": "5.5",
+   "text": "Provide expenses to date at 30 days from project start.",
+   "cat": "Financial",
+   "origCat": "Financial",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t5_6",
+   "num": "5.6",
+   "text": "Provide expenses to date at 60 days from project start.",
+   "cat": "Financial",
+   "origCat": "Financial",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t5_7",
+   "num": "5.7",
+   "text": "Provide expenses to date at 90 days from project start.",
+   "cat": "Financial",
+   "origCat": "Financial",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t6_1",
+   "num": "6.1",
+   "text": "Conduct Environmental Inspection",
+   "cat": "Environmental",
+   "origCat": "Environmental",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t6_2",
+   "num": "6.2",
+   "text": "Environmental Site Assessment: Review & inspection of Maintenance Area, EPA & OSHA (If Required) Establish EPA Number if needed",
+   "cat": "Environmental",
+   "origCat": "Environmental",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t6_3",
+   "num": "6.3",
+   "text": "Environmental Report of Review findings and conditional approval",
+   "cat": "Environmental",
+   "origCat": "Environmental",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t1_9",
+   "num": "1.9",
+   "text": "Customer to address Environmental Issues identified in the Env. Approval, as noted below.\n[List issues here]",
+   "cat": "Environmental",
+   "origCat": "Contract & Agreements",
+   "moved": true,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t6_4",
+   "num": "6.4",
+   "text": "Scope Maintenance Fluids and Compressed Air System needs - Provide to DFO\n- See Section 9 Shop Tools & Equipment for additional tasks.",
+   "cat": "Environmental",
+   "origCat": "Environmental",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t6_5",
+   "num": "6.5",
+   "text": "Identify Shop Drains & Oil Water Separator Compliance and Operational Responsibility",
+   "cat": "Environmental",
+   "origCat": "Environmental",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t6_6",
+   "num": "6.6",
+   "text": "Determine responsible party for Fuel System Operation and Monitoring (If SVT, establish monitoring process)",
+   "cat": "Environmental",
+   "origCat": "Environmental",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t6_7",
+   "num": "6.7",
+   "text": "DEF Solutions",
+   "cat": "Environmental",
+   "origCat": "Environmental",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t6_8",
+   "num": "6.8",
+   "text": "Determine if location will be required to have either a waste water or storm water discharge permit.",
+   "cat": "Environmental",
+   "origCat": "Environmental",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t6_9",
+   "num": "6.9",
+   "text": "Complete Proof of registration of storage tanks to register AST once installed, if required by state.",
+   "cat": "Environmental",
+   "origCat": "Environmental",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t6_10",
+   "num": "6.10",
+   "text": "SPCC Plan (Spill Prevention Control & Countermeasure)",
+   "cat": "Environmental",
+   "origCat": "Environmental",
+   "moved": false,
+   "na": false,
+   "fix": "shows as 6.1; Excel stored 6.10 as a number"
+  },
+  {
+   "key": "t6_11",
+   "num": "6.11",
+   "text": "SVT Emergency Spill Booklets for shop and for all service trucks, a set of green shop environmental file folders, and a hard copy of the Environmental Policy and Control Manual",
+   "cat": "Environmental",
+   "origCat": "Environmental",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t6_12",
+   "num": "6.12",
+   "text": "Order a 55 gallon emergency spill kit for facility and emergency spill kits for service truck(s) from approved supplier",
+   "cat": "Environmental",
+   "origCat": "Environmental",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t6_13",
+   "num": "6.13",
+   "text": "Obtain EPA # for location from the VVG Safety Team. Email: Max Allen max.allen@vvg.com & Devin Beck dbeck@vvgtruck.com",
+   "cat": "Environmental",
+   "origCat": "Environmental",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t7_1",
+   "num": "7.1",
+   "text": "Review \"Request For Services\" form with Ops to confirm IT equipment needs for shop operations (Shop PCs, printers, SBT Cart, phones, wifi, etc.)\n\n Note: If a monitor, keyboard or mouse is needed you must order the SBT laptop will NOT come with these accessories, \n-Monitor: Go to the PCM Sarcom Catalog> Laptop Accessories> General Notebook Accessories",
+   "cat": "Information Technology & Telecom",
+   "origCat": "Information Technology & Telecom",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t7_2",
+   "num": "7.2",
+   "text": "Confirm location address with Ops, Post office and 911 database.",
+   "cat": "Information Technology & Telecom",
+   "origCat": "Information Technology & Telecom",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t7_5",
+   "num": "7.5",
+   "text": "Work with shop personnel (POC) to set up and configure all PCs, printers (including bar code printer) and document equipment per location/employee",
+   "cat": "Information Technology & Telecom",
+   "origCat": "Information Technology & Telecom",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t7_6",
+   "num": "7.6",
+   "text": "Set up each employee in the Decisiv Platform / Excede",
+   "cat": "Information Technology & Telecom",
+   "origCat": "Information Technology & Telecom",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t8_1",
+   "num": "8.1",
+   "text": "Establish scope of maintenance services / customer expectations\n- Are warranty services included? If not, N/A Task to set up warranty area\n- Does the customer use telematics? If so, will SVT be responsible for installation/removal/maintenance?\n- Does the customer use collision warning or stability control systems. If so, will SVT be maintaining?",
+   "cat": "Maintenance Parameters",
+   "origCat": "Maintenance Parameters",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t8_2",
+   "num": "8.2",
+   "text": "Review vehicle specs to make sure all training, tooling, vendor manuals, etc. needs are identified.\n- Complete the Spec Comparison Worksheet \n- Identify any special SBT software or cables needed (Input to Task)",
+   "cat": "Maintenance Parameters",
+   "origCat": "Maintenance Parameters",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t8_4",
+   "num": "8.4",
+   "text": "Confirm shop hours & staffing per shift",
+   "cat": "Maintenance Parameters",
+   "origCat": "Maintenance Parameters",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t8_7",
+   "num": "8.7",
+   "text": "Review Safety Policy, identify gaps or challenges (to ensure facility's up to minimum stds)",
+   "cat": "Maintenance Parameters",
+   "origCat": "Maintenance Parameters",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t8_8",
+   "num": "8.8",
+   "text": "Establish and set PM interval schedule(s) (if not using SVT standard intervals)",
+   "cat": "Maintenance Parameters",
+   "origCat": "Maintenance Parameters",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t1_8",
+   "num": "1.8",
+   "text": "Provide the customer with our PM data template to complete for all units that will be under contract which includes the State the unit is plated.\n- PM Team will pre-populate template with units that need data collected.\n- All Units must be current on the go-live date or the customer may be invoiced to bring them current.",
+   "cat": "Maintenance Parameters",
+   "origCat": "Contract & Agreements",
+   "moved": true,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t11_1",
+   "num": "11.1",
+   "text": "Review PM data provided by the Customer or collected by shops and identify units that are missing data or are already past due.\n- If PM Data is going to be uploaded, utilize Tab 8 - PM Data Template.",
+   "cat": "Maintenance Parameters",
+   "origCat": "Truck Equipment - RPM Only",
+   "moved": true,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t16_11",
+   "num": "16.11",
+   "text": "Verify all equipment is PM Scheduling at the proper PM Interval.",
+   "cat": "Maintenance Parameters",
+   "origCat": "Final Preparation",
+   "moved": true,
+   "na": false,
+   "fix": "16.111 looks like a typo for 16.11"
+  },
+  {
+   "key": "t8_10",
+   "num": "8.10",
+   "text": "Establish performance metric benchmarks and frequency of reporting ensuring objectives are realistic & attainable.",
+   "cat": "Maintenance Parameters",
+   "origCat": "Maintenance Parameters",
+   "moved": false,
+   "na": false,
+   "fix": "shows as 8.1; Excel stored 8.10 as a number"
+  },
+  {
+   "key": "t8_11",
+   "num": "8.11",
+   "text": "Verify all needed vendor manuals are available",
+   "cat": "Maintenance Parameters",
+   "origCat": "Maintenance Parameters",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t9_1",
+   "num": "9.1",
+   "text": "Develop strategy for recruitment for all required positions",
+   "cat": "Personnel",
+   "origCat": "Personnel",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t9_2",
+   "num": "9.2",
+   "text": "Internal & External postings for technicians & support staff",
+   "cat": "Personnel",
+   "origCat": "Personnel",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t9_3",
+   "num": "9.3",
+   "text": "Internal & External posting for Service Manager (exempt recruiter)",
+   "cat": "Personnel",
+   "origCat": "Personnel",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t9_4",
+   "num": "9.4",
+   "text": "Conduct interviews for client applicants, internal & external candidates",
+   "cat": "Personnel",
+   "origCat": "Personnel",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t9_5",
+   "num": "9.5",
+   "text": "Arrange/Conduct Job Fair (If required)",
+   "cat": "Personnel",
+   "origCat": "Personnel",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t9_6",
+   "num": "9.6",
+   "text": "Complete background checks",
+   "cat": "Personnel",
+   "origCat": "Personnel",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t9_7",
+   "num": "9.7",
+   "text": "Arrange DOT physical/ Drug & Alcohol testing.\n-SM to provide DOT Physical Forms to candidate.\n-Drug & Alcohol testing is now electronic, no forms are needed.",
+   "cat": "Personnel",
+   "origCat": "Personnel",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t9_8",
+   "num": "9.8",
+   "text": "Process Profile changes for employee transfers and receive profiles for New Hires.\n- Recruiter creates New Hire profiles & submits to Payroll Dept. for processing.",
+   "cat": "Personnel",
+   "origCat": "Personnel",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t9_9",
+   "num": "9.9",
+   "text": "Order uniforms",
+   "cat": "Personnel",
+   "origCat": "Personnel",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t9_10",
+   "num": "9.10",
+   "text": "Complete DOT files for all shop employees and submit to Compliance Dept.",
+   "cat": "Personnel",
+   "origCat": "Personnel",
+   "moved": false,
+   "na": false,
+   "fix": "shows as 9.1; Excel stored 9.10 as a number"
+  },
+  {
+   "key": "t9_11",
+   "num": "9.11",
+   "text": "Accommodations for female shop employees",
+   "cat": "Personnel",
+   "origCat": "Personnel",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t9_12",
+   "num": "9.12",
+   "text": "If temporary technicians will be supporting the onsite at go-live, confirm they have access to Switch Location",
+   "cat": "Personnel",
+   "origCat": "Personnel",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t8_3",
+   "num": "8.3",
+   "text": "Validate staffing requirements",
+   "cat": "Personnel",
+   "origCat": "Maintenance Parameters",
+   "moved": true,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t10_1",
+   "num": "10.1",
+   "text": "Send the New On-site Location Tool Order email including Tool Order",
+   "cat": "Shop Tools & Equipment",
+   "origCat": "Shop Tools & Equipment",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t10_2",
+   "num": "10.2",
+   "text": "Using the Tool Order Form, create list of shop equipment necessary for operation.",
+   "cat": "Shop Tools & Equipment",
+   "origCat": "Shop Tools & Equipment",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t16_1",
+   "num": "16.1",
+   "text": "Obtain Office Furniture (desks, chairs, file cabinets, etc.), if needed",
+   "cat": "Shop Tools & Equipment",
+   "origCat": "Final Preparation",
+   "moved": true,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t10_3",
+   "num": "10.3",
+   "text": "Email Tool Order Form to Grainger as outlined \n - 30 days prior to Go Live to ensure back ordered items can be filled",
+   "cat": "Shop Tools & Equipment",
+   "origCat": "Shop Tools & Equipment",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t10_4",
+   "num": "10.4",
+   "text": "Review Maintenance Fluids & Compressed Air needs with Environmental.\n- After Scoping of Maintenance Fluids & Compressed Air needs.",
+   "cat": "Shop Tools & Equipment",
+   "origCat": "Shop Tools & Equipment",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t10_5",
+   "num": "10.5",
+   "text": "Obtain needed SBT software & cables identified by the DFO",
+   "cat": "Shop Tools & Equipment",
+   "origCat": "Shop Tools & Equipment",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t10_6",
+   "num": "10.6",
+   "text": "Obtain Lease Information on shop equipment, if applicable",
+   "cat": "Shop Tools & Equipment",
+   "origCat": "Shop Tools & Equipment",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t10_9",
+   "num": "10.9",
+   "text": "Hook up Oil Tanks and Install Oil Reels.\n- After Review Maintenance Fluids & Compressed Air needs is conducted.",
+   "cat": "Shop Tools & Equipment",
+   "origCat": "Shop Tools & Equipment",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t13_9",
+   "num": "13.9",
+   "text": "Verify location for parts to ensure ergonomic layout, security and clearance around walkways.",
+   "cat": "Shop Tools & Equipment",
+   "origCat": "Safety & Security",
+   "moved": true,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t10_10",
+   "num": "10.10",
+   "text": "Service Vehicle is spec'd and equipped with all required equipment and safety requirements",
+   "cat": "Shop Tools & Equipment",
+   "origCat": "Shop Tools & Equipment",
+   "moved": false,
+   "na": false,
+   "fix": "shows as 10.1; Excel stored 10.10 as a number"
+  },
+  {
+   "key": "t10_11",
+   "num": "10.11",
+   "text": "Order/Install SPEEDAIRE tamper resistant cover for all air compressors, including those on service vehicles.\n- P/N 919006-3 from Imperial\n- Ensure air pressure regulators are set at 120 psi",
+   "cat": "Shop Tools & Equipment",
+   "origCat": "Shop Tools & Equipment",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t11_2",
+   "num": "11.2",
+   "text": "Complete vehicle takeover inspections using the form.\n - SelectCare Full Service Maintenance units - all 3 pages - must be DOT compliant\n - SelectCare Preventive Maintenance units - page 1 or obtain data from customer",
+   "cat": "Truck Equipment - RPM Only",
+   "origCat": "Truck Equipment - RPM Only",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t11_3",
+   "num": "11.3",
+   "text": "Verify vehicle cooling system meets SVT standards Approved Extended Life Coolant",
+   "cat": "Truck Equipment - RPM Only",
+   "origCat": "Truck Equipment - RPM Only",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t11_5",
+   "num": "11.5",
+   "text": "Install SVT Unit Numbers, Location Code Decals & fuel barcodes. Create Unit Files",
+   "cat": "Truck Equipment - RPM Only",
+   "origCat": "Truck Equipment - RPM Only",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t11_6",
+   "num": "11.6",
+   "text": "Identify required repairs and cost based on takeover inspections\n - at a minimum identify DOT/Safety issues\n - Full Service units - current provider should be making repairs prior to startup",
+   "cat": "Truck Equipment - RPM Only",
+   "origCat": "Truck Equipment - RPM Only",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t11_8",
+   "num": "11.8",
+   "text": "Obtain vehicle license, permits and authority according to terms & when SVT is not licensing the vehicles obtain state each vehicle is plated and if TEXAS, obtain the plate expiration date and whether Base or IRP plate type.",
+   "cat": "Truck Equipment - RPM Only",
+   "origCat": "Truck Equipment - RPM Only",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t11_9",
+   "num": "11.9",
+   "text": "If on-site location is in Texas, determine if this will be a State Inspection Location.",
+   "cat": "Truck Equipment - RPM Only",
+   "origCat": "Truck Equipment - RPM Only",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t11_10",
+   "num": "11.10",
+   "text": "Obtain hubometer/odometer readings for initial billing",
+   "cat": "Truck Equipment - RPM Only",
+   "origCat": "Truck Equipment - RPM Only",
+   "moved": false,
+   "na": false,
+   "fix": "shows as 11.1; Excel stored 11.10 as a number"
+  },
+  {
+   "key": "t11_11",
+   "num": "11.11",
+   "text": "Repairs of Full Service units to be completed prior to startup by current provider",
+   "cat": "Truck Equipment - RPM Only",
+   "origCat": "Truck Equipment - RPM Only",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t12_1",
+   "num": "12.1",
+   "text": "Schedule and complete Fleet Inspections.",
+   "cat": "Fleet Buy Out",
+   "origCat": "Fleet Buy Out",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t10_7",
+   "num": "10.7",
+   "text": "If SVT to purchase customer's Service Vehicle(s); complete takeover and repairs",
+   "cat": "Fleet Buy Out",
+   "origCat": "Shop Tools & Equipment",
+   "moved": true,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t12_2",
+   "num": "12.2",
+   "text": "Review deficiencies and adjust offer price accordingly.",
+   "cat": "Fleet Buy Out",
+   "origCat": "Fleet Buy Out",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t12_3",
+   "num": "12.3",
+   "text": "Determine how repairs will be handled:\n - customer coordinates\n - SVT Sales & Service/rebill",
+   "cat": "Fleet Buy Out",
+   "origCat": "Fleet Buy Out",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t12_4",
+   "num": "12.4",
+   "text": "All takeover documentation obtained.",
+   "cat": "Fleet Buy Out",
+   "origCat": "Fleet Buy Out",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t2_4",
+   "num": "2.4",
+   "text": "Obtain Customer Master Fleet list including Unit Numbers and last PM data. Add to Fleet List Tab 5.",
+   "cat": "Fleet Buy Out",
+   "origCat": "Contract & Agreements",
+   "moved": true,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t12_5",
+   "num": "12.5",
+   "text": "Fund takeovers.",
+   "cat": "Fleet Buy Out",
+   "origCat": "Fleet Buy Out",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t13_1",
+   "num": "13.1",
+   "text": "Assess the location's Safety Equipment/Facility identification requirements (First Aid Kits, Fire Extinguishers, etc.) needs by completing the Safety Equipment Checklist (Tab 6) and Signage Checklist (Tab 7).",
+   "cat": "Safety & Security",
+   "origCat": "Safety & Security",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t13_2",
+   "num": "13.2",
+   "text": "Identify local medical provider and advise them of SVT's \"Return to Work\" program.",
+   "cat": "Safety & Security",
+   "origCat": "Safety & Security",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t13_3",
+   "num": "13.3",
+   "text": "Obtain/develop safety site drawing / Map (shop and yard). Establish traffic flow and parking layout.",
+   "cat": "Safety & Security",
+   "origCat": "Safety & Security",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t8_5",
+   "num": "8.5",
+   "text": "Review Shop set up design & security\n- Confirm adequate/safety compliant lighting, heating, and additional utility needs for operations.\n- If sharing space with customer, ensure adequate safety for customer employees and access to facilities (bathroom, locker room, break room, etc.) for SVT",
+   "cat": "Safety & Security",
+   "origCat": "Maintenance Parameters",
+   "moved": true,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t13_4",
+   "num": "13.4",
+   "text": "Develop Emergency Preparedness/Egress Posting",
+   "cat": "Safety & Security",
+   "origCat": "Safety & Security",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t13_5",
+   "num": "13.5",
+   "text": "Ensure all applicable items on the Safety Equipment Checklist are in place at the location.",
+   "cat": "Safety & Security",
+   "origCat": "Safety & Security",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t13_6",
+   "num": "13.6",
+   "text": "Ensure all applicable items on the Signage Checklist are in place at the location.",
+   "cat": "Safety & Security",
+   "origCat": "Safety & Security",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t13_7",
+   "num": "13.7",
+   "text": "Key box and location keys",
+   "cat": "Safety & Security",
+   "origCat": "Safety & Security",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t13_8",
+   "num": "13.8",
+   "text": "Mark yard with ground striping for traffic flow.",
+   "cat": "Safety & Security",
+   "origCat": "Safety & Security",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t13_10",
+   "num": "13.10",
+   "text": "Develop Safety Statement of Work for specialized equipment and operations.",
+   "cat": "Safety & Security",
+   "origCat": "Safety & Security",
+   "moved": false,
+   "na": false,
+   "fix": "shows as 13.1; Excel stored 13.10 as a number"
+  },
+  {
+   "key": "t13_11",
+   "num": "13.11",
+   "text": "Set up the facility with 3E Online and develop a Hazardous Materials Inventory",
+   "cat": "Safety & Security",
+   "origCat": "Safety & Security",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t13_12",
+   "num": "13.12",
+   "text": "Review 'Scope of Work for Specialized Equipment/Operations' from Task 2.1 and Perform Job Hazard analysis to Identify need for additional Controls (PPE, training, equipment, tools, etc.)",
+   "cat": "Safety & Security",
+   "origCat": "Safety & Security",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t13_13",
+   "num": "13.13",
+   "text": "Develop energy control procedures for each piece of equipment, order locks and tags",
+   "cat": "Safety & Security",
+   "origCat": "Safety & Security",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t13_14",
+   "num": "13.14",
+   "text": "If applicable, contract with local vendor to repair and maintain Power Industrial Trucks (PIT) equipment",
+   "cat": "Safety & Security",
+   "origCat": "Safety & Security",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t14_1",
+   "num": "14.1",
+   "text": "Understand scope of parts buyout negotiated in contract, including whether SVT will be responsible for obsolete parts disposal.",
+   "cat": "Parts, Fluids & Fuel",
+   "origCat": "Parts, Fluids & Fuel",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t14_2",
+   "num": "14.2",
+   "text": "If acquiring existing inventory, obtain list of all part numbers and quantity. Customer may provide or prepare manually. \n- If preparing manually, separate productive from non-productive parts.\n- Add SVT part #, ATA code & price to list",
+   "cat": "Parts, Fluids & Fuel",
+   "origCat": "Parts, Fluids & Fuel",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t14_3",
+   "num": "14.3",
+   "text": "If acquiring existing inventory, complete G/L update for all inventory parts counted.",
+   "cat": "Parts, Fluids & Fuel",
+   "origCat": "Parts, Fluids & Fuel",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t14_4",
+   "num": "14.4",
+   "text": "If acquiring existing inventory, on take over day, complete inventory count using the Parts List from 14.2. Add any new parts customer purchased since list was prepared. Determine value of all parts, supplies & fluids being purchased.",
+   "cat": "Parts, Fluids & Fuel",
+   "origCat": "Parts, Fluids & Fuel",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t14_5",
+   "num": "14.5",
+   "text": "Determine vendors for all parts, supplies and fluids (contact fuel & oil).",
+   "cat": "Parts, Fluids & Fuel",
+   "origCat": "Parts, Fluids & Fuel",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t4_5",
+   "num": "4.5",
+   "text": "Identify and set up local vendor accounts for parts purchasing and bulk fluids etc.",
+   "cat": "Parts, Fluids & Fuel",
+   "origCat": "Account Setup",
+   "moved": true,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t14_6",
+   "num": "14.6",
+   "text": "Determine inventory needs and adjust min/max levels accordingly.\n- If current customer, run parts usage report by customer\n- If new customer, provide a few VIN #s to our dealers and have them provide part # for common parts.",
+   "cat": "Parts, Fluids & Fuel",
+   "origCat": "Parts, Fluids & Fuel",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t14_7",
+   "num": "14.7",
+   "text": "Bar code inventory including parts & tires using to create labels. Organize parts room.",
+   "cat": "Parts, Fluids & Fuel",
+   "origCat": "Parts, Fluids & Fuel",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t14_9",
+   "num": "14.9",
+   "text": "Establish an area for Warranty parts and set up as outlined in SVT Maintenance",
+   "cat": "Parts, Fluids & Fuel",
+   "origCat": "Parts, Fluids & Fuel",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t15_1",
+   "num": "15.1",
+   "text": "Define customer specific requirements and document in 14.xx",
+   "cat": "Training & Tech Orientation",
+   "origCat": "Training & Tech Orientation",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t15_2",
+   "num": "15.2",
+   "text": "Develop SRP's For Specialized / OEM Equipment",
+   "cat": "Training & Tech Orientation",
+   "origCat": "Training & Tech Orientation",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t15_3",
+   "num": "15.3",
+   "text": "New Hires Complete SVT Training",
+   "cat": "Training & Tech Orientation",
+   "origCat": "Training & Tech Orientation",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t8_9",
+   "num": "8.9",
+   "text": "Obtain/Develop all documents for shop operation \n- (Qualified Federal Motor Vehicle Inspector (Z0022), Qualified Federal Brake Service and Repair Inspector (Z0023), etc.)\n- Qualification must be entered online InfoCenter> Maintenance Learning & Development> Qualification Certification",
+   "cat": "Training & Tech Orientation",
+   "origCat": "Maintenance Parameters",
+   "moved": true,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t15_4",
+   "num": "15.4",
+   "text": "Software application training Email, Decisiv, Excede, Mobile Time Clock",
+   "cat": "Training & Tech Orientation",
+   "origCat": "Training & Tech Orientation",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t14_8",
+   "num": "14.8",
+   "text": "Complete parts training with Parts Responsible Person (PRP), if needed",
+   "cat": "Training & Tech Orientation",
+   "origCat": "Parts, Fluids & Fuel",
+   "moved": true,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t15_5",
+   "num": "15.5",
+   "text": "Deliver Maintenance Training including 14.xx and SRP for Specialized/ OEM Equipment.\n- Potential Training topics: regen, progressive shifting, telematics, transmission type, road speed, SBT, liftgate & refrigeration",
+   "cat": "Training & Tech Orientation",
+   "origCat": "Training & Tech Orientation",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t15_6",
+   "num": "15.6",
+   "text": "Engage Manager, Field Training-Schedule PM training for new technicians",
+   "cat": "Training & Tech Orientation",
+   "origCat": "Training & Tech Orientation",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t16_10",
+   "num": "16.10",
+   "text": "Identify additional training required for employees\n- Utilize detailed breakdown report, and maintenance history. \n- Ask customer if there is a specific maintenance area or item causing service interruptions.",
+   "cat": "Training & Tech Orientation",
+   "origCat": "Final Preparation",
+   "moved": true,
+   "na": false,
+   "fix": "shows as 16.1; Excel stored 16.10 as a number"
+  },
+  {
+   "key": "t16_2",
+   "num": "16.2",
+   "text": "Obtain Business License/occupancy permit from the local municipality (contact city/town/township Clerk).",
+   "cat": "Final Preparation",
+   "origCat": "Final Preparation",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t16_3",
+   "num": "16.3",
+   "text": "SVT to conduct Management and Driver Orientation meeting with customer.",
+   "cat": "Final Preparation",
+   "origCat": "Final Preparation",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t16_4",
+   "num": "16.4",
+   "text": "Schedule call with customer a week prior to go-live to discuss open issues and strategy for day one operations.\n - Establish a regular meeting protocol for at least the first 90 days of operation.\n - agenda topics to include: Shop contact info (including Emergency contacts), hours of operation, PM status, Takeover inspection status, Shop upgrades/equipment installation status, open environmental issues, start up operation plan and contingency plan if needed.",
+   "cat": "Final Preparation",
+   "origCat": "Final Preparation",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t8_6",
+   "num": "8.6",
+   "text": "Review Facility and Property Layout; Develop Future Layout/Plan and include on Tab 4 - Facility Layout",
+   "cat": "Final Preparation",
+   "origCat": "Maintenance Parameters",
+   "moved": true,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t16_5",
+   "num": "16.5",
+   "text": "Ensure HR Compliance poster board is up by Day 1 of startup.",
+   "cat": "Final Preparation",
+   "origCat": "Final Preparation",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t16_6",
+   "num": "16.6",
+   "text": "Manager Review first customer billing before release to customer. \n - Review of both a Fixed and Variable invoice",
+   "cat": "Final Preparation",
+   "origCat": "Final Preparation",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t16_7",
+   "num": "16.7",
+   "text": "Calculate cost for any Inspections that were PAST DUE on the go-live date and forward information to [Enter Name Here] to prepare a Miscellaneous Invoice. (include federal, state, BIT, Opacity, liftgate, reefer, etc.)",
+   "cat": "Final Preparation",
+   "origCat": "Final Preparation",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t16_8",
+   "num": "16.8",
+   "text": "Schedule visit to review location to meet environmental standards & confirm OWS is functional.",
+   "cat": "Final Preparation",
+   "origCat": "Final Preparation",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t16_9",
+   "num": "16.9",
+   "text": "Verify all employees have completed required training",
+   "cat": "Final Preparation",
+   "origCat": "Final Preparation",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t16_12",
+   "num": "16.12",
+   "text": "Distribute customer satisfaction survey to Ops/BU team members\n- Support/HQ team members will received a summary of the feedback.",
+   "cat": "Final Preparation",
+   "origCat": "Final Preparation",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t16_13",
+   "num": "16.13",
+   "text": "Compare actual capital expenditures to RCE\n- RCE Project close date 120 days from target start date.",
+   "cat": "Final Preparation",
+   "origCat": "Final Preparation",
+   "moved": false,
+   "na": false,
+   "fix": null
+  },
+  {
+   "key": "t16_14",
+   "num": "16.14",
+   "text": "Conduct 90 day follow up review with FM",
+   "cat": "Final Preparation",
+   "origCat": "Final Preparation",
+   "moved": false,
+   "na": false,
+   "fix": null
+  }
+ ],
+ "owners": [
+  "Mike",
+  "Lon",
+  "Megan",
+  "Michelle",
+  "Mark",
+  "N/A"
+ ],
+ "statuses": [
+  "In Process",
+  "Completed",
+  "N/A"
+ ],
+ "team": [
+  {
+   "name": "Mike Thompson",
+   "title": "President of SVT Fleet solutions"
+  },
+  {
+   "name": "Lon Samford",
+   "title": "Director of Operations"
+  },
+  {
+   "name": "Megan Cook",
+   "title": "Business Operations Manager"
+  },
+  {
+   "name": "Michelle Davis",
+   "title": "Customer Experience Manager"
+  }
+ ],
+ "equipment": [
+  {
+   "key": "e0",
+   "item": "Hose reels and pipe run if needed",
+   "vendor": "Graco 844-241-9504",
+   "part": "N/A",
+   "price": null,
+   "need": ""
+  },
+  {
+   "key": "e1",
+   "item": "Bulk Lube tanks vendor will depend on area",
+   "vendor": "Graco 844-241-9504",
+   "part": "N/A",
+   "price": null,
+   "need": ""
+  },
+  {
+   "key": "e2",
+   "item": "Customer and SVT sign",
+   "vendor": "Grainger",
+   "part": "N/A",
+   "price": null,
+   "need": ""
+  },
+  {
+   "key": "e3",
+   "item": "Fall protection equipment",
+   "vendor": "Grainger",
+   "part": "Custom",
+   "price": null,
+   "need": ""
+  },
+  {
+   "key": "e4",
+   "item": "OSHA posters",
+   "vendor": "Grainger",
+   "part": "Custom",
+   "price": null,
+   "need": ""
+  },
+  {
+   "key": "e5",
+   "item": "Parts room sign",
+   "vendor": "Grainger",
+   "part": "Custom",
+   "price": null,
+   "need": ""
+  },
+  {
+   "key": "e6",
+   "item": "4 Post lifts",
+   "vendor": "ARI Hetra 800-562-3250",
+   "part": "BPW104AJ",
+   "price": 56528.1,
+   "need": ""
+  },
+  {
+   "key": "e7",
+   "item": "Air Compressor",
+   "vendor": "Grainger",
+   "part": "499G49",
+   "price": 26556.08,
+   "need": ""
+  },
+  {
+   "key": "e8",
+   "item": "4 post trans jack",
+   "vendor": "ARI Hetra 800-562-3250",
+   "part": "AH2500",
+   "price": 11436.3,
+   "need": ""
+  },
+  {
+   "key": "e9",
+   "item": "Air Compressor Dryer",
+   "vendor": "Grainger",
+   "part": "60YR69",
+   "price": 6325.53,
+   "need": ""
+  },
+  {
+   "key": "e10",
+   "item": "Floor scrubber",
+   "vendor": "Grainger",
+   "part": "783HG8",
+   "price": 6140.58,
+   "need": ""
+  },
+  {
+   "key": "e11",
+   "item": "Presure washer Hot",
+   "vendor": "Grainger",
+   "part": "788RJ5",
+   "price": 6020.31,
+   "need": ""
+  },
+  {
+   "key": "e12",
+   "item": "Transmission Jack",
+   "vendor": "Grainger",
+   "part": "11N141",
+   "price": 4247.25,
+   "need": ""
+  },
+  {
+   "key": "e13",
+   "item": "4 post clutch jack",
+   "vendor": "ARI Hetra 800-562-3250",
+   "part": "AH3000",
+   "price": 3098.7,
+   "need": ""
+  },
+  {
+   "key": "e14",
+   "item": "Antifreeze Kool cart",
+   "vendor": "Grainger",
+   "part": "11N159",
+   "price": 2987,
+   "need": ""
+  },
+  {
+   "key": "e15",
+   "item": "10 Ton Jack",
+   "vendor": "Grainger",
+   "part": "11N148",
+   "price": 2614.49,
+   "need": ""
+  },
+  {
+   "key": "e16",
+   "item": "Welder Mig",
+   "vendor": "Grainger",
+   "part": "40JC24",
+   "price": 2486.41,
+   "need": ""
+  },
+  {
+   "key": "e17",
+   "item": "1 inch Torque wrench",
+   "vendor": "Grainger",
+   "part": "4YVT5",
+   "price": 2113.14,
+   "need": ""
+  },
+  {
+   "key": "e18",
+   "item": "Welder stick",
+   "vendor": "Grainger",
+   "part": "5JPJ6",
+   "price": 2083.13,
+   "need": ""
+  },
+  {
+   "key": "e19",
+   "item": "Flammable cabniet",
+   "vendor": "Grainger",
+   "part": "348NR3",
+   "price": 2072.88,
+   "need": ""
+  },
+  {
+   "key": "e20",
+   "item": "Tire Cage",
+   "vendor": "Grainger",
+   "part": "2WFK3",
+   "price": 1833.75,
+   "need": ""
+  },
+  {
+   "key": "e21",
+   "item": "Aircraft ladder",
+   "vendor": "Grainger",
+   "part": "45CH91",
+   "price": 1638.33,
+   "need": ""
+  },
+  {
+   "key": "e22",
+   "item": "Eyewash Station and shower",
+   "vendor": "Grainger",
+   "part": "34RT88",
+   "price": 1627.54,
+   "need": ""
+  },
+  {
+   "key": "e23",
+   "item": "Cherry picker",
+   "vendor": "Grainger",
+   "part": "806J81",
+   "price": 1517.63,
+   "need": ""
+  },
+  {
+   "key": "e24",
+   "item": "Oil water Seperator for compressor",
+   "vendor": "Grainger",
+   "part": "2KMP6",
+   "price": 1209.12,
+   "need": ""
+  },
+  {
+   "key": "e25",
+   "item": "Oil Drain Kart",
+   "vendor": "Grainger",
+   "part": "6ANR8",
+   "price": 1090.24,
+   "need": ""
+  },
+  {
+   "key": "e26",
+   "item": "Jack stands 10Ton",
+   "vendor": "Grainger",
+   "part": "11N150",
+   "price": 1024.34,
+   "need": ""
+  },
+  {
+   "key": "e27",
+   "item": "Tire rack",
+   "vendor": "Martins tire racks",
+   "part": "2024-03-11 (stored as a date)",
+   "price": 823.41,
+   "need": ""
+  },
+  {
+   "key": "e28",
+   "item": "Auto drain micron coalesing for shop air",
+   "vendor": "Grainger",
+   "part": "24233785",
+   "price": 795,
+   "need": ""
+  },
+  {
+   "key": "e29",
+   "item": "Auto drain coalesing for shop air",
+   "vendor": "Grainger",
+   "part": "24233769",
+   "price": 775,
+   "need": ""
+  },
+  {
+   "key": "e30",
+   "item": "Office desk",
+   "vendor": "Grainger",
+   "part": "454Z56",
+   "price": 767.39,
+   "need": ""
+  },
+  {
+   "key": "e31",
+   "item": "Tire bar set",
+   "vendor": "Grainger",
+   "part": "804M44",
+   "price": 739.02,
+   "need": ""
+  },
+  {
+   "key": "e32",
+   "item": "two door cabinet",
+   "vendor": "Grainger",
+   "part": "411K82",
+   "price": 684.42,
+   "need": ""
+  },
+  {
+   "key": "e33",
+   "item": "Welding helmet",
+   "vendor": "Grainger",
+   "part": "2KUV3",
+   "price": 683.85,
+   "need": ""
+  },
+  {
+   "key": "e34",
+   "item": "2 ton jack",
+   "vendor": "Grainger",
+   "part": "4CWJ6",
+   "price": 646.5,
+   "need": ""
+  },
+  {
+   "key": "e35",
+   "item": "Cheetah",
+   "vendor": "Myers",
+   "part": "50934",
+   "price": 598.69,
+   "need": ""
+  },
+  {
+   "key": "e36",
+   "item": "55 Gallon drum spill kit",
+   "vendor": "Grainger",
+   "part": "443U12",
+   "price": 562.84,
+   "need": ""
+  },
+  {
+   "key": "e37",
+   "item": "Large ladder",
+   "vendor": "Grainger",
+   "part": "800TN5",
+   "price": 547.8,
+   "need": ""
+  },
+  {
+   "key": "e38",
+   "item": "Tire cart",
+   "vendor": "Grainger",
+   "part": "807N21",
+   "price": 536.34,
+   "need": ""
+  },
+  {
+   "key": "e39",
+   "item": "1/2 Torque wrench",
+   "vendor": "Grainger",
+   "part": "801A16",
+   "price": 503.36,
+   "need": ""
+  },
+  {
+   "key": "e40",
+   "item": "Drum dolly",
+   "vendor": "Grainger",
+   "part": "806J80",
+   "price": 490.16,
+   "need": ""
+  },
+  {
+   "key": "e41",
+   "item": "computer work station",
+   "vendor": "Grainger",
+   "part": "1W908",
+   "price": 479.22,
+   "need": ""
+  },
+  {
+   "key": "e42",
+   "item": "Lock out tag out Kit",
+   "vendor": "Grainger",
+   "part": "78OTF2",
+   "price": 476.03,
+   "need": ""
+  },
+  {
+   "key": "e43",
+   "item": "Step ladder",
+   "vendor": "Grainger",
+   "part": "29RJ81",
+   "price": 462.66,
+   "need": ""
+  },
+  {
+   "key": "e44",
+   "item": "Parts bin shelving",
+   "vendor": "Grainger",
+   "part": "1VH79",
+   "price": 427.98,
+   "need": ""
+  },
+  {
+   "key": "e45",
+   "item": "U-joint puller",
+   "vendor": "Grainger",
+   "part": "48XV63",
+   "price": 391.58,
+   "need": ""
+  },
+  {
+   "key": "e46",
+   "item": "Bench grinder",
+   "vendor": "Grainger",
+   "part": "2LKR9",
+   "price": 366.85,
+   "need": ""
+  },
+  {
+   "key": "e47",
+   "item": "1/4 Torque wrench",
+   "vendor": "Grainger",
+   "part": "4YA63",
+   "price": 292.67,
+   "need": ""
+  },
+  {
+   "key": "e48",
+   "item": "Yellow strip stickers",
+   "vendor": "Grainger",
+   "part": "9YH07",
+   "price": 287.83,
+   "need": ""
+  },
+  {
+   "key": "e49",
+   "item": "Office chair",
+   "vendor": "Grainger",
+   "part": "423M53",
+   "price": 280.89,
+   "need": ""
+  },
+  {
+   "key": "e50",
+   "item": "3/4 Torque wrench",
+   "vendor": "Grainger",
+   "part": "55JC01",
+   "price": 278.38,
+   "need": ""
+  },
+  {
+   "key": "e51",
+   "item": "First Aid Kit",
+   "vendor": "Grainger",
+   "part": "196J73",
+   "price": 268.21,
+   "need": ""
+  },
+  {
+   "key": "e52",
+   "item": "Tire dolly",
+   "vendor": "Grainger",
+   "part": "33W457",
+   "price": 248.54,
+   "need": ""
+  },
+  {
+   "key": "e53",
+   "item": "3/8 Torque wrench",
+   "vendor": "Grainger",
+   "part": "4YVX1",
+   "price": 240.53,
+   "need": ""
+  },
+  {
+   "key": "e54",
+   "item": "Exit signs light",
+   "vendor": "Grainger",
+   "part": "811D18",
+   "price": 221.54,
+   "need": ""
+  },
+  {
+   "key": "e55",
+   "item": "Zep soap despenser",
+   "vendor": "Grainger",
+   "part": "43NR78",
+   "price": 188.07,
+   "need": ""
+  },
+  {
+   "key": "e56",
+   "item": "Zep soap",
+   "vendor": "Grainger",
+   "part": "43NT33 Qty 4",
+   "price": 182.27,
+   "need": ""
+  },
+  {
+   "key": "e57",
+   "item": "Welding cart",
+   "vendor": "Grainger",
+   "part": "6JDT2",
+   "price": 162.76,
+   "need": ""
+  },
+  {
+   "key": "e58",
+   "item": "Antifreeze pressure tester",
+   "vendor": "Grainger",
+   "part": "45PG68",
+   "price": 146.86,
+   "need": ""
+  },
+  {
+   "key": "e59",
+   "item": "Bloodborne Pathogen Kit",
+   "vendor": "Grainger",
+   "part": "55KJ80",
+   "price": 143.14,
+   "need": ""
+  },
+  {
+   "key": "e60",
+   "item": "Wheel chock",
+   "vendor": "Grainger",
+   "part": "471F55",
+   "price": 122.68,
+   "need": ""
+  },
+  {
+   "key": "e61",
+   "item": "Oil rag bin",
+   "vendor": "Grainger",
+   "part": "2RYG9",
+   "price": 122.35,
+   "need": ""
+  },
+  {
+   "key": "e62",
+   "item": "Fire Extinguishers",
+   "vendor": "Grainger",
+   "part": "4T889",
+   "price": 120,
+   "need": ""
+  },
+  {
+   "key": "e63",
+   "item": "Tire Bar",
+   "vendor": "Grainger",
+   "part": "2WFFK3",
+   "price": 111.28,
+   "need": ""
+  },
+  {
+   "key": "e64",
+   "item": "Mirror mits",
+   "vendor": "4 state trucks.com",
+   "part": "09-123008",
+   "price": 109.99,
+   "need": ""
+  },
+  {
+   "key": "e65",
+   "item": "Mop Bucket",
+   "vendor": "Grainger",
+   "part": "5CJK5",
+   "price": 95.62,
+   "need": ""
+  },
+  {
+   "key": "e66",
+   "item": "Welding gloves",
+   "vendor": "Grainger",
+   "part": "793PK8",
+   "price": 52.77,
+   "need": ""
+  },
+  {
+   "key": "e67",
+   "item": "Customer entry sign",
+   "vendor": "Grainger",
+   "part": "3PMA8",
+   "price": 47.6,
+   "need": ""
+  },
+  {
+   "key": "e68",
+   "item": "Face sheild",
+   "vendor": "Grainger",
+   "part": "4EZC2",
+   "price": 42.63,
+   "need": ""
+  },
+  {
+   "key": "e69",
+   "item": "High voltage sign",
+   "vendor": "Grainger",
+   "part": "479P2",
+   "price": 33.77,
+   "need": ""
+  },
+  {
+   "key": "e70",
+   "item": "Saftey straps for shop doors",
+   "vendor": "Crowd control warehouse",
+   "part": "ccw0502201528",
+   "price": 32.37,
+   "need": ""
+  },
+  {
+   "key": "e71",
+   "item": "Mop",
+   "vendor": "Grainger",
+   "part": "5LH02",
+   "price": 25.17,
+   "need": ""
+  },
+  {
+   "key": "e72",
+   "item": "Mechanic gloves",
+   "vendor": "Grainger",
+   "part": "24U137",
+   "price": 21.13,
+   "need": ""
+  },
+  {
+   "key": "e73",
+   "item": "Breakroom sign",
+   "vendor": "Grainger",
+   "part": "486G75",
+   "price": 16.43,
+   "need": ""
+  },
+  {
+   "key": "e74",
+   "item": "Eye was station sign",
+   "vendor": "Grainger",
+   "part": "64MY59",
+   "price": 15.87,
+   "need": ""
+  },
+  {
+   "key": "e75",
+   "item": "saftey shower sign",
+   "vendor": "Grainger",
+   "part": "64MY59",
+   "price": 15.87,
+   "need": ""
+  },
+  {
+   "key": "e76",
+   "item": "Flammable sign",
+   "vendor": "Grainger",
+   "part": "478F03",
+   "price": 15.74,
+   "need": ""
+  },
+  {
+   "key": "e77",
+   "item": "Fire Ext sign",
+   "vendor": "Grainger",
+   "part": "467P26",
+   "price": 15.74,
+   "need": ""
+  },
+  {
+   "key": "e78",
+   "item": "First aid station sign",
+   "vendor": "Grainger",
+   "part": "471T74",
+   "price": 15.74,
+   "need": ""
+  },
+  {
+   "key": "e79",
+   "item": "Confined sapces sign",
+   "vendor": "Grainger",
+   "part": "465J54",
+   "price": 15.74,
+   "need": ""
+  },
+  {
+   "key": "e80",
+   "item": "Flammible keep out sign",
+   "vendor": "Grainger",
+   "part": "62TA96",
+   "price": 14.66,
+   "need": ""
+  },
+  {
+   "key": "e81",
+   "item": "Caution Hot water sign",
+   "vendor": "Grainger",
+   "part": "44UL38",
+   "price": 13.9,
+   "need": ""
+  },
+  {
+   "key": "e82",
+   "item": "Not an Exit sign",
+   "vendor": "Grainger",
+   "part": "44UV79",
+   "price": 13.63,
+   "need": ""
+  },
+  {
+   "key": "e83",
+   "item": "No smoking sign",
+   "vendor": "Grainger",
+   "part": "474D06",
+   "price": 7.6,
+   "need": ""
+  },
+  {
+   "key": "e84",
+   "item": "Saftey Glasses",
+   "vendor": "Grainger",
+   "part": "55KY18",
+   "price": 2.72,
+   "need": ""
+  },
+  {
+   "key": "e85",
+   "item": "Shop Diag comuter system",
+   "vendor": "Noregon",
+   "part": "Custom",
+   "price": null,
+   "need": ""
+  }
+ ],
+ "support": [
+  {
+   "tab": "1. General Info",
+   "what": "Customer, contacts, unit counts, key dates",
+   "total": null,
+   "filled": 0,
+   "note": "Customer name, location code, SVT contacts, unit counts and the target start date are all blank."
+  },
+  {
+   "tab": "2. Implementation Team",
+   "what": "SVT and customer team",
+   "total": null,
+   "filled": 4,
+   "note": "4 SVT members listed; the customer team (2b) is empty."
+  },
+  {
+   "tab": "4. Facility Layout",
+   "what": "Current and future floor plan",
+   "total": null,
+   "filled": 0,
+   "note": "No layout or aerial view attached."
+  },
+  {
+   "tab": "5. Fleet List",
+   "what": "Units to be maintained",
+   "total": null,
+   "filled": 0,
+   "note": "No units listed (VIN, unit number, asset type, mileage)."
+  },
+  {
+   "tab": "6. PM Data",
+   "what": "Last PM by unit",
+   "total": null,
+   "filled": 0,
+   "note": "One sample row only (looks like the template example)."
+  },
+  {
+   "tab": "7. Safety Checklist",
+   "what": "Safety equipment in place",
+   "total": 58,
+   "filled": 0,
+   "note": "No items marked Yes or No."
+  },
+  {
+   "tab": "8. SVT Safety Checklist 6.1",
+   "what": "Programs, permits, records",
+   "total": 43,
+   "filled": 0,
+   "note": "No items marked; one open question: “EPA Number and State Permits: Do we change it to ours?”"
+  },
+  {
+   "tab": "9. Signage Checklist",
+   "what": "Exterior and shop signage",
+   "total": 35,
+   "filled": 0,
+   "note": "None marked. Several items are for a full-service branch (fuel island, rental office, rental returns, used vehicle sales) and won't apply to an on-site shop."
+  },
+  {
+   "tab": "10. Weekly Call Attendees",
+   "what": "Weekly call day, time, dial-in, attendees",
+   "total": null,
+   "filled": 0,
+   "note": "Day, time, dial-in and attendees blank."
+  },
+  {
+   "tab": "Transition equipment list",
+   "what": "Shop equipment to order",
+   "total": 86,
+   "filled": 0,
+   "note": "“Need to order” is blank for every item, so the CapEx can't be sized yet."
+  },
+  {
+   "tab": "Parts List",
+   "what": "Parts inventory to take over",
+   "total": null,
+   "filled": 0,
+   "note": "Empty."
+  }
+ ],
+ "issues": {
+  "numbering": [
+   {
+    "num": "6.10",
+    "note": "shows as 6.1; Excel stored 6.10 as a number",
+    "text": "SPCC Plan (Spill Prevention Control & Countermeasure)"
+   },
+   {
+    "num": "8.10",
+    "note": "shows as 8.1; Excel stored 8.10 as a number",
+    "text": "Establish performance metric benchmarks and frequency of reporting ensuring objectives are"
+   },
+   {
+    "num": "9.10",
+    "note": "shows as 9.1; Excel stored 9.10 as a number",
+    "text": "Complete DOT files for all shop employees and submit to Compliance Dept."
+   },
+   {
+    "num": "10.10",
+    "note": "shows as 10.1; Excel stored 10.10 as a number",
+    "text": "Service Vehicle is spec'd and equipped with all required equipment and safety requirements"
+   },
+   {
+    "num": "11.10",
+    "note": "shows as 11.1; Excel stored 11.10 as a number",
+    "text": "Obtain hubometer/odometer readings for initial billing"
+   },
+   {
+    "num": "13.10",
+    "note": "shows as 13.1; Excel stored 13.10 as a number",
+    "text": "Develop Safety Statement of Work for specialized equipment and operations."
+   },
+   {
+    "num": "16.10",
+    "note": "shows as 16.1; Excel stored 16.10 as a number",
+    "text": "Identify additional training required for employees\n- Utilize detailed breakdown report, a"
+   },
+   {
+    "num": "16.11",
+    "note": "16.111 looks like a typo for 16.11",
+    "text": "Verify all equipment is PM Scheduling at the proper PM Interval."
+   }
+  ],
+  "gaps": [
+   {
+    "section": "7",
+    "missing": [
+     "7.3",
+     "7.4"
+    ]
+   },
+   {
+    "section": "11",
+    "missing": [
+     "11.4",
+     "11.7"
+    ]
+   }
+  ],
+  "duplicates": [
+   {
+    "num": "3.8",
+    "text": "Finalize Project Plan Checklist - Individuals Responsible for each task"
+   },
+   {
+    "num": "4.6",
+    "text": "Finalize Project Plan Checklist - Individuals Responsible for each task"
+   }
+  ],
+  "terms": [
+   {
+    "term": "OSMA",
+    "num": "2.2"
+   },
+   {
+    "term": "OSMA",
+    "num": "2.3"
+   },
+   {
+    "term": "RCE",
+    "num": "5.4"
+   },
+   {
+    "term": "DFO",
+    "num": "6.4"
+   },
+   {
+    "term": "Switch Location",
+    "num": "9.12"
+   },
+   {
+    "term": "DFO",
+    "num": "10.5"
+   },
+   {
+    "term": "SelectCare",
+    "num": "11.2"
+   },
+   {
+    "term": "14.xx",
+    "num": "15.1"
+   },
+   {
+    "term": "14.xx",
+    "num": "15.5"
+   },
+   {
+    "term": "RCE",
+    "num": "16.13"
+   }
+  ],
+  "placeholders": [
+   {
+    "num": "1.9",
+    "text": "[List issues here]"
+   },
+   {
+    "num": "16.7",
+    "text": "[Enter Name Here]"
+   }
+  ],
+  "crossrefs": [
+   {
+    "num": "6.4",
+    "note": "Points to “Section 9 Shop Tools & Equipment”; that is section 10."
+   },
+   {
+    "num": "13.12",
+    "note": "Points to Task 2.1 for the specialized-equipment scope of work; 2.1 is the lease task (the scope of work is task 2)."
+   }
+  ],
+  "equipment": [
+   "“Tire rack”: part number was turned into a date (2024-03-11)",
+   "Part number 64MY59 is used for 2 different items: Eye was station sign, saftey shower sign"
+  ]
+ },
+ "counts": {
+  "tab3": 144,
+  "tab3a": 144,
+  "moved": 17,
+  "owners": 0,
+  "na": 3
+ }
+}

@@ -9,6 +9,8 @@ DSP outreach, DSP leads and routing workflows are out of scope for this repo.
 
 The repo also holds the **SVT Operations Hub**, an internal page for assessing fleet maintenance processes, collecting team feedback, recommending improvements and keeping an operations roadmap. See [`OPERATIONS_HUB.md`](OPERATIONS_HUB.md). It is never published to `docs/`.
 
+The **Captive Customer Transition** dashboard (`src/transition.html`, live at https://claude.ai/artifact/8THT5TrHUKifiYmJ5rqDad) turns the team's site-takeover workbook into a readiness board with a suggested timeline, equipment CapEx view and recommendations. Owners, dates, status and notes are kept in the dashboard's database. When the workbook's task list changes, run `python3 tools/transition_extract.py "<workbook>.xlsx"`, then `python3 tools/build_pages.py`, and republish. Internal only.
+
 ## The three dashboards
 
 | Dashboard | Who it's for | Live page | Source code | Snapshot |
@@ -95,7 +97,9 @@ amazon/    Built: ONT Pilot · Amazon View
 data/      JSON snapshots of each dashboard's database
 status/    Readable Markdown snapshots generated from data/
 ops/       Built: SVT Operations Hub (internal)
+transition/ Built: Captive Customer Transition dashboard (internal)
 tools/     build_pages.py (src + shared -> built pages), snapshot.py (data/ and status/), build_public.py (docs/),
-           serve_ops.py + ops_e2e.js (Operations Hub local server and end-to-end check)
+           serve_ops.py + ops_e2e.js (Operations Hub local server and end-to-end check),
+           transition_extract.py (transition workbook -> shared/transition-plan.json)
 docs/      Public read-only GitHub Pages site
 ```

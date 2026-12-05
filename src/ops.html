@@ -91,6 +91,7 @@ a.lnk:hover,.lnk:hover{text-decoration:underline}
 <div id="drawer-root"></div><div id="toast-root" role="status" aria-live="polite"></div>
 <datalist id="people"></datalist><datalist id="metric-list"></datalist>
 <script>/*@LIVE_JS*/</script>
+<script>/*@STORE_JS*/</script>
 <script>
 {
 /* ---------- Review templates (editable per process; SVT's actual workflow stays blank until the team fills it in) ---------- */
@@ -142,60 +143,10 @@ let ready=false,canWrite=true,me={id:"",name:""},store=null,view="assessment",pr
 const F={inbox:{status:"open",type:"",proc:"",site:"",q:""},findings:{proc:"",q:""}};
 const byId=(c,id)=>S[c].find(x=>x.id===id);
 
-/* ---------- storage adapters: claude.ai artifact db (shared, live) · local server (tools/serve_ops.py) · this browser only ---------- */
-function memStore(load,write,poll){
-  let D={};const subs={};
-  const list=c=>Object.entries(D[c]||{}).map(([id,v])=>({id,...v}));
-  const emit=c=>(subs[c]||[]).forEach(f=>f(list(c)));
-  const S0={async start(){D=(await load())||{};if(poll)setInterval(async()=>{try{const n=await load();if(n&&JSON.stringify(n)!==JSON.stringify(D)){D=n;COLLS.forEach(emit)}SVTLive.seen({metadata:{fromCache:false}})}catch(_){SVTLive.failed()}},poll)},
-    sub(c,f){(subs[c]=subs[c]||[]).push(f);setTimeout(()=>{SVTLive.seen({metadata:{fromCache:false}});f(list(c))},0)},
-    async get(c,id){return D[c]&&D[c][id]?JSON.parse(JSON.stringify(D[c][id])):null},
-    async op(op,c,id,data){const r=await SVTLive.saving(write(op,c,id,data,D));if(r)D=r;else{D[c]=D[c]||{};if(op==="set")D[c][id]=data;else if(op==="update")D[c][id]={...(D[c][id]||{}),...data};else delete D[c][id]}emit(c)},
-    reload(n){D=n;COLLS.forEach(emit)}};
-  return S0;
-}
-async function makeStore(){
-  if(window.claude&&window.claude.use){
-    const user=await window.claude.use("user").catch(()=>null),db=await window.claude.use("db").catch(()=>null);
-    if(!db)return null;
-    try{const w=user?await user.can("data.write"):null;canWrite=w!==false}catch(_){}
-    try{me.id=(user&&await user.id())||"";const m=user&&user.me?await user.me():null;me.name=(m&&m.name)||""}catch(_){}
-    $("#mode-note").textContent="Shared with everyone this page is shared with.";
-    return {mode:"claude",
-      sub(c,f){db.collection(c).onSnapshot(s=>{SVTLive.seen(s);f(s.docs.map(d=>({id:d.id,...d.data()})))},e=>{console.warn(c,e&&e.code);SVTLive.failed();f(null)})},
-      async get(c,id){const s=await db.doc(c+"/"+id).get();return s.exists?s.data():null},
-      async op(op,c,id,data){const d=db.doc(c+"/"+id);await SVTLive.saving(op==="set"?d.set(data):op==="update"?d.update(data):d.delete())}};
-  }
-  try{const r=await fetch("api/db",{cache:"no-store"});if(r.ok&&/json/.test(r.headers.get("content-type")||"")){
-    $("#mode-note").textContent="Local server: shared by everyone using this server.";
-    const s=memStore(async()=>(await fetch("api/db",{cache:"no-store"})).json(),async(op,coll,id,data)=>{const x=await fetch("api/db",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({op,coll,id,data})});if(!x.ok)throw new Error("save failed "+x.status);return x.json()},4000);
-    s.mode="server";return s}}catch(_){}
-  const K="svt-ops-db";
-  $("#mode-note").textContent="Saved in this browser only. Use the shared link or local server for team use.";
-  const s=memStore(async()=>{try{return JSON.parse(localStorage.getItem(K)||"{}")}catch(_){return {}}},async(op,c,id,data,D)=>{const n=JSON.parse(JSON.stringify(D));n[c]=n[c]||{};if(op==="set")n[c][id]=data;else if(op==="update")n[c][id]={...(n[c][id]||{}),...data};else delete n[c][id];try{localStorage.setItem(K,JSON.stringify(n))}catch(_){toast("This browser blocked saving.")}return n});
-  addEventListener("storage",e=>{if(e.key===K)try{s.reload(JSON.parse(e.newValue||"{}"))}catch(_){}});
-  s.mode="local";return s;
-}
-function localIdentity(){let o={};try{o=JSON.parse(localStorage.getItem("svt-ops-me")||"{}")}catch(_){}if(!o.id){o.id="u"+newId();try{localStorage.setItem("svt-ops-me",JSON.stringify(o))}catch(_){}}if(!me.id)me.id=o.id;if(!me.name)me.name=o.name||""}
-function rememberName(n){if(!n||store.mode==="claude")return;me.name=n;try{localStorage.setItem("svt-ops-me",JSON.stringify({id:me.id,name:n}))}catch(_){}}
-
-/* Field-level save: writes only changed fields; refuses if someone else changed the same field since it was opened. */
-async function save(c,id,before,after){
-  if(!canWrite){toast("You have view-only access. Ask the owner for Contributor access.");return false}
-  const now=nowIso(),patch={};
-  Object.keys(after).forEach(k=>{if(k!=="id"&&JSON.stringify(after[k]??"")!==JSON.stringify((before||{})[k]??""))patch[k]=after[k]});
-  if(before&&!Object.keys(patch).length)return true;
-  patch.updatedAt=now;patch.updatedBy=me.name||"";
-  const cur=await store.get(c,id);
-  if(cur&&before){const clash=Object.keys(patch).filter(k=>k!=="updatedAt"&&k!=="updatedBy"&&JSON.stringify(cur[k]??"")!==JSON.stringify(before[k]??""));
-    if(clash.length){toast(`${cur.updatedBy||"Someone"} changed ${clash.join(", ")} while you were editing. Reopen the record to see their change; your text is still in the form.`);return false}}
-  try{
-    if(cur)await store.op("update",c,id,patch);
-    else{const d={...after,...patch,createdAt:now,createdBy:me.name||""};delete d.id;Object.keys(d).forEach(k=>d[k]===undefined&&delete d[k]);await store.op("set",c,id,d)}
-  }catch(e){console.warn(e);toast("Couldn't save. Check your connection and try again.");return false}
-  return true;
-}
-const hist=(text)=>({at:nowIso(),by:me.name||"",text});
+/* ---------- storage: shared/store.js (claude.ai artifact db · local server · this browser) ---------- */
+let ctx=null;
+async function makeStore(){ctx=await SVTStore.init({colls:COLLS,lsKey:"svt-ops-db",idKey:"svt-ops-me",server:true,note:t=>$("#mode-note").textContent=t,toast});if(!ctx)return null;canWrite=ctx.canWrite;me=ctx.me;return ctx.store}
+const save=(c,id,b,a)=>ctx.save(c,id,b,a),hist=t=>ctx.hist(t),rememberName=n=>ctx.rememberName(n);
 
 /* ---------- relationships ---------- */
 function procs(){const docs=Object.fromEntries(S.processes.map(p=>[p.id,p]));
@@ -597,8 +548,7 @@ addEventListener("hashchange",route);
 (async()=>{
   try{store=await makeStore()}catch(e){console.warn(e)}
   if(!store){$("#view").innerHTML='<div class="alert"><b>Shared data isn\'t available here</b><p>Sign in to claude.ai with an account this page is shared with.</p></div>';$("#sync").textContent="Not connected";return}
-  localIdentity();if(store.start)await store.start();
-  const pend=new Set(COLLS),timer=setTimeout(()=>{if(!ready){ready=true;render();toast("Still loading some records. They'll appear when they arrive.")}},10000);
+    const pend=new Set(COLLS),timer=setTimeout(()=>{if(!ready){ready=true;render();toast("Still loading some records. They'll appear when they arrive.")}},10000);
   COLLS.forEach(c=>store.sub(c,rows=>{if(rows)S[c]=rows;pend.delete(c);if(!pend.size&&!ready){ready=true;clearTimeout(timer);route();if(pendingOpen){const p=pendingOpen;pendingOpen=null;open(p)}return}if(ready)render()}));
 })();
 route();

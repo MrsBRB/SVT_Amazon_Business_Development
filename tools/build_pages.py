@@ -8,6 +8,8 @@ Markers replaced in each src/*.html:
   /*@REPORT_CSS*/  shared/report.css     (one-page progress report)
   /*@REPORT_JS*/   shared/report.js      (timeline, insights, PDF download)
   /*@LIVE_JS*/     shared/live.js        (live sync indicator, conflict-safe saves)
+  /*@STORE_JS*/    shared/store.js       (record store for the ops pages: artifact db / local server / browser)
+  /*@TRANSITION*/null shared/transition-plan.json (captive-customer transition plan, from tools/transition_extract.py)
   /*@DEMAND*/null  shared/work-demand.json (Amazon-provided ONT42/ONT43 WR mix)
   /*@INVENTORY*/null shared/asset-inventory.json (Amazon ATS tractor inventory, ONT42/ONT43)
   /*@SITECONTACTS_JS*/ shared/sitecontacts.js (Amazon on-site and program contacts by site)
@@ -22,12 +24,15 @@ SH = ROOT / "shared"
 OUT = {"amazon.html": "amazon/ont-pilot-amazon-status.html",
        "pilot.html": "pilot/ont42-pilot-launch.html",
        "hub.html": "hub/exhibit-a-priority-hub.html",
-       "ops.html": "ops/svt-operations-hub.html"}
+       "ops.html": "ops/svt-operations-hub.html",
+       "transition.html": "transition/captive-customer-transition.html"}
 parts = {
     "/*@SHELL_CSS*/": (SH / "shell.css").read_text(),
     "/*@REPORT_CSS*/": (SH / "report.css").read_text(),
     "/*@REPORT_JS*/": (SH / "report.js").read_text(),
     "/*@LIVE_JS*/": (SH / "live.js").read_text(),
+    "/*@STORE_JS*/": (SH / "store.js").read_text(),
+    "/*@TRANSITION*/null": json.dumps(json.loads((SH / "transition-plan.json").read_text()), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
     "/*@SITEPROG_JS*/": (SH / "siteprog.js").read_text(),
     "/*@SITECONTACTS_JS*/": (SH / "sitecontacts.js").read_text(),
     "/*@LAUNCHPATH_JS*/": (SH / "launchpath.js").read_text(),

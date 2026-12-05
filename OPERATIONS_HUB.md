@@ -12,7 +12,7 @@ Daily dispatch, repair queues and work order management stay in the shop systems
 | | |
 |---|---|
 | Live page (claude.ai, Brooke owns it) | https://claude.ai/artifact/2osZFKXgAVuXmAFb1ZVzVN |
-| Source | `src/ops.html` (uses `shared/shell.css`, `shared/live.js`, `shared/svt-logo.png`) |
+| Source | `src/ops.html` (uses `shared/shell.css`, `shared/live.js`, `shared/store.js`, `shared/svt-logo.png`) |
 | Built page | `ops/svt-operations-hub.html` (`python3 tools/build_pages.py`) |
 | Local server | `tools/serve_ops.py` |
 | End-to-end check | `tools/ops_e2e.js` |
