@@ -1,5 +1,6 @@
-# SVT Site Transitions dashboard. Deploy from this folder: npx wrangler deploy (see README.md)
-name = "svt-site-transitions"
+# Captive Transition Hub. Deploy from this folder: npx wrangler deploy (see README.md)
+name = "captive-transition-hub"
+account_id = "7ff080cd58df319f06fbcacae07fc716"
 main = "worker.js"
 compatibility_date = "2026-11-01"
 workers_dev = true
@@ -18,7 +19,7 @@ class_name = "Store"
 tag = "v1"
 new_sqlite_classes = ["Store"]
 
-# Set after the Access application exists (README step 3):
+# Cloudflare Access (Zero Trust) team domain and the application's Audience tag:
 [vars]
-ACCESS_TEAM = ""   # e.g. svtfleet.cloudflareaccess.com
-ACCESS_AUD = ""    # the Access application's Audience (AUD) tag
+ACCESS_TEAM = "old-heart-fae6.cloudflareaccess.com"
+ACCESS_AUD = "b67b9046d2bcf16fcc577bcea822a23977a64bf499c7a8bc4a6bba876a715783"  # Access app "Captive Transition Hub"

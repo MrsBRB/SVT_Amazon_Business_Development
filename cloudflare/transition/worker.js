@@ -1,4 +1,4 @@
-/* SVT Site Transitions dashboard on Cloudflare.
+/* Captive Transition Hub (SVT site-takeover dashboard) on Cloudflare.
    Serves the built page and a shared store at /api/db (the same API as tools/serve_ops.py), kept in one
    Durable Object so every save is applied in order. Cloudflare Access sits in front and emails a one-time
    code to approved addresses. This Worker also checks the Access token itself, so nothing is served if

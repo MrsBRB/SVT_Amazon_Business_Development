@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Captive Customer Transition</title>
+<title>Captive Transition Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap">
 <style>
@@ -83,7 +83,7 @@
 <div class="shell">
 <aside>
   <div class="brand"><img src="data:image/png;base64,__LOGO__" alt="SVT Fleet Solutions"></div>
-  <div class="project"><span class="eyebrow">Internal · SVT team</span><h3>Site Transitions</h3><span class="pill">MASTER CHECKLIST</span></div>
+  <div class="project"><span class="eyebrow">Internal · SVT team</span><h3>Captive Transition Hub</h3><span class="pill">MASTER CHECKLIST</span></div>
   <div class="sitepick" hidden><label for="sitesel">Location</label><select id="sitesel"></select></div>
   <nav id="nav" aria-label="Transition dashboard views"></nav>
   <div class="sidebottom"><p id="sync">Connecting…</p><p id="mode-note"></p><small id="srcnote"></small></div>
@@ -186,7 +186,7 @@ function render(){nav();if(!ready)return;build();$("#owners").innerHTML=ownerLis
   $("#groups").innerHTML=[...new Set(sites().map(s=>s.group).filter(Boolean))].map(g=>`<option value="${esc(g)}">`).join("");
   const S1=site(),banner=S1.closedAt&&!SITEWIDE.includes(view)?`<div class="alert"><b>${esc(sname(S1))} was closed out on ${fmt(S1.closedAt)}.</b><p>It keeps the checklist as it was at close-out, so later changes to the master checklist don't affect it. Owners, dates and status can still be updated. Reopen it in Site details if needed.</p></div>`:"";
   const y=scrollY;$("#view").innerHTML=banner+({report:vReport,locations:vLocations,details:vDetails,checks:vChecks,overview:vOverview,plan:vPlan,timeline:vTimeline,team:vTeam,equipment:vEquip,feedback:vFeedback}[view]||vOverview)();scrollTo(0,y);
-  $("#crumb").textContent="/ Site transitions / "+(["locations","feedback"].includes(view)?"":sname(site())+" / ")+(VIEWS.find(v=>v[0]===view)||VIEWS[0])[1];bind()}
+  $("#crumb").textContent="/ Captive Transition Hub / "+(["locations","feedback"].includes(view)?"":sname(site())+" / ")+(VIEWS.find(v=>v[0]===view)||VIEWS[0])[1];bind()}
 
 /* ---------- Overview ---------- */
 function activity(sid){const L=[],num=new Map(TPL.map(t=>[t.key,t])),multi=sites().length>1;
@@ -289,7 +289,7 @@ function repCfg(sid){const s=siteById(sid),gl=s.goLive,L=tasksFor(sid).filter(t=
       {label:"Owners assigned",v:`${own}/${openI.length}`,sub:"open tasks"},{label:"Waiting on customer",v:wait,sub:"open items"},{label:"Blocked / past due",v:block+late,sub:`${block} blocked · ${late} past due`,tone:"red"}],
     summary:`${sname(s)} is ${pct}% complete (${done} of ${items.length} tasks)${gl?(days>=0?` with ${days} days to go-live on ${fmt(gl)}`:`, live since ${fmt(gl)}`):", with no go-live date set yet"}. ${own} of ${openI.length} open tasks have an owner and ${dated} have a target date. ${wait} waiting on the customer, ${block} blocked, ${late} past due.`,
     progress:RPA.map(([label,cs])=>({label,match:i=>{const c=(L.find(t=>t.key===i.id)||{}).cat;return cs?cs.includes(c):!RPA.some(a=>a[1]&&a[1].includes(c))}})),
-    confidential:"Internal to SVT",footNote:"Generated from the Site Transitions dashboard",source:"Master checklist from the team's transition workbook"}}
+    confidential:"Internal to SVT",footNote:"Generated from the Captive Transition Hub",source:"Master checklist from the team's transition workbook"}}
 const rpFile=sid=>`SVT-Transition-${sname(siteById(sid)).replace(/[^A-Za-z0-9]+/g,"-")}-${today()}.pdf`;
 function vReport(){const s=site(),A=activeSites();
   return title("Progress report","One page per transition",`Built from the live data whenever it's opened, so it can be pulled at any time. Pick a location, then download the PDF or print it. Each report shows the timeline, progress by category, risks and the next actions.`,

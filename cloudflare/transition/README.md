@@ -1,4 +1,6 @@
-# SVT Site Transitions on Cloudflare
+# Captive Transition Hub on Cloudflare
+
+Live at https://captive-transition-hub.brooke-benkert.workers.dev (Cloudflare Access app "Captive Transition Hub", emailed one-time code).
 
 A no-account copy of the transition dashboard for the SVT team. People sign in with a one-time code that
 Cloudflare Access emails to approved addresses. There is no account and no password. Everyone edits one shared copy.
