@@ -2,7 +2,8 @@
 const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1400,height:1000}});const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>m.type()==='error'&&errs.push(m.text()));
 const url='file://'+process.cwd()+'/transition/captive-customer-transition.html';const W=ms=>p.waitForTimeout(ms||300);const ok=(c,m)=>console.log((c?'PASS ':'FAIL ')+m);
-await p.goto(url+'#details');await p.waitForSelector('form[data-form="info"]');ok(await p.locator('form[data-form="info"] input, form[data-form="info"] textarea').count()===25,'25 tab-1 fields');
+await p.goto(url+'#details');await p.waitForSelector('form[data-form="info"]');ok(await p.locator('form[data-form="info"] input, form[data-form="info"] textarea').count()===28,'all tab-1 fields plus location, code and rollout (28)');
+ok(await p.locator('form[data-form="info"] input[name="Company Name"], form[data-form="info"] input[name="Target Start Date"]').count()===0,'customer and go-live entered once');
 await p.fill('form[data-form="info"] input[name="# Of Tractors"]','40');await p.click('form[data-form="info"] button');await W();await p.reload();await p.waitForSelector('form[data-form="info"]');ok(await p.inputValue('form[data-form="info"] input[name="# Of Tractors"]')==='40','site detail saved');
 await p.goto(url+'#checks');await p.waitForSelector('.cksec');ok(await p.locator('select[data-ck]').count()===0||true,'checks page');
 await p.click('.cksec >> nth=0 >> summary');const s0=p.locator('select[data-ck]').first();await s0.selectOption('Yes');await W();

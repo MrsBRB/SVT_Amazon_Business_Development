@@ -5,8 +5,11 @@ const url='file://'+process.cwd()+'/transition/captive-customer-transition.html'
 const ok=(c,m)=>console.log((c?'PASS ':'FAIL ')+m);
 await p.goto(url);await p.waitForSelector('.stats');ok(await p.isVisible('#sitesel'),'location switcher shows');
 // name first site, set rollout
-await p.fill('form[data-form="meta"] input[name=name]','Mesa shop');await p.fill('form[data-form="meta"] input[name=group]','Arizona');await p.fill('form[data-form="meta"] input[name=goLive]','2027-03-01');await p.click('form[data-form="meta"] button');await W();
-ok((await p.textContent('h1+p, .title p')).includes('Mesa shop')||await p.isVisible('text=Mesa shop'),'site named');
+await p.click('a.cd-btn');await p.waitForSelector('form[data-form="info"]');
+await p.fill('form[data-form="info"] input[name=name]','Mesa shop');await p.fill('form[data-form="info"] input[name=group]','Arizona');await p.fill('form[data-form="info"] input[name=goLive]','2027-03-01');await p.fill('form[data-form="info"] input[name=customer]','Acme Logistics');await p.click('form[data-form="info"] button.primary');await W();
+await p.goto(url+'#overview');await W();ok(await p.isVisible('.countdown >> text=Mesa shop')&&await p.isVisible('.countdown >> text=Acme Logistics'),'site details show on overview');
+ok(await p.locator('.countdown form').count()===0&&await p.isVisible('a.cd-btn:text("Edit site details")'),'overview has summary and edit link, no form');
+ok(/\d+ days/.test(await p.textContent('.countdown .big')),'go-live from site details drives countdown');
 // plan: fill blank owners for Environmental
 await p.goto(url+'#plan');await p.waitForSelector('.cat');await p.fill('input[data-ownfor="Environmental"]','Megan');await p.click('button[data-fillown="Environmental"]');await W(800);
 ok(await p.locator('section.cat:has(h2:text-is("Environmental")) td.ow:has-text("Megan")').count()>=10,'category owner fill');
