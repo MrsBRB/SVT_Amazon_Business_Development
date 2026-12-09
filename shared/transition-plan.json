@@ -1,6 +1,6 @@
 {
  "source": "Transition_Plan_for_Captive_Customer_-_In_Process_11.20.26.xlsx",
- "extracted": "2026-12-05",
+ "extracted": "2026-12-09",
  "title": "Transition Plan for Captive Customer (in process)",
  "asOf": "2026-11-20",
  "categories": [
@@ -29,7 +29,9 @@
    "origCat": "Contract & Agreements",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t1_2",
@@ -39,7 +41,9 @@
    "origCat": "Contract & Agreements",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t1_3",
@@ -49,7 +53,9 @@
    "origCat": "Contract & Agreements",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t1_4",
@@ -59,7 +65,9 @@
    "origCat": "Contract & Agreements",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t1_5",
@@ -69,7 +77,9 @@
    "origCat": "Contract & Agreements",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t1_6",
@@ -79,7 +89,9 @@
    "origCat": "Contract & Agreements",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t1_7",
@@ -89,7 +101,9 @@
    "origCat": "Contract & Agreements",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t2",
@@ -99,7 +113,9 @@
    "origCat": "Contract & Agreements",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t2_1",
@@ -109,7 +125,9 @@
    "origCat": "Contract & Agreements",
    "moved": false,
    "na": true,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t2_2",
@@ -119,7 +137,9 @@
    "origCat": "Contract & Agreements",
    "moved": false,
    "na": true,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t2_3",
@@ -129,7 +149,9 @@
    "origCat": "Contract & Agreements",
    "moved": false,
    "na": true,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t3_1",
@@ -139,7 +161,9 @@
    "origCat": "Pre Start Up",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t3_2",
@@ -149,7 +173,9 @@
    "origCat": "Pre Start Up",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t3_3",
@@ -159,7 +185,9 @@
    "origCat": "Pre Start Up",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t3_4",
@@ -169,7 +197,9 @@
    "origCat": "Pre Start Up",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t3_5",
@@ -179,7 +209,9 @@
    "origCat": "Pre Start Up",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t3_6",
@@ -189,7 +221,9 @@
    "origCat": "Pre Start Up",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t3_7",
@@ -199,7 +233,9 @@
    "origCat": "Pre Start Up",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t3_8",
@@ -209,7 +245,9 @@
    "origCat": "Pre Start Up",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t4_6",
@@ -219,7 +257,9 @@
    "origCat": "Account Setup",
    "moved": true,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t3_9",
@@ -229,7 +269,9 @@
    "origCat": "Pre Start Up",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t4_1",
@@ -239,7 +281,15 @@
    "origCat": "Account Setup",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [
+    {
+     "kind": "web",
+     "url": "https://decisiv.formstack.com/forms/decisiv_srm_registration",
+     "label": "decisiv.formstack.com"
+    }
+   ],
+   "wbNote": "Resale Number:"
   },
   {
    "key": "t4_2",
@@ -249,7 +299,9 @@
    "origCat": "Account Setup",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t4_3",
@@ -259,7 +311,9 @@
    "origCat": "Account Setup",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t4_4",
@@ -269,7 +323,9 @@
    "origCat": "Account Setup",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t5_1",
@@ -279,7 +335,9 @@
    "origCat": "Financial",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t10_8",
@@ -289,7 +347,9 @@
    "origCat": "Shop Tools & Equipment",
    "moved": true,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t5_2",
@@ -299,7 +359,9 @@
    "origCat": "Financial",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t5_3",
@@ -309,7 +371,9 @@
    "origCat": "Financial",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t5_4",
@@ -319,7 +383,9 @@
    "origCat": "Financial",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t5_5",
@@ -329,7 +395,9 @@
    "origCat": "Financial",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t5_6",
@@ -339,7 +407,9 @@
    "origCat": "Financial",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t5_7",
@@ -349,7 +419,9 @@
    "origCat": "Financial",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t6_1",
@@ -359,7 +431,9 @@
    "origCat": "Environmental",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t6_2",
@@ -369,7 +443,9 @@
    "origCat": "Environmental",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t6_3",
@@ -379,7 +455,9 @@
    "origCat": "Environmental",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t1_9",
@@ -389,7 +467,9 @@
    "origCat": "Contract & Agreements",
    "moved": true,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t6_4",
@@ -399,7 +479,9 @@
    "origCat": "Environmental",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t6_5",
@@ -409,7 +491,9 @@
    "origCat": "Environmental",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t6_6",
@@ -419,7 +503,9 @@
    "origCat": "Environmental",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t6_7",
@@ -429,7 +515,9 @@
    "origCat": "Environmental",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t6_8",
@@ -439,7 +527,9 @@
    "origCat": "Environmental",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t6_9",
@@ -449,7 +539,9 @@
    "origCat": "Environmental",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t6_10",
@@ -459,7 +551,9 @@
    "origCat": "Environmental",
    "moved": false,
    "na": false,
-   "fix": "shows as 6.1; Excel stored 6.10 as a number"
+   "fix": "shows as 6.1; Excel stored 6.10 as a number",
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t6_11",
@@ -469,7 +563,15 @@
    "origCat": "Environmental",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [
+    {
+     "kind": "intranet",
+     "url": "http://infocenter/Forms/Forms%20by%20Category/All%20Forms/ES%207doc.aspx",
+     "label": "infocenter"
+    }
+   ],
+   "wbNote": ""
   },
   {
    "key": "t6_12",
@@ -479,7 +581,15 @@
    "origCat": "Environmental",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [
+    {
+     "kind": "intranet",
+     "url": "http://infocenter/en/HomeUserMenu/Inventory%20Planning%20Purchasing%20and%20Parts/RPD%20Ryder%20Purchasing%20Directories/0027t.aspx",
+     "label": "infocenter"
+    }
+   ],
+   "wbNote": ""
   },
   {
    "key": "t6_13",
@@ -489,7 +599,9 @@
    "origCat": "Environmental",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t7_1",
@@ -499,7 +611,9 @@
    "origCat": "Information Technology & Telecom",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t7_2",
@@ -509,7 +623,9 @@
    "origCat": "Information Technology & Telecom",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t7_5",
@@ -519,7 +635,9 @@
    "origCat": "Information Technology & Telecom",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t7_6",
@@ -529,7 +647,9 @@
    "origCat": "Information Technology & Telecom",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t8_1",
@@ -539,7 +659,9 @@
    "origCat": "Maintenance Parameters",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t8_2",
@@ -549,7 +671,9 @@
    "origCat": "Maintenance Parameters",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t8_4",
@@ -559,7 +683,9 @@
    "origCat": "Maintenance Parameters",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t8_7",
@@ -569,7 +695,9 @@
    "origCat": "Maintenance Parameters",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t8_8",
@@ -579,7 +707,9 @@
    "origCat": "Maintenance Parameters",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t1_8",
@@ -589,7 +719,9 @@
    "origCat": "Contract & Agreements",
    "moved": true,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t11_1",
@@ -599,7 +731,9 @@
    "origCat": "Truck Equipment - RPM Only",
    "moved": true,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t16_11",
@@ -609,7 +743,9 @@
    "origCat": "Final Preparation",
    "moved": true,
    "na": false,
-   "fix": "16.111 looks like a typo for 16.11"
+   "fix": "16.111 looks like a typo for 16.11",
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t8_10",
@@ -619,7 +755,9 @@
    "origCat": "Maintenance Parameters",
    "moved": false,
    "na": false,
-   "fix": "shows as 8.1; Excel stored 8.10 as a number"
+   "fix": "shows as 8.1; Excel stored 8.10 as a number",
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t8_11",
@@ -629,7 +767,9 @@
    "origCat": "Maintenance Parameters",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t9_1",
@@ -639,7 +779,9 @@
    "origCat": "Personnel",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t9_2",
@@ -649,7 +791,9 @@
    "origCat": "Personnel",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t9_3",
@@ -659,7 +803,9 @@
    "origCat": "Personnel",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t9_4",
@@ -669,7 +815,9 @@
    "origCat": "Personnel",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t9_5",
@@ -679,7 +827,9 @@
    "origCat": "Personnel",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t9_6",
@@ -689,7 +839,9 @@
    "origCat": "Personnel",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t9_7",
@@ -699,7 +851,9 @@
    "origCat": "Personnel",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t9_8",
@@ -709,7 +863,9 @@
    "origCat": "Personnel",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t9_9",
@@ -719,7 +875,9 @@
    "origCat": "Personnel",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t9_10",
@@ -729,7 +887,9 @@
    "origCat": "Personnel",
    "moved": false,
    "na": false,
-   "fix": "shows as 9.1; Excel stored 9.10 as a number"
+   "fix": "shows as 9.1; Excel stored 9.10 as a number",
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t9_11",
@@ -739,7 +899,9 @@
    "origCat": "Personnel",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t9_12",
@@ -749,7 +911,9 @@
    "origCat": "Personnel",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t8_3",
@@ -759,7 +923,9 @@
    "origCat": "Maintenance Parameters",
    "moved": true,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t10_1",
@@ -769,7 +935,9 @@
    "origCat": "Shop Tools & Equipment",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t10_2",
@@ -779,7 +947,9 @@
    "origCat": "Shop Tools & Equipment",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t16_1",
@@ -789,7 +959,9 @@
    "origCat": "Final Preparation",
    "moved": true,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t10_3",
@@ -799,7 +971,9 @@
    "origCat": "Shop Tools & Equipment",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t10_4",
@@ -809,7 +983,9 @@
    "origCat": "Shop Tools & Equipment",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t10_5",
@@ -819,7 +995,9 @@
    "origCat": "Shop Tools & Equipment",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t10_6",
@@ -829,7 +1007,9 @@
    "origCat": "Shop Tools & Equipment",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t10_9",
@@ -839,7 +1019,9 @@
    "origCat": "Shop Tools & Equipment",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t13_9",
@@ -849,7 +1031,9 @@
    "origCat": "Safety & Security",
    "moved": true,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t10_10",
@@ -859,7 +1043,9 @@
    "origCat": "Shop Tools & Equipment",
    "moved": false,
    "na": false,
-   "fix": "shows as 10.1; Excel stored 10.10 as a number"
+   "fix": "shows as 10.1; Excel stored 10.10 as a number",
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t10_11",
@@ -869,7 +1055,9 @@
    "origCat": "Shop Tools & Equipment",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t11_2",
@@ -879,7 +1067,9 @@
    "origCat": "Truck Equipment - RPM Only",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t11_3",
@@ -889,7 +1079,15 @@
    "origCat": "Truck Equipment - RPM Only",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [
+    {
+     "kind": "intranet",
+     "url": "http://infocenter/HomeUserMenu/Standard%20Repair%20Practices/04205fahtm.aspx",
+     "label": "infocenter"
+    }
+   ],
+   "wbNote": ""
   },
   {
    "key": "t11_5",
@@ -899,7 +1097,9 @@
    "origCat": "Truck Equipment - RPM Only",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t11_6",
@@ -909,7 +1109,9 @@
    "origCat": "Truck Equipment - RPM Only",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t11_8",
@@ -919,7 +1121,9 @@
    "origCat": "Truck Equipment - RPM Only",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t11_9",
@@ -929,7 +1133,9 @@
    "origCat": "Truck Equipment - RPM Only",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t11_10",
@@ -939,7 +1145,9 @@
    "origCat": "Truck Equipment - RPM Only",
    "moved": false,
    "na": false,
-   "fix": "shows as 11.1; Excel stored 11.10 as a number"
+   "fix": "shows as 11.1; Excel stored 11.10 as a number",
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t11_11",
@@ -949,7 +1157,9 @@
    "origCat": "Truck Equipment - RPM Only",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t12_1",
@@ -959,7 +1169,9 @@
    "origCat": "Fleet Buy Out",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t10_7",
@@ -969,7 +1181,9 @@
    "origCat": "Shop Tools & Equipment",
    "moved": true,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t12_2",
@@ -979,7 +1193,9 @@
    "origCat": "Fleet Buy Out",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t12_3",
@@ -989,7 +1205,9 @@
    "origCat": "Fleet Buy Out",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t12_4",
@@ -999,7 +1217,9 @@
    "origCat": "Fleet Buy Out",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t2_4",
@@ -1009,7 +1229,9 @@
    "origCat": "Contract & Agreements",
    "moved": true,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t12_5",
@@ -1019,7 +1241,9 @@
    "origCat": "Fleet Buy Out",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t13_1",
@@ -1029,7 +1253,9 @@
    "origCat": "Safety & Security",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t13_2",
@@ -1039,7 +1265,9 @@
    "origCat": "Safety & Security",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t13_3",
@@ -1049,7 +1277,9 @@
    "origCat": "Safety & Security",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t8_5",
@@ -1059,7 +1289,9 @@
    "origCat": "Maintenance Parameters",
    "moved": true,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t13_4",
@@ -1069,7 +1301,9 @@
    "origCat": "Safety & Security",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t13_5",
@@ -1079,7 +1313,16 @@
    "origCat": "Safety & Security",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [
+    {
+     "kind": "tab",
+     "label": "7 Safety Checklist",
+     "url": "",
+     "note": "In the workbook this link points to “6. Safety Checklist”, which was renamed, so it no longer works."
+    }
+   ],
+   "wbNote": ""
   },
   {
    "key": "t13_6",
@@ -1089,7 +1332,16 @@
    "origCat": "Safety & Security",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [
+    {
+     "kind": "tab",
+     "label": "9. Signage Checklist",
+     "url": "",
+     "note": "In the workbook this link points to “7. Signage Checklist”, which was renamed, so it no longer works."
+    }
+   ],
+   "wbNote": ""
   },
   {
    "key": "t13_7",
@@ -1099,7 +1351,9 @@
    "origCat": "Safety & Security",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t13_8",
@@ -1109,7 +1363,9 @@
    "origCat": "Safety & Security",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t13_10",
@@ -1119,7 +1375,9 @@
    "origCat": "Safety & Security",
    "moved": false,
    "na": false,
-   "fix": "shows as 13.1; Excel stored 13.10 as a number"
+   "fix": "shows as 13.1; Excel stored 13.10 as a number",
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t13_11",
@@ -1129,7 +1387,15 @@
    "origCat": "Safety & Security",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [
+    {
+     "kind": "intranet",
+     "url": "http://infocenter/HomeUserMenu/Safety%20Health%20Security/Health%20Security/0820sfpdf.aspx",
+     "label": "infocenter"
+    }
+   ],
+   "wbNote": ""
   },
   {
    "key": "t13_12",
@@ -1139,7 +1405,9 @@
    "origCat": "Safety & Security",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t13_13",
@@ -1149,7 +1417,9 @@
    "origCat": "Safety & Security",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t13_14",
@@ -1159,7 +1429,9 @@
    "origCat": "Safety & Security",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t14_1",
@@ -1169,7 +1441,9 @@
    "origCat": "Parts, Fluids & Fuel",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t14_2",
@@ -1179,7 +1453,9 @@
    "origCat": "Parts, Fluids & Fuel",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t14_3",
@@ -1189,7 +1465,9 @@
    "origCat": "Parts, Fluids & Fuel",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t14_4",
@@ -1199,7 +1477,9 @@
    "origCat": "Parts, Fluids & Fuel",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t14_5",
@@ -1209,7 +1489,9 @@
    "origCat": "Parts, Fluids & Fuel",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t4_5",
@@ -1219,7 +1501,9 @@
    "origCat": "Account Setup",
    "moved": true,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t14_6",
@@ -1229,7 +1513,9 @@
    "origCat": "Parts, Fluids & Fuel",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t14_7",
@@ -1239,7 +1525,9 @@
    "origCat": "Parts, Fluids & Fuel",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t14_9",
@@ -1249,7 +1537,9 @@
    "origCat": "Parts, Fluids & Fuel",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t15_1",
@@ -1259,7 +1549,9 @@
    "origCat": "Training & Tech Orientation",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t15_2",
@@ -1269,7 +1561,9 @@
    "origCat": "Training & Tech Orientation",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t15_3",
@@ -1279,7 +1573,9 @@
    "origCat": "Training & Tech Orientation",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t8_9",
@@ -1289,7 +1585,9 @@
    "origCat": "Maintenance Parameters",
    "moved": true,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t15_4",
@@ -1299,7 +1597,9 @@
    "origCat": "Training & Tech Orientation",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t14_8",
@@ -1309,7 +1609,9 @@
    "origCat": "Parts, Fluids & Fuel",
    "moved": true,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t15_5",
@@ -1319,7 +1621,9 @@
    "origCat": "Training & Tech Orientation",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t15_6",
@@ -1329,7 +1633,9 @@
    "origCat": "Training & Tech Orientation",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t16_10",
@@ -1339,7 +1645,9 @@
    "origCat": "Final Preparation",
    "moved": true,
    "na": false,
-   "fix": "shows as 16.1; Excel stored 16.10 as a number"
+   "fix": "shows as 16.1; Excel stored 16.10 as a number",
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t16_2",
@@ -1349,7 +1657,9 @@
    "origCat": "Final Preparation",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t16_3",
@@ -1359,7 +1669,9 @@
    "origCat": "Final Preparation",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t16_4",
@@ -1369,7 +1681,9 @@
    "origCat": "Final Preparation",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t8_6",
@@ -1379,7 +1693,9 @@
    "origCat": "Maintenance Parameters",
    "moved": true,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t16_5",
@@ -1389,7 +1705,9 @@
    "origCat": "Final Preparation",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t16_6",
@@ -1399,7 +1717,9 @@
    "origCat": "Final Preparation",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t16_7",
@@ -1409,7 +1729,9 @@
    "origCat": "Final Preparation",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t16_8",
@@ -1419,7 +1741,9 @@
    "origCat": "Final Preparation",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t16_9",
@@ -1429,7 +1753,9 @@
    "origCat": "Final Preparation",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t16_12",
@@ -1439,7 +1765,9 @@
    "origCat": "Final Preparation",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t16_13",
@@ -1449,7 +1777,9 @@
    "origCat": "Final Preparation",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   },
   {
    "key": "t16_14",
@@ -1459,7 +1789,9 @@
    "origCat": "Final Preparation",
    "moved": false,
    "na": false,
-   "fix": null
+   "fix": null,
+   "links": [],
+   "wbNote": ""
   }
  ],
  "owners": [
@@ -2202,8 +2534,8 @@
    "tab": "4. Facility Layout",
    "what": "Current and future floor plan",
    "total": null,
-   "filled": 0,
-   "note": "No layout or aerial view attached."
+   "filled": 2,
+   "note": "Has two pictures: a composite floor plan and a 2017 aerial photo of 2115 N Pleasant View Rd. They look like examples left from the original template, not this site. Worth confirming, then replacing with this site's plan."
   },
   {
    "tab": "5. Fleet List",
@@ -2398,6 +2730,1256 @@
    "Part number 64MY59 is used for 2 different items: Eye was station sign, saftey shower sign"
   ]
  },
+ "checks": [
+  {
+   "tab": "7 Safety Checklist",
+   "title": "Safety equipment",
+   "items": [
+    {
+     "k": "r4",
+     "section": "Emergency Preparedness",
+     "text": "Eyewash Station",
+     "detail": "ASA P8309"
+    },
+    {
+     "k": "r5",
+     "section": "Emergency Preparedness",
+     "text": "Safety Shower",
+     "detail": "ASA P8309"
+    },
+    {
+     "k": "r6",
+     "section": "Emergency Preparedness",
+     "text": "Bloodborne Pathogen Kit",
+     "detail": "ASA FFIR088"
+    },
+    {
+     "k": "r7",
+     "section": "Emergency Preparedness",
+     "text": "First Aid Kit",
+     "detail": "ASA FFIR084"
+    },
+    {
+     "k": "r8",
+     "section": "Emergency Preparedness",
+     "text": "Fire Extinguishers",
+     "detail": "Local Vendor"
+    },
+    {
+     "k": "r9",
+     "section": "Emergency Preparedness",
+     "text": "Spill Kit",
+     "detail": "ASA P255"
+    },
+    {
+     "k": "r10",
+     "section": "Emergency Preparedness",
+     "text": "Emergency Egress Postings - Form 8-15",
+     "detail": ""
+    },
+    {
+     "k": "r11",
+     "section": "Emergency Preparedness",
+     "text": "Emergency Contact Numbers Posting",
+     "detail": ""
+    },
+    {
+     "k": "r12",
+     "section": "Emergency Preparedness",
+     "text": "Working Alone",
+     "detail": ""
+    },
+    {
+     "k": "r13",
+     "section": "Emergency Preparedness",
+     "text": "CPR Training (Two Employees per shift)",
+     "detail": ""
+    },
+    {
+     "k": "r14",
+     "section": "Emergency Preparedness",
+     "text": "3E Stickers",
+     "detail": ""
+    },
+    {
+     "k": "r16",
+     "section": "Safety Policy",
+     "text": "Wheel Chocks (1 set per bay)",
+     "detail": "JKC 30471"
+    },
+    {
+     "k": "r17",
+     "section": "Safety Policy",
+     "text": "Lockout / Tagout Equipment",
+     "detail": "ASA L1021178"
+    },
+    {
+     "k": "r18",
+     "section": "Safety Policy",
+     "text": "Jack Stands",
+     "detail": "Jack Stands"
+    },
+    {
+     "k": "r19",
+     "section": "Safety Policy",
+     "text": "Ladder Storage Hooks",
+     "detail": ""
+    },
+    {
+     "k": "r20",
+     "section": "Safety Policy",
+     "text": "Safety Fuel Cans (Diesel and Gas)",
+     "detail": "Gas - ASA PNSK0010860R Diesel - ASA PNSK10860Y"
+    },
+    {
+     "k": "r21",
+     "section": "Safety Policy",
+     "text": "Tagout tags (Red, Yellow, Green)",
+     "detail": "On order"
+    },
+    {
+     "k": "r22",
+     "section": "Safety Policy",
+     "text": "Smoking Bucket",
+     "detail": "ASA PJUS26800"
+    },
+    {
+     "k": "r23",
+     "section": "Safety Policy",
+     "text": "Oily Rag Bin",
+     "detail": "ASA P9300 (2)"
+    },
+    {
+     "k": "r24",
+     "section": "Safety Policy",
+     "text": "Mirror Mitts (2 Per Bay)",
+     "detail": "DVS MITT1 (8)"
+    },
+    {
+     "k": "r26",
+     "section": "Material Handling",
+     "text": "Air/Hydraulic Jack",
+     "detail": "NOR 71100A"
+    },
+    {
+     "k": "r27",
+     "section": "Material Handling",
+     "text": "Brake Drum Dolly",
+     "detail": "TOL OTC5017A"
+    },
+    {
+     "k": "r28",
+     "section": "Material Handling",
+     "text": "Clutch Jack",
+     "detail": "KIE CC2000"
+    },
+    {
+     "k": "r29",
+     "section": "Material Handling",
+     "text": "Transmission Jack",
+     "detail": ""
+    },
+    {
+     "k": "r30",
+     "section": "Material Handling",
+     "text": "Hub Piloted",
+     "detail": "NOR 72000D"
+    },
+    {
+     "k": "r31",
+     "section": "Material Handling",
+     "text": "Tire Dolly",
+     "detail": "NOR 496008"
+    },
+    {
+     "k": "r32",
+     "section": "Material Handling",
+     "text": "U-Joint Puller",
+     "detail": "AIM Supply TIG10102"
+    },
+    {
+     "k": "r33",
+     "section": "Material Handling",
+     "text": "Cherry Picker?",
+     "detail": "NOR 78600B"
+    },
+    {
+     "k": "r34",
+     "section": "Material Handling",
+     "text": "Drum Dolly",
+     "detail": "NOR 72040A"
+    },
+    {
+     "k": "r35",
+     "section": "Material Handling",
+     "text": "Welding Cart",
+     "detail": ""
+    },
+    {
+     "k": "r36",
+     "section": "Material Handling",
+     "text": "Slings",
+     "detail": "SPS EE1704X28"
+    },
+    {
+     "k": "r37",
+     "section": "Material Handling",
+     "text": "Refer Platform (If Needed)",
+     "detail": "TRC RA10FT"
+    },
+    {
+     "k": "r38",
+     "section": "Material Handling",
+     "text": "Lift Table",
+     "detail": ""
+    },
+    {
+     "k": "r39",
+     "section": "Material Handling",
+     "text": "Pallet Jack",
+     "detail": "TOL INT3900A"
+    },
+    {
+     "k": "r41",
+     "section": "Tire Work",
+     "text": "Golden Bar",
+     "detail": ""
+    },
+    {
+     "k": "r42",
+     "section": "Tire Work",
+     "text": "Tire Lifter",
+     "detail": "KIE K1335"
+    },
+    {
+     "k": "r43",
+     "section": "Tire Work",
+     "text": "Remote inflation system",
+     "detail": ""
+    },
+    {
+     "k": "r44",
+     "section": "Tire Work",
+     "text": "Tire Rack",
+     "detail": ""
+    },
+    {
+     "k": "r45",
+     "section": "Tire Work",
+     "text": "Tire Posters",
+     "detail": "RMA Vendor #- 3274529"
+    },
+    {
+     "k": "r46",
+     "section": "Tire Work",
+     "text": "5 Bar Tire Cage",
+     "detail": "Aim Supply KENT36005"
+    },
+    {
+     "k": "r48",
+     "section": "Housekeeping",
+     "text": "Flammable Materials Cabinet",
+     "detail": "ASA P25862"
+    },
+    {
+     "k": "r49",
+     "section": "Housekeeping",
+     "text": "Mop & Bucket",
+     "detail": ""
+    },
+    {
+     "k": "r50",
+     "section": "Housekeeping",
+     "text": "Secondary Container Labels",
+     "detail": ""
+    },
+    {
+     "k": "r51",
+     "section": "Housekeeping",
+     "text": "Metal Scrap Bin",
+     "detail": ""
+    },
+    {
+     "k": "r52",
+     "section": "Housekeeping",
+     "text": "Sink",
+     "detail": ""
+    },
+    {
+     "k": "r53",
+     "section": "Housekeeping",
+     "text": "Soap GOJO Dispenser",
+     "detail": ""
+    },
+    {
+     "k": "r55",
+     "section": "Batteries",
+     "text": "Battery Charging Station",
+     "detail": ""
+    },
+    {
+     "k": "r56",
+     "section": "Batteries",
+     "text": "Battery Rack",
+     "detail": ""
+    },
+    {
+     "k": "r57",
+     "section": "Batteries",
+     "text": "Battery PPE",
+     "detail": "Apron - ASA CCPP005 Face Shield- ASA EAAL062 Glove-ASA H036 (Size: Lg) Goggles- EUVX039"
+    },
+    {
+     "k": "r59",
+     "section": "Visual",
+     "text": "Safety Board",
+     "detail": "ASA SSB54"
+    },
+    {
+     "k": "r60",
+     "section": "Visual",
+     "text": "Safety Chains (Bay Doors)",
+     "detail": "ASA P2644083"
+    },
+    {
+     "k": "r61",
+     "section": "Visual",
+     "text": "First Bay Chains",
+     "detail": "ASA P42RP and Chains Above"
+    },
+    {
+     "k": "r62",
+     "section": "Visual",
+     "text": "Maintenance Promise Sign",
+     "detail": ""
+    },
+    {
+     "k": "r63",
+     "section": "Visual",
+     "text": "Bay Door Stickers",
+     "detail": "JJK 1CSP (8)"
+    },
+    {
+     "k": "r64",
+     "section": "Visual",
+     "text": "High Voltage Stickers",
+     "detail": "ASA S102D246VS (10)"
+    },
+    {
+     "k": "r66",
+     "section": "PPE",
+     "text": "Stocked Safety Glasses",
+     "detail": "TOL SAS5330"
+    },
+    {
+     "k": "r67",
+     "section": "PPE",
+     "text": "Welding PPE (Apron, Welding Helmet, Welding Gloves)",
+     "detail": "Gloves- ASA H019 Jacket- ASA WR30WCXXL Curtain- ASA W645255Y Helmet - ASA WFIB015"
+    },
+    {
+     "k": "r68",
+     "section": "PPE",
+     "text": "Kevlar Gloves",
+     "detail": "ASA H710KSSN Multiple Sizes"
+    },
+    {
+     "k": "r69",
+     "section": "PPE",
+     "text": "Mechanics Gloves",
+     "detail": "ASA H376 Multiple Sizes"
+    },
+    {
+     "k": "r70",
+     "section": "PPE",
+     "text": "Face Shield",
+     "detail": "ASA EARC011"
+    },
+    {
+     "k": "r72",
+     "section": "Signage",
+     "text": "Yard striped, with appropriate directional arrows, and parking spaces numbered",
+     "detail": ""
+    },
+    {
+     "k": "r73",
+     "section": "Signage",
+     "text": "Speed Limit Signs posted",
+     "detail": "ASA STR56 (2)"
+    },
+    {
+     "k": "r74",
+     "section": "Signage",
+     "text": "OSHA Regulations Require Removal of Keys From Ignition of Vehicles Being Service is posted prominently",
+     "detail": "ASA S1022727A"
+    },
+    {
+     "k": "r75",
+     "section": "Signage",
+     "text": "Safety \"STOP\" sign present at service island entry",
+     "detail": "ASA STR52"
+    },
+    {
+     "k": "r76",
+     "section": "Signage",
+     "text": ":Flammable- No Smoking\" sign posted prominently",
+     "detail": "ASA S102I120R (5)"
+    },
+    {
+     "k": "r77",
+     "section": "Signage",
+     "text": "\"Emergency Shut-Off Switch\" for fuel pumps prominently marked",
+     "detail": "ASA S102FX610R (2)"
+    },
+    {
+     "k": "r78",
+     "section": "Signage",
+     "text": "Pavement marked consistent with traffic flow of yard",
+     "detail": ""
+    },
+    {
+     "k": "r79",
+     "section": "Signage",
+     "text": "Exterior Above Ground tanks for \"used oil\" are marked as \"Used Oil\"",
+     "detail": ""
+    },
+    {
+     "k": "r80",
+     "section": "Signage",
+     "text": "\"Eye Wash station\" clearly identifies location",
+     "detail": "ASA SIS44V"
+    },
+    {
+     "k": "r81",
+     "section": "Signage",
+     "text": "\"Fire Extinguisher\" clearly identifies location(s)",
+     "detail": "ASA S102FX630R"
+    },
+    {
+     "k": "r82",
+     "section": "Signage",
+     "text": "\"Fire Hose\" clearly identifies location",
+     "detail": ""
+    },
+    {
+     "k": "r83",
+     "section": "Signage",
+     "text": "\"First Aid Station\" clearly identifies location",
+     "detail": "ASA S102SF828R"
+    },
+    {
+     "k": "r84",
+     "section": "Signage",
+     "text": "\"Safety Shower\" clearly identifies location",
+     "detail": ""
+    },
+    {
+     "k": "r85",
+     "section": "Signage",
+     "text": "Battery charging area clearly signed with \"Danger: battery charging area, Caution- face shield- with safety glasses or goggles, apron, and rubber gloves required, Danger- no smoking or open flames, Danger- Sulfuric Acid may be present\", outlined in yellow floor paint or black and yellow floor tape.",
+     "detail": "ASA SCU5167"
+    },
+    {
+     "k": "r86",
+     "section": "Signage",
+     "text": "Compressed gas cylinder must read \"use no oil\", and empty cylinders must be clearly marked as \"empty: or \"m-t\"",
+     "detail": ""
+    },
+    {
+     "k": "r87",
+     "section": "Signage",
+     "text": "Hot water parts washer must read- \"Caution- Hot Water\"",
+     "detail": "ASA SHW1014"
+    },
+    {
+     "k": "r88",
+     "section": "Signage",
+     "text": "Confined spaces must be posted as \"Danger- confined space do not enter\"",
+     "detail": "ASA SD217V (5)"
+    },
+    {
+     "k": "r89",
+     "section": "Signage",
+     "text": "Exits must be clearly marked using 6 inch letters, and be adequately illuminated at all times, including during power failures",
+     "detail": "ASA S120EXITMODEL1"
+    },
+    {
+     "k": "r90",
+     "section": "Signage",
+     "text": "All flammable materials must be signed \"Flammable- Keep Fire Away\"",
+     "detail": ""
+    },
+    {
+     "k": "r91",
+     "section": "Signage",
+     "text": "Mezzanine must clearly indicate the rated capacity",
+     "detail": ""
+    },
+    {
+     "k": "r93",
+     "section": "Signage",
+     "text": "Non exit doors, passages, or stairways must read either \"Not an Exit\" or identify what it is (i.e. Storeroom)",
+     "detail": "ASA S102I138R (5)"
+    },
+    {
+     "k": "r94",
+     "section": "Signage",
+     "text": "No Smoking signs must be posted in all shop work areas and flammable material use or storage areas",
+     "detail": "ASA SD260R"
+    },
+    {
+     "k": "r95",
+     "section": "Signage",
+     "text": "\"Safety Glasses Required\" must be posted in all areas where safety glasses are required",
+     "detail": "ASA SN648R (2)"
+    },
+    {
+     "k": "r96",
+     "section": "Signage",
+     "text": "Limited overhead clearance areas must be clearly marked with their clearance limits",
+     "detail": ""
+    },
+    {
+     "k": "r97",
+     "section": "Signage",
+     "text": "Electrical box must be posted as \"High Voltage\"",
+     "detail": "ASA S11017"
+    },
+    {
+     "k": "r98",
+     "section": "Signage",
+     "text": "Unprotected openings should be clearly signed and outlined in yellow paint",
+     "detail": ""
+    },
+    {
+     "k": "r99",
+     "section": "Signage",
+     "text": "Work area entrances must read \"Authorized Employees Only\"",
+     "detail": "ASA SD210R (4)"
+    },
+    {
+     "k": "r100",
+     "section": "Signage",
+     "text": "Air Compressor Permit Posted",
+     "detail": ""
+    },
+    {
+     "k": "r102",
+     "section": "Facility - Other",
+     "text": "Oil Carts - Replace current set-up with wood blocks",
+     "detail": "AIM Supply OT5077"
+    },
+    {
+     "k": "r103",
+     "section": "Facility - Other",
+     "text": "Oil Evacuation pumping system",
+     "detail": ""
+    },
+    {
+     "k": "r104",
+     "section": "Facility - Other",
+     "text": "Oxygen Acetylene Torch cart",
+     "detail": ""
+    },
+    {
+     "k": "r105",
+     "section": "Facility - Other",
+     "text": "Adequate ventilation for proposed work",
+     "detail": ""
+    },
+    {
+     "k": "r106",
+     "section": "Facility - Other",
+     "text": "Faciltiy Electrical Components (Outlets, GFCI in wet areas, Wiring, Etc) Are in place and good condition",
+     "detail": ""
+    },
+    {
+     "k": "r107",
+     "section": "Facility - Other",
+     "text": "Any physical hazards such as changes in elevation, pot holes,",
+     "detail": ""
+    },
+    {
+     "k": "r108",
+     "section": "Facility - Other",
+     "text": "Location of shop area is in a safe area in regards to Traffic Flow and other potential site hazards",
+     "detail": ""
+    },
+    {
+     "k": "r109",
+     "section": "Facility - Other",
+     "text": "Is there a designated smoking area identifed with proper sinage?",
+     "detail": ""
+    },
+    {
+     "k": "r110",
+     "section": "Facility - Other",
+     "text": "Is the parts room layed out in a safe ergonomic maner",
+     "detail": ""
+    },
+    {
+     "k": "r111",
+     "section": "Facility - Other",
+     "text": "Fall Protection Equipment Required?",
+     "detail": ""
+    },
+    {
+     "k": "r112",
+     "section": "Facility - Other",
+     "text": "Training for Fall Hazards and Equipment Use Completed (If needed)",
+     "detail": ""
+    },
+    {
+     "k": "r113",
+     "section": "Facility - Other",
+     "text": "Verify required safety Tools (cutting knives, razor blades)",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "tab": "8. SVT Safety Checklist 6.1",
+   "title": "SVT safety programs, permits and records",
+   "items": [
+    {
+     "k": "r4",
+     "section": "Emergency Preparedness",
+     "text": "EPA Number and State Permits",
+     "detail": "Do we change it to ours?"
+    },
+    {
+     "k": "r5",
+     "section": "Emergency Preparedness",
+     "text": "SPCC plan",
+     "detail": ""
+    },
+    {
+     "k": "r6",
+     "section": "Emergency Preparedness",
+     "text": "* AST / UST list (Size and Locations)",
+     "detail": ""
+    },
+    {
+     "k": "r7",
+     "section": "Emergency Preparedness",
+     "text": "Dot Program",
+     "detail": ""
+    },
+    {
+     "k": "r8",
+     "section": "Emergency Preparedness",
+     "text": "Safety Data Sheets (SDS)",
+     "detail": ""
+    },
+    {
+     "k": "r9",
+     "section": "Emergency Preparedness",
+     "text": "Safety Talk Program (6 min or Toolbox)",
+     "detail": ""
+    },
+    {
+     "k": "r10",
+     "section": "Emergency Preparedness",
+     "text": "Evacuation Route Map(s)",
+     "detail": ""
+    },
+    {
+     "k": "r11",
+     "section": "Emergency Preparedness",
+     "text": "Flammable Locker",
+     "detail": ""
+    },
+    {
+     "k": "r12",
+     "section": "Emergency Preparedness",
+     "text": "Driver Logs",
+     "detail": ""
+    },
+    {
+     "k": "r13",
+     "section": "Emergency Preparedness",
+     "text": "*Pre Trip",
+     "detail": ""
+    },
+    {
+     "k": "r14",
+     "section": "Emergency Preparedness",
+     "text": "*Post Trip",
+     "detail": ""
+    },
+    {
+     "k": "r15",
+     "section": "Emergency Preparedness",
+     "text": "Respiratory Protection",
+     "detail": ""
+    },
+    {
+     "k": "r16",
+     "section": "Emergency Preparedness",
+     "text": "State Programs? \nCity programs?",
+     "detail": ""
+    },
+    {
+     "k": "r17",
+     "section": "Emergency Preparedness",
+     "text": "300 Log, Past",
+     "detail": ""
+    },
+    {
+     "k": "r18",
+     "section": "Emergency Preparedness",
+     "text": "Waste removal vendors",
+     "detail": ""
+    },
+    {
+     "k": "r19",
+     "section": "Emergency Preparedness",
+     "text": "OSHA Posters",
+     "detail": ""
+    },
+    {
+     "k": "r20",
+     "section": "Emergency Preparedness",
+     "text": "Team Lift",
+     "detail": ""
+    },
+    {
+     "k": "r21",
+     "section": "Emergency Preparedness",
+     "text": "Vehicle Cameras?",
+     "detail": ""
+    },
+    {
+     "k": "r22",
+     "section": "Emergency Preparedness",
+     "text": "JSA",
+     "detail": ""
+    },
+    {
+     "k": "r23",
+     "section": "Emergency Preparedness",
+     "text": "Crane Certification (Yearly)",
+     "detail": ""
+    },
+    {
+     "k": "r24",
+     "section": "Emergency Preparedness",
+     "text": "Workers Comp Claims (Open)",
+     "detail": ""
+    },
+    {
+     "k": "r25",
+     "section": "Emergency Preparedness",
+     "text": "Clinic List",
+     "detail": ""
+    },
+    {
+     "k": "r26",
+     "section": "Emergency Preparedness",
+     "text": "Emergency Services",
+     "detail": ""
+    },
+    {
+     "k": "r27",
+     "section": "Emergency Preparedness",
+     "text": "PPE, Safety Shoes",
+     "detail": ""
+    },
+    {
+     "k": "r28",
+     "section": "Emergency Preparedness",
+     "text": "Assets List",
+     "detail": ""
+    },
+    {
+     "k": "r29",
+     "section": "Emergency Preparedness",
+     "text": "Random Drug Test",
+     "detail": ""
+    },
+    {
+     "k": "r30",
+     "section": "Emergency Preparedness",
+     "text": "SDS List",
+     "detail": ""
+    },
+    {
+     "k": "r31",
+     "section": "Emergency Preparedness",
+     "text": "Security Cameras internal",
+     "detail": ""
+    },
+    {
+     "k": "r32",
+     "section": "Emergency Preparedness",
+     "text": "Security Cameras External",
+     "detail": ""
+    },
+    {
+     "k": "r33",
+     "section": "Emergency Preparedness",
+     "text": "Securuty Fencing & Gates",
+     "detail": ""
+    },
+    {
+     "k": "r34",
+     "section": "Emergency Preparedness",
+     "text": "Security at night- in person",
+     "detail": ""
+    },
+    {
+     "k": "r35",
+     "section": "Emergency Preparedness",
+     "text": "Animal/Insect concerns",
+     "detail": ""
+    },
+    {
+     "k": "r36",
+     "section": "Emergency Preparedness",
+     "text": "Water runoff area",
+     "detail": ""
+    },
+    {
+     "k": "r37",
+     "section": "Emergency Preparedness",
+     "text": "Drain locations",
+     "detail": ""
+    },
+    {
+     "k": "r38",
+     "section": "Emergency Preparedness",
+     "text": "Waste stream vendor",
+     "detail": ""
+    },
+    {
+     "k": "r39",
+     "section": "Emergency Preparedness",
+     "text": "Utility providers",
+     "detail": ""
+    },
+    {
+     "k": "r40",
+     "section": "Emergency Preparedness",
+     "text": "Wash Water reclaimer",
+     "detail": ""
+    },
+    {
+     "k": "r41",
+     "section": "Emergency Preparedness",
+     "text": "Employee Medical record retention",
+     "detail": ""
+    },
+    {
+     "k": "r42",
+     "section": "Emergency Preparedness",
+     "text": "OHSA inpsection occurences - if any",
+     "detail": ""
+    },
+    {
+     "k": "r43",
+     "section": "Emergency Preparedness",
+     "text": "Restroom # and location",
+     "detail": ""
+    },
+    {
+     "k": "r44",
+     "section": "Emergency Preparedness",
+     "text": "Public Water",
+     "detail": ""
+    },
+    {
+     "k": "r45",
+     "section": "Emergency Preparedness",
+     "text": "Private Well",
+     "detail": ""
+    },
+    {
+     "k": "r46",
+     "section": "Emergency Preparedness",
+     "text": "AED",
+     "detail": ""
+    },
+    {
+     "k": "r47",
+     "section": "Emergency Preparedness",
+     "text": "Pet Policy",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "tab": "9. Signage Checklist",
+   "title": "Signage",
+   "items": [
+    {
+     "k": "r4",
+     "section": "Brand Sign",
+     "text": "Located in an appropriate site, visible from the main road, in good condition,",
+     "detail": "CID 207 · Yard"
+    },
+    {
+     "k": "r6",
+     "section": "Yard Signage",
+     "text": "Directional Kiosk directing customers to Fuel Island( if applicable), Rental Office( if applicable), Delivery, Rental Returns( if applicable), Customer Service, Customer Parking, and Used Vehicle Sales(if applicable)",
+     "detail": "CID 211 · Facility Entrance"
+    },
+    {
+     "k": "r7",
+     "section": "Yard Signage",
+     "text": "\"No Entrance\" posted at facility exit",
+     "detail": "CID 211 · Facility Exit"
+    },
+    {
+     "k": "r8",
+     "section": "Yard Signage",
+     "text": "Yard striped, with appropriate directional arrows, and parking spaces numbered",
+     "detail": "CID 211 · Yard"
+    },
+    {
+     "k": "r9",
+     "section": "Yard Signage",
+     "text": "Signage marking spaces for ADA, customers, employees, and rental",
+     "detail": "CID 211 · Yard"
+    },
+    {
+     "k": "r10",
+     "section": "Yard Signage",
+     "text": "Speed Limit Signs posted",
+     "detail": "CID 211 · Yard"
+    },
+    {
+     "k": "r11",
+     "section": "Yard Signage",
+     "text": "Ready Line signed or clearly marked",
+     "detail": "CID 211 · Yard"
+    },
+    {
+     "k": "r13",
+     "section": "Building Signage- Exterior",
+     "text": "Work bays numbered in red and centered above the overhead door on exterior",
+     "detail": "CID 211 · Bays"
+    },
+    {
+     "k": "r14",
+     "section": "Building Signage- Exterior",
+     "text": "Receiving area/door signed",
+     "detail": "CID 211 · Building Exterior"
+    },
+    {
+     "k": "r15",
+     "section": "Building Signage- Exterior",
+     "text": "Service Entrance signed",
+     "detail": "CID 211 · Building Exterior"
+    },
+    {
+     "k": "r16",
+     "section": "Building Signage- Exterior",
+     "text": "Employees only area(s) properly signed",
+     "detail": "CID 211 · Building Exterior"
+    },
+    {
+     "k": "r17",
+     "section": "Building Signage- Exterior",
+     "text": "Do Not Enter signs posted where appropriate",
+     "detail": "CID 211 · Building Exterior"
+    },
+    {
+     "k": "r18",
+     "section": "Building Signage- Exterior",
+     "text": "Employee Break Area signed (if applicable)",
+     "detail": "CID 211 · Building Exterior"
+    },
+    {
+     "k": "r19",
+     "section": "Building Signage- Exterior",
+     "text": "Driver Entrance signed",
+     "detail": "CID 211 · Building Exterior"
+    },
+    {
+     "k": "r22",
+     "section": "Service Island",
+     "text": "OSHA Regulations Require Removal of Keys From Ignition of Vehicles Being Service is posted prominently",
+     "detail": "CID 139 · Service Island"
+    },
+    {
+     "k": "r23",
+     "section": "Service Island",
+     "text": "Safety \"STOP\" sign present at service island entry",
+     "detail": "CID 139 · Service Island"
+    },
+    {
+     "k": "r24",
+     "section": "Service Island",
+     "text": ":Flammable- No Smoking\" sign posted prominently",
+     "detail": "CID 139 · Service Island"
+    },
+    {
+     "k": "r25",
+     "section": "Service Island",
+     "text": "\"Emergency Shut-Off Switch\" for fuel pumps prominently marked",
+     "detail": "CID 139 · Service Island or Building Exterior"
+    },
+    {
+     "k": "r26",
+     "section": "Service Island",
+     "text": "pavement marked consistent with traffic flow of yard",
+     "detail": "CID 139 · Service Island/ Yard"
+    },
+    {
+     "k": "r28",
+     "section": "Containment Areas",
+     "text": "Dumpsters marked appropriately",
+     "detail": "CID 211 · Yard"
+    },
+    {
+     "k": "r29",
+     "section": "Containment Areas",
+     "text": "Scrap Metal marked appropriately",
+     "detail": "CID 211 · Yard"
+    },
+    {
+     "k": "r30",
+     "section": "Containment Areas",
+     "text": "Exterior Above Ground tanks for \"used oil\" are marked as \"Used Oil\"",
+     "detail": "CID 211 · Yard"
+    },
+    {
+     "k": "r31",
+     "section": "Containment Areas",
+     "text": "Exterior Storage areas marked appropriately",
+     "detail": "CID 211 · Yard"
+    },
+    {
+     "k": "r33",
+     "section": "Interior Signage",
+     "text": "Customer Service Entry marked appropriately",
+     "detail": "CID 214 · Customer Service Entry"
+    },
+    {
+     "k": "r34",
+     "section": "Interior Signage",
+     "text": "Customer Service Entry floor marked with diagonal white stripes, and kept clear at all times",
+     "detail": "CID 214 · Customer Service Entry"
+    },
+    {
+     "k": "r35",
+     "section": "Interior Signage",
+     "text": "Rest Rooms marked appropriately",
+     "detail": "CID 214 · Facility Interior"
+    },
+    {
+     "k": "r36",
+     "section": "Interior Signage",
+     "text": "Locker Rooms marked appropriately",
+     "detail": "CID 214 · Facility Interior"
+    },
+    {
+     "k": "r37",
+     "section": "Interior Signage",
+     "text": "Showers marked appropriately",
+     "detail": "CID 214 · Facility Interior"
+    },
+    {
+     "k": "r38",
+     "section": "Interior Signage",
+     "text": "Driver's Lounge marked appropriately",
+     "detail": "CID 214 · Facility Interior"
+    },
+    {
+     "k": "r39",
+     "section": "Interior Signage",
+     "text": "Driver's Shower/Restroom marked appropriately",
+     "detail": "CID 214 · Facility Interior"
+    },
+    {
+     "k": "r40",
+     "section": "Interior Signage",
+     "text": "Employee Break Room/Lounge marked appropriately",
+     "detail": "CID 214 · Facility Interior"
+    },
+    {
+     "k": "r41",
+     "section": "Interior Signage",
+     "text": "Employees Only areas marked appropriately",
+     "detail": "CID 214 · Facility Interior"
+    },
+    {
+     "k": "r42",
+     "section": "Interior Signage",
+     "text": "Parts Room marked appropriately",
+     "detail": "CID 214 · Facility Interior"
+    },
+    {
+     "k": "r43",
+     "section": "Interior Signage",
+     "text": "Bay Doors marked appropriately on inside of door, corresponding with exterior numbers",
+     "detail": "CID 214 · Shop Bays"
+    },
+    {
+     "k": "r44",
+     "section": "Interior Signage",
+     "text": "\"Eye Wash station\" clearly identifies location",
+     "detail": "Shop Bays"
+    },
+    {
+     "k": "r45",
+     "section": "Interior Signage",
+     "text": "\"Fire Extinguisher\" clearly identifies location(s)",
+     "detail": "Shop Bays"
+    },
+    {
+     "k": "r46",
+     "section": "Interior Signage",
+     "text": "\"Fire Hose\" clearly identifies location",
+     "detail": "Shop Bays"
+    },
+    {
+     "k": "r47",
+     "section": "Interior Signage",
+     "text": "\"First Aid Station\" clearly identifies location",
+     "detail": "Shop Bays"
+    },
+    {
+     "k": "r48",
+     "section": "Interior Signage",
+     "text": "\"Safety Shower\" clearly identifies location",
+     "detail": "Shop Bays"
+    },
+    {
+     "k": "r49",
+     "section": "Interior Signage",
+     "text": "Battery charging area clearly signed with \"Danger: battery charging area, Caution- face shield- with safety glasses or goggles, apron, and rubber gloves required, Danger- no smoking or open flames, Danger- Sulfuric Acid may be present\", outlined in yellow floor paint or black and yellow floor tape.",
+     "detail": "Shop Bays"
+    },
+    {
+     "k": "r50",
+     "section": "Interior Signage",
+     "text": "Compressed gas cylinder must read \"use no oil\", and empty cylinders must be clearly marked as \"empty: or \"m-t\"",
+     "detail": "Shop Bays"
+    },
+    {
+     "k": "r51",
+     "section": "Interior Signage",
+     "text": "Hot water parts washer must read- \"Caution- Hot Water\"",
+     "detail": "Shop Bays"
+    },
+    {
+     "k": "r52",
+     "section": "Interior Signage",
+     "text": "Confined spaces must be posted as \"Danger- confined space do not enter\"",
+     "detail": "Facility Interior"
+    },
+    {
+     "k": "r53",
+     "section": "Interior Signage",
+     "text": "Exits must be clearly marked using 6 inch letters, and be adequately illuminated at all times, including during power failures",
+     "detail": "Facility Interior"
+    },
+    {
+     "k": "r54",
+     "section": "Interior Signage",
+     "text": "All flammable materials must be signed \"Flammable- Keep Fire Away\"",
+     "detail": "Facility Interior"
+    },
+    {
+     "k": "r55",
+     "section": "Interior Signage",
+     "text": "Mezzanine must clearly indicate the rated capacity",
+     "detail": "Facility Interior"
+    },
+    {
+     "k": "r56",
+     "section": "Interior Signage",
+     "text": "Non exit doors, passages, or stairways must read either \"Not an Exit\" or identify what it is (i.e. Storeroom)",
+     "detail": "Facility Interior"
+    },
+    {
+     "k": "r57",
+     "section": "Interior Signage",
+     "text": "No Smoking signs must be posted in all shop work areas and flammable material use or storage areas",
+     "detail": "Facility Interior"
+    },
+    {
+     "k": "r58",
+     "section": "Interior Signage",
+     "text": "\"Safety Glasses Required\" must be posted in all areas where safety glasses are required",
+     "detail": "Facility Interior"
+    },
+    {
+     "k": "r59",
+     "section": "Interior Signage",
+     "text": "Limited overhead clearance areas must be clearly marked with their clearance limits",
+     "detail": "Facility Interior"
+    },
+    {
+     "k": "r60",
+     "section": "Interior Signage",
+     "text": "Electrical box must be posted as \"High Voltage\"",
+     "detail": "Facility Interior"
+    },
+    {
+     "k": "r61",
+     "section": "Interior Signage",
+     "text": "Unprotected openings should be clearly signed and outlined in yellow paint",
+     "detail": "Facility Interior"
+    },
+    {
+     "k": "r62",
+     "section": "Interior Signage",
+     "text": "Work area entrances must read \"Authorized Employees Only\"",
+     "detail": "Facility Interior"
+    }
+   ]
+  }
+ ],
+ "info": [
+  {
+   "section": "SVT contacts for this shop",
+   "fields": [
+    "National Sales Mgr",
+    "Local Sales Mgr",
+    "Program/Project Manager",
+    "Director of Business",
+    "Fleet Manager",
+    "Region Fleet manager Manager"
+   ]
+  },
+  {
+   "section": "Customer",
+   "fields": [
+    "Company Name",
+    "Customer Scope",
+    "Company address",
+    "Parent Company (if applicable)",
+    "New SVT Account?",
+    "Current Maintenance Provider",
+    "Special Requirements? (Washing, off site units, etc.)",
+    "Resale Number",
+    "Special Equipment? (Reefer, Liftgates, APUs, etc.)",
+    "Primary Customer Contact at this Location"
+   ]
+  },
+  {
+   "section": "Units",
+   "fields": [
+    "SVT solution type",
+    "# Of Tractors",
+    "# Of Trucks",
+    "# Of Trailers"
+   ]
+  },
+  {
+   "section": "Key dates",
+   "fields": [
+    "Opportunity Start Date",
+    "On-Site Visit Date",
+    "Target Start Date",
+    "Actual Start Date",
+    "Other Date(s) (Please explain)"
+   ]
+  }
+ ],
+ "contactsLeftOut": 4,
  "counts": {
   "tab3": 144,
   "tab3a": 144,

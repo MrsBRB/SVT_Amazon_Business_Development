@@ -35,10 +35,25 @@ def main(path):
     # ---- Tab 3: original checklist, with task-number correction ----
     ws = wb["3. Summary Checklist"]
     orig, cat, last = [], None, {}
-    for r in ws.iter_rows(min_row=5, values_only=True):
+    TABMAP = {"6. Safety Checklist": "7 Safety Checklist", "7. Signage Checklist": "9. Signage Checklist"}
+    def link(cell):
+        h = cell.hyperlink
+        if not h:
+            return None
+        if h.location:  # link to another tab; the workbook still uses the old tab names
+            tab = h.location.split("!")[0].strip("'")
+            return dict(kind="tab", label=TABMAP.get(tab, tab), url="", note=f"In the workbook this link points to “{tab}”, which was renamed, so it no longer works.")
+        u = h.target or ""
+        return dict(kind="intranet" if "infocenter" in u else "web", url=u, label=u.split("/")[2] if "//" in u else u)
+    for row in ws.iter_rows(min_row=5):
+        r = [c.value for c in row]
         if r[2]:
             cat = clean(r[2])
-        if not r[4] or str(r[4]).startswith("http"):
+        if r[4] and str(r[4]).startswith("http") and orig:  # a bare link on its own row belongs to the task above
+            lk = link(row[4]) or dict(kind="web", url=str(r[4]), label=str(r[4]).split("/")[2])
+            orig[-1]["links"].append(lk)
+            continue
+        if not r[4]:
             continue
         raw = r[3]
         if raw is None:
@@ -54,7 +69,9 @@ def main(path):
                 m, fix = 10, f"shows as {rs}; Excel stored {major}.10 as a number"
             last[major] = m
             num = f"{major}.{m}"
-        orig.append(dict(num=num, raw=rs, text=clean(r[4]), origCat=cat, owner=clean(r[5]), fix=fix))
+        lk = link(row[4])
+        orig.append(dict(num=num, raw=rs, text=clean(r[4]), origCat=cat, owner=clean(r[5]), fix=fix,
+                         links=[lk] if lk else [], wbNote=clean(r[8]) if len(r) > 8 else ""))
         if fix:
             issues["numbering"].append(dict(num=num, note=fix, text=clean(r[4])[:90]))
     nums = collections.defaultdict(list)
@@ -91,11 +108,11 @@ def main(path):
             cats.append(c3a)
         tasks.append(dict(key="t" + t["num"].replace(".", "_"), num=t["num"], text=t["text"], cat=c3a,
                           origCat=t["origCat"], moved=moved and c3a != t["origCat"], na=t["owner"] == "N/A",
-                          fix=t["fix"]))
+                          fix=t["fix"], links=t["links"], wbNote=t["wbNote"]))
     for t in pool.values():  # in tab 3 but not in 3A
         issues["missing_from_3a"].append(dict(num=t["num"], text=t["text"][:90]))
         tasks.append(dict(key="t" + t["num"].replace(".", "_"), num=t["num"], text=t["text"], cat=t["origCat"],
-                          origCat=t["origCat"], moved=False, na=t["owner"] == "N/A", fix=t["fix"]))
+                          origCat=t["origCat"], moved=False, na=t["owner"] == "N/A", fix=t["fix"], links=t["links"], wbNote=t["wbNote"]))
         if t["origCat"] not in cats:
             cats.append(t["origCat"])
     keys = collections.Counter(t["key"] for t in tasks)
@@ -142,6 +159,37 @@ def main(path):
         if n > 1:
             issues["equipment"].append(f"Part number {p} is used for {n} different items: " + ", ".join(e["item"] for e in eq if e["part"] == p))
 
+    # ---- Supporting checklists (tabs 7, 8, 9): every item, by section ----
+    def checklist(ws, item_col, section_test, extra=None, start=3):
+        out, sec = [], ""
+        for i, row in enumerate(ws.iter_rows(min_row=start, values_only=True), start):
+            if section_test(row):
+                sec = clean(row[item_col])
+                continue
+            txt = clean(row[item_col])
+            if not txt:
+                continue
+            out.append(dict(k=f"r{i}", section=sec, text=txt, detail=extra(row) if extra else ""))
+        return out
+    checks = [
+        dict(tab="7 Safety Checklist", title="Safety equipment", items=checklist(wb["7 Safety Checklist"], 1, lambda r: r[2] == "Yes",
+             lambda r: clean(r[4]) if len(r) > 4 else "")),
+        dict(tab="8. SVT Safety Checklist 6.1", title="SVT safety programs, permits and records", items=checklist(wb["8.SVT Safety Checklist 6.1"], 0,
+             lambda r: r[1] == "Yes", lambda r: clean(r[3]) if len(r) > 3 else "")),
+        dict(tab="9. Signage Checklist", title="Signage", items=checklist(wb["9. Signage Checklist"], 2,
+             lambda r: (r[2] and not r[0] and not r[3]) or r[0] == "CID", lambda r: " · ".join(x for x in [("CID " + clean(r[0])) if r[0] else "", clean(r[3])] if x), start=2)),
+    ]
+    # Tab 1 fields, as labelled in the workbook
+    g = wb["1. General Info"]
+    lab = lambda ref: clean(g[ref].value).rstrip(":")
+    info = [
+        dict(section="SVT contacts for this shop", fields=[lab(f"B{i}") for i in range(6, 12)]),
+        dict(section="Customer", fields=[lab("B15"), lab("G15"), "Company address", *[lab(f"B{i}") for i in range(19, 26)]]),
+        dict(section="Units", fields=["SVT solution type", lab("C29"), lab("D29"), lab("E29")]),
+        dict(section="Key dates", fields=[lab(f"G{i}") for i in range(30, 35)]),
+    ]
+    contacts_left_out = sum(1 for r in wb["2. Implementation Team"].iter_rows(values_only=True) for x in r if x and ("@" in str(x)))
+
     # ---- Supporting tabs: how much is filled in ----
     def count(ws, test, start=1):
         return sum(1 for r in ws.iter_rows(min_row=start, values_only=True) if test(r))
@@ -155,7 +203,8 @@ def main(path):
              filled=0, note="Customer name, location code, SVT contacts, unit counts and the target start date are all blank."),
         dict(tab="2. Implementation Team", what="SVT and customer team", total=None, filled=len(team),
              note=f"{len(team)} SVT members listed; the customer team (2b) is empty."),
-        dict(tab="4. Facility Layout", what="Current and future floor plan", total=None, filled=0, note="No layout or aerial view attached."),
+        dict(tab="4. Facility Layout", what="Current and future floor plan", total=None, filled=len(wb["4. Facility Layout"]._images),
+             note="Has two pictures: a composite floor plan and a 2017 aerial photo of 2115 N Pleasant View Rd. They look like examples left from the original template, not this site. Worth confirming, then replacing with this site's plan."),
         dict(tab="5. Fleet List", what="Units to be maintained", total=None,
              filled=count(fleet, lambda r: r[0] and len(str(r[0])) == 17, 11), note="No units listed (VIN, unit number, asset type, mileage)."),
         dict(tab="6. PM Data", what="Last PM by unit", total=None, filled=0, note="One sample row only (looks like the template example)."),
@@ -174,7 +223,7 @@ def main(path):
     out = dict(source=pathlib.Path(path).name, extracted=datetime.date.today().isoformat(),
                title="Transition Plan for Captive Customer (in process)", asOf="2026-11-20",
                categories=cats, tasks=tasks, owners=dv.get("F", []), statuses=dv.get("H", []), team=team,
-               equipment=eq, support=support, issues=issues,
+               equipment=eq, support=support, issues=issues, checks=checks, info=info, contactsLeftOut=contacts_left_out,
                counts=dict(tab3=len(orig), tab3a=len(tasks), moved=sum(t["moved"] for t in tasks),
                            owners=sum(1 for t in orig if t["owner"] and t["owner"] != "N/A"),
                            na=sum(1 for t in orig if t["owner"] == "N/A")))
