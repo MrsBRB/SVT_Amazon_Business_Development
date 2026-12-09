@@ -1,0 +1,28 @@
+@page{size:letter;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Source Sans 3',Arial,sans-serif;color:#1d2733;font-size:9.8pt;line-height:1.32;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:8.5in;height:11in;padding:0;position:relative;overflow:hidden;page-break-after:always}
+.page:last-child{page-break-after:auto}
+header{background:#1c365e;color:#fff;padding:.24in .5in .2in;border-bottom:4px solid #e01e2e;display:flex;gap:18px;align-items:center}
+header img{height:46px;background:#fff;border-radius:6px;padding:5px 8px}
+header .ey{font:700 8pt 'Barlow Semi Condensed',Arial;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+header h1{font:700 18pt/1.1 'Barlow Semi Condensed',Arial;margin:3px 0 2px}
+header .sub{font-size:9.5pt;opacity:.9}
+main{padding:.18in .5in 0}
+h2{font:700 12pt 'Barlow Semi Condensed',Arial;color:#1c365e;margin:9px 0 4px;padding-bottom:2px;border-bottom:1.5px solid #dfe5ec;text-transform:uppercase;letter-spacing:.04em}
+h2:first-child{margin-top:0}
+p{margin:0 0 6px}
+ul,ol{margin:0 0 6px;padding-left:17px}li{margin:0 0 2px}
+b{color:#1c365e}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+.box{background:#f1f4f8;border-left:4px solid #1c365e;padding:6px 11px;margin:0 0 6px;border-radius:0 6px 6px 0}
+.box.red{border-color:#e01e2e;background:#fdf1f2}
+table{width:100%;border-collapse:collapse;font-size:9pt;margin:0 0 4px}
+th{text-align:left;font:700 8.4pt 'Barlow Semi Condensed',Arial;text-transform:uppercase;letter-spacing:.05em;color:#56657a;border-bottom:1.5px solid #c9d2dd;padding:3px 6px}
+td{border-bottom:1px solid #e6ebf1;padding:2.5px 6px;vertical-align:top}
+td:first-child{font-weight:600;color:#1c365e;white-space:nowrap}
+.tag{display:inline-block;font:700 7.6pt 'Barlow Semi Condensed',Arial;letter-spacing:.06em;text-transform:uppercase;background:#1c365e;color:#fff;border-radius:3px;padding:1px 6px;margin-right:4px}
+.tag.r{background:#e01e2e}
+footer{position:absolute;bottom:0;left:0;right:0;padding:.14in .5in;font-size:8pt;color:#6b7888;border-top:1px solid #e1e6ec;display:flex;justify-content:space-between}
+footer .c{color:#e01e2e;font-weight:700}
+.k{font-weight:600;color:#1c365e;background:#eef2f7;border:1px solid #d3dbe5;border-radius:3px;padding:0 4px;white-space:nowrap}
