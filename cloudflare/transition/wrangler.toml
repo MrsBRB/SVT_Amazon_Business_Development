@@ -1,0 +1,24 @@
+# SVT Site Transitions dashboard. Deploy from this folder: npx wrangler deploy (see README.md)
+name = "svt-site-transitions"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+preview_urls = false
+
+[[rules]]
+type = "Text"
+globs = ["**/*.html"]
+fallthrough = false
+
+[[durable_objects.bindings]]
+name = "STORE"
+class_name = "Store"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Store"]
+
+# Set after the Access application exists (README step 3):
+[vars]
+ACCESS_TEAM = ""   # e.g. svtfleet.cloudflareaccess.com
+ACCESS_AUD = ""    # the Access application's Audience (AUD) tag

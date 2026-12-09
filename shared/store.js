@@ -1,7 +1,7 @@
 /* Shared record store for the SVT Operations pages (Operations Hub, captive-customer transition dashboard).
    SVTStore.init(opts) picks where records live:
      1. the claude.ai artifact database (shared, live) when the page runs as an artifact
-     2. the local server (tools/serve_ops.py, /api/db) when opts.server is true and it answers
+     2. a server (tools/serve_ops.py, or the Cloudflare Worker in cloudflare/transition) at api/db when opts.server is true and it answers
      3. this browser's localStorage otherwise
    It returns a context: {store, me:{id,name}, canWrite, save(c,id,before,after), hist(text), rememberName(n)}.
    save() writes only the fields that changed and refuses when someone else changed the same field since
@@ -37,9 +37,11 @@ window.SVTStore = (() => {
     if (!ctx.store && o.server) try {
       const r = await fetch("api/db", {cache:"no-store"});
       if (r.ok && /json/.test(r.headers.get("content-type") || "")) {
-        note("Local server: shared by everyone using this server.");
         ctx.store = memStore(o.colls, async () => (await fetch("api/db", {cache:"no-store"})).json(), async (op, coll, id, data) => { const x = await fetch("api/db", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({op, coll, id, data})}); if (!x.ok) throw new Error("save failed " + x.status); return x.json(); }, 4000);
         ctx.store.mode = "server";
+        // Behind Cloudflare Access the server knows who is signed in (cloudflare/transition/worker.js).
+        try { const m = await fetch("api/me", {cache:"no-store"}); if (m.ok) { const j = await m.json(); if (j && j.email) { ctx.me = {id:j.email, name:j.name || j.email}; ctx.signedIn = true; } } } catch (_) {}
+        note(ctx.signedIn ? `Shared with the team. Signed in as ${ctx.me.id}.` : "Local server: shared by everyone using this server.");
       }
     } catch (_) {}
     if (!ctx.store) {
@@ -53,7 +55,7 @@ window.SVTStore = (() => {
     let saved = {}; try { saved = JSON.parse(localStorage.getItem(IK) || "{}"); } catch (_) {}
     if (!saved.id) { saved.id = "u" + newId(); try { localStorage.setItem(IK, JSON.stringify(saved)); } catch (_) {} }
     if (!ctx.me.id) ctx.me.id = saved.id; if (!ctx.me.name) ctx.me.name = saved.name || "";
-    ctx.rememberName = n => { if (!n || ctx.store.mode === "claude") return; ctx.me.name = n; try { localStorage.setItem(IK, JSON.stringify({id:ctx.me.id, name:n})); } catch (_) {} };
+    ctx.rememberName = n => { if (!n || ctx.store.mode === "claude" || ctx.signedIn) return; ctx.me.name = n; try { localStorage.setItem(IK, JSON.stringify({id:ctx.me.id, name:n})); } catch (_) {} };
     ctx.hist = text => ({at:new Date().toISOString(), by:ctx.me.name || "", text});
     ctx.save = async (c, id, before, after) => {
       if (!ctx.canWrite) { toast("You have view-only access. Ask the owner for Contributor access."); return false; }

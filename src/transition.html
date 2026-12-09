@@ -535,7 +535,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#drawer-root").in
 function route(){let h=location.hash.slice(1);h=ALIAS[h]||h;view=VIEWS.some(v=>v[0]===h)?h:(ready&&sites().length>1?"locations":"overview");render();scrollTo(0,0)}
 addEventListener("hashchange",route);
 $("#srcnote").textContent=`Source: ${PLAN.source}`;
-(async()=>{try{ctx=await SVTStore.init({colls:Object.keys(S),lsKey:"svt-transition-db",note:t=>$("#mode-note").textContent=t,toast})}catch(e){console.warn(e)}
+(async()=>{try{ctx=await SVTStore.init({colls:Object.keys(S),lsKey:"svt-transition-db",server:location.protocol.startsWith("http")&&!window.claude,note:t=>$("#mode-note").textContent=t,toast})}catch(e){console.warn(e)}
   if(!ctx){$("#view").innerHTML='<div class="alert"><b>Shared data isn\'t available here</b><p>Sign in to claude.ai with an account this page is shared with.</p></div>';return}
   const pend=new Set(Object.keys(S)),timer=setTimeout(()=>{if(!ready){ready=true;route()}},10000);
   Object.keys(S).forEach(c=>ctx.store.sub(c,rows=>{if(rows)S[c]=rows;pend.delete(c);if(!pend.size&&!ready){ready=true;clearTimeout(timer);route();return}if(ready)render()}));

@@ -59,6 +59,8 @@ def handler(store):
                 if not PAGE.exists():
                     return self._send(500, "Run python3 tools/build_pages.py first.", "text/plain")
                 return self._send(200, PAGE.read_bytes(), "text/html; charset=utf-8")
+            if path == "/api/me":  # no sign-in here, so the page keeps self-entered names
+                return self._send(200, "{}")
             if path == "/api/db":
                 with LOCK:
                     return self._send(200, json.dumps(store.data, ensure_ascii=False))
