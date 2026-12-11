@@ -83,6 +83,7 @@
 .insdoc .tbc{color:#a0121c;font-weight:400}.insdoc .notes{margin-top:12px}.insdoc .notes p{margin:0}.insdoc section+section{margin-top:0}.insdoc .ib>section{margin-top:22px}.insdoc .cols{margin-top:6px}.insdoc dl{row-gap:7px}
 .insdoc table{width:100%;border-collapse:collapse;font-size:8px}.insdoc th,.insdoc td{border:1px solid #1d2733;padding:3px 2px;text-align:center;vertical-align:middle;overflow-wrap:normal;word-break:normal}.insdoc th{background:#e8eef6;font-weight:700;color:#1d2733}
 .insdoc .ft{flex:none;padding:10px 0 22px;font-size:10.5px;color:#5b6b7f;border-top:1px solid #dde3ea;margin:0 44px}
+.testnote{border-left:4px solid #f2a93b;background:#f2a93b1f}
 .insbox{border:1px solid var(--line);border-radius:8px;padding:12px 14px 14px;margin:14px 0 0}.insbox legend{font:700 16px var(--f-head);color:var(--ink);padding:0 6px}.modal .insbox .insgrid label{margin:0}.modal .insbox .insgrid input{margin-top:4px}
 .insview{display:grid;grid-template-columns:repeat(2,minmax(0,190px) minmax(0,1fr));gap:4px 12px;margin:0 0 6px;font-size:14px}.insview dt{color:var(--muted)}.insview dd{margin:0;font-weight:600}
 @media(max-width:700px){.insview{grid-template-columns:minmax(0,150px) minmax(0,1fr)}}
@@ -159,7 +160,14 @@ const site=()=>sites().find(s=>s.id===SITE)||sites()[0];
 const siteById=id=>sites().find(s=>s.id===id)||{};
 const sname=s=>s.name||s.customer||"Captive customer";
 const stage=s=>s.closedAt?"Closed out":s.goLive&&s.goLive<=today()?"Live, stabilizing":s.goLive?"In transition":"Planning";
-const activeSites=()=>sites().filter(s=>!s.closedAt);
+const testPanel=()=>{const T0=sites().find(isTest);return T0?`<div class="panel" style="margin-top:18px"><h2>Test Location</h2><p class="sub">${esc(sname(T0))} is a practice copy of the checklist for training and trying things out. It's left out of every number on this page.</p><button type="button" class="ghost" data-gosite="${esc(T0.id)}">Open the test location</button></div>`:""};
+/* Test location (Brooke, Dec 11): a practice copy of the checklist that never counts toward real locations. */
+const isTest=s=>!!(s&&s.test);
+const activeSites=()=>sites().filter(s=>!s.closedAt&&!isTest(s));
+const TEST_DEF=()=>({test:true,name:"Test Location (Practice)",customer:"Practice Customer",location:"TEST-001",goLive:addDays(today(),60),note:"Practice only. Safe to change anything here."});
+async function ensureTest(){if(!ctx||!ctx.canWrite||ensureTest.done)return;ensureTest.done=true;if(S.sites.some(isTest))return;
+  const first=sites()[0];if(first.virtual&&!await ctx.save("sites",first.id,null,{name:"",note:"first location"}))return;
+  await ctx.save("sites","test-site",null,TEST_DEF())}
 const pid=(sid,k)=>sid+"__"+k;
 let PM=new Map();
 const F={cat:"",owner:"",status:"",q:"",show:"all"};
@@ -200,11 +208,11 @@ const title=(eb,h,p,extra="")=>`<div class="between title"><div><div class="eyeb
 const tags=t=>`${t.links&&t.links.length?` <span class="chip" title="Has a link from the workbook">link</span>`:""}${t.custom?` <span class="chip added">${t.siteOnly?"this location only":"added"}</span>`:""}${t.moved?` <span class="chip moved" title="${t.origCat?"Moved from "+esc(t.origCat):"Moved"}">moved</span>`:""}${t.edited?` <span class="chip edited" title="Reworded by the team">reworded</span>`:""}${t.fix?` <span class="chip warn" title="${esc(t.fix)}">no. fixed</span>`:""}${t.removed?` <span class="chip c-na">removed</span>`:""}${t.shared&&site().group?` <span class="chip shared" title="Done once for the whole ${esc(site().group)} rollout">once per rollout</span>`:""}`;
 
 function nav(){$("#nav").innerHTML=VIEWS.map(([k,l,i])=>`<a href="#${k}"${view===k?' aria-current="page"':""}><span aria-hidden="true">${i}</span>${SVTTitle.tc(l)}</a>`).join("");
-  const sp=$("#sitesel");if(sp&&ready){sp.innerHTML=sites().map(s=>`<option value="${esc(s.id)}"${s.id===site().id?" selected":""}>${esc(sname(s))}${s.group?" · "+esc(s.group):""}${s.closedAt?" (closed out)":""}</option>`).join("");sp.closest(".sitepick").hidden=false}}
+  const sp=$("#sitesel");if(sp&&ready){sp.innerHTML=[...sites().filter(s=>!isTest(s)),...sites().filter(isTest)].map(s=>`<option value="${esc(s.id)}"${s.id===site().id?" selected":""}>${esc(sname(s))}${s.group?" · "+esc(s.group):""}${s.closedAt?" (closed out)":""}${isTest(s)?" · test":""}</option>`).join("");sp.closest(".sitepick").hidden=false}}
 function render(){nav();if(!ready)return;build();$("#owners").innerHTML=ownerList().map(o=>`<option value="${esc(o)}">`).join("");$("#cats").innerHTML=CATS.map(c=>`<option value="${esc(c)}">`).join("");
   $("#groups").innerHTML=[...new Set(sites().map(s=>s.group).filter(Boolean))].map(g=>`<option value="${esc(g)}">`).join("");
-  const S1=site(),banner=S1.closedAt&&!SITEWIDE.includes(view)?`<div class="alert"><b>${esc(sname(S1))} was closed out on ${fmt(S1.closedAt)}.</b><p>It keeps the checklist as it was at close-out, so later changes to the master checklist don't affect it. Owners, dates and status can still be updated. Reopen it in Site details if needed.</p></div>`:"";
-  const y=scrollY;$("#view").innerHTML=banner+({report:vReport,locations:vLocations,details:vDetails,checks:vChecks,overview:vOverview,plan:vPlan,timeline:vTimeline,team:vTeam,equipment:vEquip,feedback:vFeedback}[view]||vOverview)();scrollTo(0,y);
+  const S1=site(),banner=S1.closedAt&&!SITEWIDE.includes(view)?`<div class="alert"><b>${esc(sname(S1))} was closed out on ${fmt(S1.closedAt)}.</b><p>It keeps the checklist as it was at close-out, so later changes to the master checklist don't affect it. Owners, dates and status can still be updated. Reopen it in Site details if needed.</p></div>`:""+(isTest(S1)&&!SITEWIDE.includes(view)?`<div class="alert testnote"><b>Test Location: practice only.</b><p>Try anything here. Nothing on this location counts toward All Locations, the rollout reports or the master checklist. New tasks stay on this location only, and the wording of master checklist tasks is locked. Site Details has a button to start fresh.</p></div>`:"");
+  const y=scrollY;$("#view").innerHTML=banner+({report:vReport,locations:()=>vLocations()+testPanel(),details:vDetails,checks:vChecks,overview:vOverview,plan:vPlan,timeline:vTimeline,team:vTeam,equipment:vEquip,feedback:vFeedback}[view]||vOverview)();scrollTo(0,y);
   $("#crumb").textContent="/ Captive Transition Hub / "+(["locations","feedback"].includes(view)?"":sname(site())+" / ")+SVTTitle.tc((VIEWS.find(v=>v[0]===view)||VIEWS[0])[1]);SVTTitle.apply(document);bind();if(goIns&&view==="details"){goIns=false;const el=$("#insurance");if(el)el.scrollIntoView({block:"start"})}}
 
 /* ---------- Overview ---------- */
@@ -358,7 +366,7 @@ function vDetails(){const m=site(),I=m.info||{},val=fl=>LINKED[fl]?(m[LINKED[fl]
   return title("Site details · "+esc(sname(m)),"General information",`Tab 1 of the workbook, for this location, all in one place. ${f} of ${n} fields filled.`)+
   `<form data-form="info"><div class="grid2 even"><div class="panel"><h2>Location</h2><div class="stack">${inp("Location name",m.name||"","name")}<div class="twocol">${inp("Location code",m.location||"","location")}${inp("Rollout",m.group||"","group")}</div>${inp("Target Start Date",val("Target Start Date"),"goLive")}</div></div>
   ${PLAN.info.map(sec=>`<div class="panel"><h2>${esc(sec.section)}</h2><div class="stack">${sec.fields.filter(fl=>fl!=="Target Start Date").map(fl=>inp(fl,val(fl),LINKED[fl])).join("")}</div></div>`).join("")}</div>
-  <div class="actions"><button class="primary">Save site details</button>${sites().length>1&&!m.virtual?`<button type="button" class="lnk" style="margin-left:auto" data-rmsite="${m.id}">Remove this location</button>`:""}</div></form>
+  <div class="actions"><button class="primary">Save site details</button>${isTest(m)?`<button type="button" class="ghost" data-act="resettest">Start a fresh test location</button>`:""}${sites().filter(s=>!isTest(s)).length>1&&!m.virtual&&!isTest(m)?`<button type="button" class="lnk" style="margin-left:auto" data-rmsite="${m.id}">Remove this location</button>`:""}</div></form>
   ${(()=>{const v=insVals(m),done=INS.filter(([k])=>String(v[k]||"").trim()).length,it=(build(),ALL.find(t=>isIns(t)&&!t.removed&&/template/i.test(t.text)))||ALL.find(t=>isIns(t)&&!t.removed);
   const head=`<div class="between"><h2>Insurance Location Template</h2><span class="sub" style="margin:0">${done} of ${INS.length} filled${m.ins&&m.ins.sent?` · sent ${fmt(m.ins.sent)}`:""}</span></div>`;
   if(it)return `<div class="panel" style="margin-top:18px" id="insurance">${head}<p class="sub">Filled in on task ${esc(it.num)} and copied here when the task is saved.${done?"":" Nothing entered yet."}</p>
@@ -436,7 +444,7 @@ const fbCard=(f,i)=>{const r=fbRec(f.id),s=resp(f.id);return `<article class="fb
 const WHERE={"1. General Info":["details","Site details"],"2. Implementation Team":["team","Team & weekly call"],"10. Weekly Call Attendees":["team","Team & weekly call"],"7. Safety Checklist":["checks","Site checklists"],"8. SVT Safety Checklist 6.1":["checks","Site checklists"],"9. Signage Checklist":["checks","Site checklists"],"Transition equipment list":["equipment","Equipment & CapEx"]};
 function vFeedback(){
   return title("Brooke's initial feedback","A first pass through the checklist","Observations from reading the workbook while building this dashboard, and ways to streamline it for single sites and multi-location startups. They're a starting point, not decisions, and they apply to the master checklist every location uses. For each one, mark where the team landed and add a reply.",`<a class="ghost" href="#feedback" data-jump="streamline" style="text-decoration:none">Ways to streamline</a>`)+
-  `${(()=>{const M=fbRec("master"),CL=sites().filter(s=>s.closedAt&&(s.lessons||s.changes));return `<div class="panel" style="margin-bottom:18px"><h2>Keeping the master checklist current</h2><p class="sub">The master checklist is what every new transition starts from. One owner reviews it after each close-out and folds in the lessons, so the next site starts from a better list.</p>
+  `${(()=>{const M=fbRec("master"),CL=sites().filter(s=>s.closedAt&&!isTest(s)&&(s.lessons||s.changes));return `<div class="panel" style="margin-bottom:18px"><h2>Keeping the master checklist current</h2><p class="sub">The master checklist is what every new transition starts from. One owner reviews it after each close-out and folds in the lessons, so the next site starts from a better list.</p>
    <form data-form="master" class="inline-form"><label>Checklist owner<input name="owner" list="owners" value="${esc(M.owner||"")}" placeholder="Who keeps it current"></label><label>Last reviewed<input value="${M.reviewedAt?fmt(M.reviewedAt):"Not yet"}" readonly></label><button class="ghost">Save owner</button><button class="ghost" type="button" data-act="reviewed">Mark reviewed today</button></form>
    ${CL.length?`<h3 style="margin:16px 0 4px;font-size:15px">Lessons from closed-out transitions</h3>${CL.map(s=>`<div class="issue"><b>${esc(sname(s))}</b> <span class="sub">closed ${fmt(s.closedAt)}</span>${s.lessons?`<p>${esc(s.lessons)}</p>`:""}${s.changes?`<p><b>Change:</b> ${esc(s.changes)}</p>`:""}</div>`).join("")}`:`<p class="sub" style="margin-top:10px">Lessons appear here as transitions are closed out.</p>`}</div>`})()}
   <div class="panel"><h2>What I noticed</h2>${FB().map(fbCard).join("")}</div>
@@ -450,7 +458,7 @@ function siteStats(s){const L=tasksFor(s.id),k=tally(L,s.id),o=L.filter(t=>open(
     stuck:L.filter(t=>["Waiting on customer","Blocked"].includes(status(t,s.id))),days:s.goLive?dayDiff(s.goLive,today()):null,pct:k.live?Math.round(k.done/k.live*100):0}}
 function overlap(L){const d=L.filter(s=>s.goLive);if(d.length<2)return 0;let best=0;const lo=d.map(s=>addDays(s.goLive,-90)).sort()[0],hi=d.map(s=>s.goLive).sort().slice(-1)[0];
   for(let x=lo;x<=hi;x=addDays(x,7)){const n=d.filter(s=>x>=addDays(s.goLive,-90)&&x<=s.goLive).length;if(n>best)best=n}return best}
-function vLocations(){const ALLS=sites(),L=activeSites(),CL=ALLS.filter(s=>s.closedAt),st=new Map(L.map(s=>[s.id,siteStats(s)])),groups=[...new Set(L.map(s=>s.group||""))];
+function vLocations(){const ALLS=sites(),L=activeSites(),CL=ALLS.filter(s=>s.closedAt&&!isTest(s)),st=new Map(L.map(s=>[s.id,siteStats(s)])),groups=[...new Set(L.map(s=>s.group||""))];
   const next=L.filter(s=>s.goLive&&s.goLive>=today()).sort((a,b)=>a.goLive<b.goLive?-1:1)[0],lateAll=[...st.values()].reduce((n,x)=>n+x.late,0),stuck=L.flatMap(s=>st.get(s.id).stuck.map(t=>({s,t})));
   const dated=L.filter(s=>s.goLive),ov=overlap(L);
   const loads={};L.forEach(s=>tasksFor(s.id).filter(t=>open(t,s.id)).forEach(t=>{const o=owner(t,s.id);if(!o||o==="N/A")return;const x=loads[o]=loads[o]||{n:0,soon:0,late:0,sites:new Set()};x.n++;x.sites.add(s.id);const d=due(t,s.id);if(d&&d<today())x.late++;else if(d&&dayDiff(d,today())<=30)x.soon++}));
@@ -498,11 +506,11 @@ function taskNotes(t){if(t.custom)return[];const I=PLAN.issues,L=[];if(t.fix)L.p
   I.terms.filter(x=>x.num===t.num).forEach(x=>L.push(`“${x.term}” isn't defined in the workbook. Does it apply here?`));
   I.placeholders.filter(x=>x.num===t.num).forEach(x=>L.push(`Placeholder still in the wording: ${x.text}`));I.crossrefs.filter(x=>x.num===t.num).forEach(x=>L.push(x.note));return L}
 function openTask(key,newCat){build();const isNew=!key,cat0=newCat||F.cat||CATS[0],sid=site().id,S0=site(),frozen=!!S0.closedAt;if(isNew&&frozen)return toast("This location is closed out. Reopen it in Site details to add tasks.");const t=isNew?{key:"",num:nextNum(cat0),text:"",cat:cat0,custom:true}:ALL.find(x=>x.key===key);if(!t)return;
-  const r=isNew?{}:rec(t),gl=S0.goLive,b=!t.custom&&BASE.get(t.key),notes=taskNotes(t),grp=S0.group;
+  const lockM=isTest(S0)&&!isNew&&!t.siteOnly,r=isNew?{}:rec(t),gl=S0.goLive,b=!t.custom&&BASE.get(t.key),notes=taskNotes(t),grp=S0.group;
   $("#drawer-root").innerHTML=`<div class="overlay" data-act="scrim"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="dh"><div class="eyebrow red">${esc(sname(S0))} · ${esc(t.cat)}${t.moved&&t.origCat?` · moved from ${esc(t.origCat)}`:""}${t.custom&&!isNew?(t.siteOnly?" · this location only":" · added by the team"):""}${t.removed?" · removed from the checklist":""}</div><h2 id="dh" tabindex="-1">${isNew?"Add a task":"Task "+esc(t.num)}</h2>
   ${!ctx.canWrite?`<p class="ro-note">You have view-only access.</p>`:""}
-  <form id="f"><label>Task<textarea name="text" rows="3" required placeholder="What needs to happen"${frozen?" readonly":""}>${esc(t.text)}</textarea>${b&&t.edited?`<small>Workbook wording: ${esc(clip(b.text,200))}</small>`:""}</label>
-  <div class="twocol"><label>Category<input name="cat" list="cats" value="${esc(t.cat)}"${frozen?" readonly":""}><small>Pick one or type a new category.</small></label><label>Owner<input name="owner" list="owners" value="${esc(r.owner||(t.na?"N/A":""))}" placeholder="Who is responsible"></label>
+  <form id="f"><label>Task<textarea name="text" rows="3" required placeholder="What needs to happen"${frozen||lockM?" readonly":""}>${esc(t.text)}</textarea>${b&&t.edited?`<small>Workbook wording: ${esc(clip(b.text,200))}</small>`:""}</label>
+  <div class="twocol"><label>Category<input name="cat" list="cats" value="${esc(t.cat)}"${frozen||lockM?" readonly":""}><small>Pick one or type a new category.</small></label><label>Owner<input name="owner" list="owners" value="${esc(r.owner||(t.na?"N/A":""))}" placeholder="Who is responsible"></label>
   <label>Status<select name="status">${STATUS.map(s=>`<option${(isNew?"Not started":status(t))===s?" selected":""}>${s}</option>`).join("")}</select></label>
   <label>Target completion date<input type="date" name="due" value="${esc(r.due||"")}">${gl&&!isNew?`<small>Suggested: ${fmt(suggested(t))}${!t.custom&&FIX[t.num]?` (${esc(FIX[t.num][1])})`:` (${esc(t.cat)} window ${winLabel(t.cat)})`}</small>`:""}</label></div>
   <label>Waiting on<input name="waitingOn" value="${esc(r.waitingOn||"")}" placeholder="e.g. customer fleet list"></label>
@@ -513,10 +521,10 @@ function openTask(key,newCat){build();const isNew=!key,cat0=newCat||F.cat||CATS[
   <label>Notes for insurance (optional)<textarea name="ins_notes" rows="2" placeholder="Anything the broker should know">${esc((S0.ins||{}).notes||"")}</textarea></label>
   <div class="actions" style="margin-top:10px"><button type="button" class="ghost" data-act="copyins">Copy for email</button><button type="button" class="ghost" data-act="insdoc">One-page summary (PDF)</button></div></fieldset>`})():""}
   <label>Add an update<input name="update" placeholder="Logged with your name and today's date"></label>
-  ${isNew?`<label class="check"><input type="checkbox" name="only"> For ${esc(sname(S0))} only (leave unticked to add it to the master checklist for every location)</label>`:""}
+  ${isNew&&isTest(S0)?`<input type="hidden" name="only" value="on"><p class="sub" style="margin:10px 0 0">This is the test location, so the task is added here only.</p>`:""}${isNew&&!isTest(S0)?`<label class="check"><input type="checkbox" name="only"> For ${esc(sname(S0))} only (leave unticked to add it to the master checklist for every location)</label>`:""}
   ${grp&&!t.siteOnly&&!frozen?`<label class="check"><input type="checkbox" name="shared"${t.shared?" checked":""}> Done once for the whole ${esc(grp)} rollout (owner, date and status are shared by every ${esc(grp)} location)</label>`:""}
   <p class="sub" style="margin:10px 0 0">Owner, status, dates and notes are for ${esc(sname(S0))}${t.shared&&grp?` and the rest of the ${esc(grp)} rollout`:""}. Wording and category change the master checklist for every location.</p>
-  <div class="actions"><button class="primary" type="submit"${ctx.canWrite?"":" disabled"}>${isNew?"Add task":"Save"}</button><button type="button" data-act="close">Cancel</button>${isNew||frozen?"":`<button type="button" class="lnk" style="margin-left:auto" data-act="rm" data-key="${t.key}">${t.removed?"Restore to the checklist":t.siteOnly?"Remove this task":"Remove from the checklist (all locations)"}</button>`}</div></form>
+  <div class="actions"><button class="primary" type="submit"${ctx.canWrite?"":" disabled"}>${isNew?"Add task":"Save"}</button><button type="button" data-act="close">Cancel</button>${isNew||frozen||lockM?"":`<button type="button" class="lnk" style="margin-left:auto" data-act="rm" data-key="${t.key}">${t.removed?"Restore to the checklist":t.siteOnly?"Remove this task":"Remove from the checklist (all locations)"}</button>`}</div></form>
   ${notes.length?`<div class="ro-note" style="margin-top:14px"><b>From the initial feedback</b>${notes.map(n=>`<div>${esc(n)}</div>`).join("")}</div>`:""}
   ${[...(r.history||[]).map(h=>({...h,tag:""})),...((S.tasks.find(x=>x.id===t.key)||{}).history||[]).map(h=>({...h,tag:"master checklist: "}))].sort((a,b)=>a.at<b.at?1:-1).slice(0,8).map(h=>`<div class="hist">${fmt(h.at)} · <b>${esc(h.by||"")}</b> ${esc(h.tag+h.text)}</div>`).join("")}</section></div>`;
   (isNew?$("#f textarea"):$("#dh")).focus();
@@ -585,6 +593,7 @@ document.addEventListener("click",async e=>{
     (async()=>{try{await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([html],{type:"text/html"}),"text/plain":new Blob([text],{type:"text/plain"})})]);toast("Copied. Paste it into the email to John and Gavin.")}catch(_){try{await navigator.clipboard.writeText(text);toast("Copied as text. Paste it into the email to John and Gavin.")}catch(__){toast("Copy was blocked by the browser. Select the fields and copy them by hand.")}}})();return}
   const jp=e.target.closest("[data-jump]");if(jp){e.preventDefault();const n=document.getElementById(jp.dataset.jump);if(n){n.scrollIntoView({block:"start"});const i=n.querySelector("input");if(i)i.focus()}return}
   const tr=e.target.closest("[data-task]");if(tr&&!e.target.closest("a,button,select,input,form"))return openTask(tr.dataset.task);
+  const gs=e.target.closest("[data-gosite]");if(gs){goSite(gs.dataset.gosite,"overview");return}
   const ot=e.target.closest("[data-opentask]");if(ot)return openTask(ot.dataset.opentask);
   const tn=e.target.closest("[data-tasknum]");if(tn){build();const t=ALL.find(x=>x.num===tn.dataset.tasknum);return t?openTask(t.key):toast("Task "+tn.dataset.tasknum+" isn't in the checklist.")}
   const ad=e.target.closest("[data-add]");if(ad)return openTask(null,ad.dataset.add);
@@ -600,6 +609,8 @@ document.addEventListener("click",async e=>{
   if(a==="add")return openTask(null);
   if(a==="insclose"&&(e.target===b||b.tagName==="BUTTON")){$("#ins-root").innerHTML="";return}
   if(a==="insdoc")return openInsDoc();
+  if(a==="resettest"){if(!twice(b,"Confirm: start fresh"))return;const cur=site();if(!isTest(cur))return;const id="test-"+nid();
+    if(!await ctx.save("sites",id,null,TEST_DEF()))return;await ctx.save("sites",cur.id,S.sites.find(x=>x.id===cur.id)||null,{...(S.sites.find(x=>x.id===cur.id)||{}),removed:true});goSite(id);toast("Fresh test location ready.");return}
   if(a==="ins-dl")return SVTReport.download($("#ins-host"),insFile(),toast);
   if(a==="ins-print")return SVTReport.print($("#ins-host"),insFile(),toast);
   if(a==="rp-dl")return SVTReport.download($("#rp-host"),rpFile(site().id),toast);
@@ -616,13 +627,13 @@ document.addEventListener("click",async e=>{
   if(a==="copy"){const rows=[["Location","Category","Task #","Task","Individual Responsible","Target Completion Date","Status","Conference Call Notes"],...T.map(t=>[sname(site()),t.cat,t.num,one(t.text),owner(t),due(t),status(t),one(rec(t).notes)])];
     try{await navigator.clipboard.writeText(rows.map(r=>r.map(x=>String(x||"").replace(/\t/g," ")).join("\t")).join("\n"));toast("Copied. Paste into the Summary Checklist tab in Excel.")}catch(_){toast("Copy was blocked by the browser.")}}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){const ir=$("#ins-root");if(ir&&ir.innerHTML){ir.innerHTML="";return}$("#drawer-root").innerHTML=""}if(e.key==="Enter"&&e.target.matches("tr[data-task]"))openTask(e.target.dataset.task);if(e.key==="Enter"&&e.target.matches("tr[data-site]"))goSite(e.target.dataset.site,"overview")});
-function route(){let h=location.hash.slice(1);h=ALIAS[h]||h;view=VIEWS.some(v=>v[0]===h)?h:(ready&&sites().length>1?"locations":"overview");render();scrollTo(0,0)}
+function route(){let h=location.hash.slice(1);h=ALIAS[h]||h;view=VIEWS.some(v=>v[0]===h)?h:(ready&&sites().filter(x=>!isTest(x)).length>1?"locations":"overview");render();scrollTo(0,0)}
 addEventListener("hashchange",route);
 $("#srcnote").textContent=`Source: ${PLAN.source}`;
 (async()=>{try{ctx=await SVTStore.init({colls:Object.keys(S),lsKey:"svt-transition-db",server:location.protocol.startsWith("http")&&!window.claude,note:t=>$("#mode-note").textContent=t,toast})}catch(e){console.warn(e)}
   if(!ctx){$("#view").innerHTML='<div class="alert"><b>Shared data isn\'t available here</b><p>Sign in to claude.ai with an account this page is shared with.</p></div>';return}
   const pend=new Set(Object.keys(S)),timer=setTimeout(()=>{if(!ready){ready=true;route()}},10000);
-  Object.keys(S).forEach(c=>ctx.store.sub(c,rows=>{if(rows)S[c]=rows;pend.delete(c);if(!pend.size&&!ready){ready=true;clearTimeout(timer);route();return}if(ready)render()}));
+  Object.keys(S).forEach(c=>ctx.store.sub(c,rows=>{if(rows)S[c]=rows;pend.delete(c);if(!pend.size&&!ready){ready=true;clearTimeout(timer);route();ensureTest();return}if(ready)render()}));
 })();
 nav();
 }

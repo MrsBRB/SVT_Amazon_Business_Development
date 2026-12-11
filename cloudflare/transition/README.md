@@ -27,3 +27,5 @@ End-to-end test of the insurance flow against the real Worker and store (start f
 
 ## Backup
 `curl` the /api/db endpoint with a signed-in session, or use Cloudflare's Durable Object point-in-time recovery (30 days).
+
+Test Location walkthrough (with screenshots for the how-to guide): same local run with a fresh, empty `--persist-to` folder, then `node tools/transition_test_location_e2e.js` (screenshots go to transition/guides/howto/) and `node tools/transition_howto_pdf.js` (builds transition/guides/SVT-Captive-Transition-Hub-How-To-Guide.pdf).

@@ -20,7 +20,7 @@ ok(await p.locator(`tr[data-task="${k1}"] .chip.shared`).count()===1,'once-per-r
 // add location with copied owners
 await p.goto(url+'#locations');await p.waitForSelector('form[data-form="site"]');await p.fill('form[data-form="site"] input[name=name]','Tucson shop');await p.fill('form[data-form="site"] input[name=group]','Arizona');await p.fill('form[data-form="site"] input[name=goLive]','2027-04-01');
 await p.selectOption('form[data-form="site"] select[name=copy]',{index:1});await p.click('form[data-form="site"] button');await W(1500);
-ok((await p.inputValue('#sitesel'))!==''&&(await p.locator('#sitesel option').count())===2,'second location added and selected');
+ok((await p.inputValue('#sitesel'))!==''&&(await p.locator('#sitesel option').count())===3&&(await p.locator('#sitesel option:has-text("· test")').count())===1,'second location added and selected (plus the test location)');
 await p.goto(url+'#plan');await W();ok(await p.locator('section.cat:has(h2:text-is("Environmental")) td.ow:has-text("Megan")').count()>=10,'owners copied to new location');
 ok(await p.locator(`tr[data-task="${k1}"] .chip.c-done`).count()===1,'shared task shows Completed at second location');
 const r2=p.locator('section.cat:has(h2:text-is("Personnel")) tr[data-task]').first();const k2=await r2.getAttribute('data-task');ok(await p.locator(`tr[data-task="${k2}"] .chip`).first().innerText()!=='Completed','sanity');
