@@ -149,7 +149,8 @@ const FIX={"3.4":[-85,"Kick-off at the start of the 60 to 90 day window"],"3.6":
 const LONG=["1.1","1.3","2","2.4","1.8","4.1","4.2","4.3","5.4","6.1","6.2","6.8","6.9","6.10","6.13","9.1","9.2","9.3","9.6","9.7","9.10","10.3","12.1","16.2"];
 const AFTER={"10.4":"6.4","10.9":"10.4","11.1":"1.8","14.4":"14.2","14.3":"14.4","12.2":"12.1","11.6":"11.2","6.3":"6.2","1.9":"6.3","10.3":"10.2","5.3":"5.2","16.13":"5.4","3.6":"3.5","12.5":"12.2"};
 const MILES=[["3.4","Kick-off call"],["10.3","Tool order to Grainger"],["16.4","Week-before call"],["16.5","Day one"],["16.6","First billing review"],["5.5","30, 60, 90-day expenses"],["16.14","90-day review"],["16.13","RCE close"]];
-const PROP=[{key:"p3_10",num:"3.10",cat:"Pre Start Up",after:"3.9",text:"Complete the Insurance Location Template for the new location and email it to John Engelke and Gavin Kennedy before SVT occupies the building."},{key:"p16_15",num:"16.15",cat:"Final Preparation",after:"16.14",text:"Send Gavin Kennedy the go-live date and confirm coverage is in place before day one."}];
+const PROP=[{key:"p3_10",num:"3.10",cat:"Pre Start Up",after:"3.9",tpl:true,text:"Complete the Insurance Location Template for the new location and email it to John Engelke and Gavin Kennedy before SVT occupies the building."},{key:"p16_15",num:"16.15",cat:"Final Preparation",after:"16.14",text:"Send Gavin Kennedy the go-live date and confirm coverage is in place before day one."}];
+const TPL_COLS=["LOC #","BLDG #","Street Name & Number","City","ST","Zip Code","Occupancy","# of Stories","Const Type","Owned/Leased","Year Built","Auto Sprinkler System? What %?","Central Station Fire Alarm","Cost/Sq Ft","Total Bldg Sq. Ft.","Building Value"];
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slug=s=>"s-"+s.toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/-$/,"");
 const pos=d=>((d+90)/210*100);
@@ -195,6 +196,7 @@ function stepLi(t){
   if(LONG.includes(t.num))det.push(`<p>Long lead: permits, agreements, hiring or orders that take weeks. Worth starting early.</p>`);
   if(t.moved)det.push(`<p>Grouped here from ${esc(t.origCat)} in the workbook.</p>`);
   if(t.na)det.push(`<p>Marked N/A in the template.</p>`);
+  if(t.tpl)det.push(`<p><b>Insurance Location Template</b> (from Mike's Dec 10 email). One row per building, ${TPL_COLS.length} columns:</p><ul>${TPL_COLS.map(c=>`<li>${esc(c)}</li>`).join("")}</ul><p>Fill it in on the Hub's Site details page, then send it with John Engelke (VVG) and Gavin Kennedy (Brown & Brown) copied. The first one was LOC 792, 343 Axminister Dr., Fenton, MO 63026.</p>`);
   if(t.prop)det.push(`<p>Added to the Hub on Dec 10 at Mike's request. Pending Michelle and Megan's review of where it belongs, who owns it and the timing.</p>`);
   for(const l of t.links||[])det.push(l.url?`<p><b>Link:</b> <a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>${l.kind==="intranet"?" (SVT network only)":""}</p>`:`<p><b>See:</b> ${esc(l.label)}. ${esc(l.note||"")}</p>`);
   if(t.wbNote)det.push(`<p><b>Workbook note:</b> ${esc(t.wbNote)}</p>`);
@@ -237,7 +239,7 @@ function documentView(){
     h+=`<section class="${i?"pb":""}"><h2>Phase ${i+1}: ${esc(p.n)}</h2><p class="lead">${esc(p.d)}</p><p style="color:#5b6b7f;font-size:13px">${esc(winTxt(w))}</p>`;
     for(const c of p.cats){const L=byCat(c);
       h+=`<h3>${esc(c)} <small>${esc(winTxt(WIN[c]))} · ${L.length} steps</small></h3><div class="tw"><table><thead><tr><th>No.</th><th>Step</th><th>Timing and notes</th></tr></thead><tbody>${L.map(t=>{const ls=lines(t);const notes=[];
-        if(FIX[t.num])notes.push(esc(FIX[t.num][1]));if(AFTER[t.num])notes.push("After "+esc(AFTER[t.num]));if(t.moved)notes.push("From "+esc(t.origCat));if(t.na)notes.push("N/A in the template");if(t.prop)notes.push("Pending Michelle and Megan's review");
+        if(FIX[t.num])notes.push(esc(FIX[t.num][1]));if(AFTER[t.num])notes.push("After "+esc(AFTER[t.num]));if(t.moved)notes.push("From "+esc(t.origCat));if(t.na)notes.push("N/A in the template");if(t.tpl)notes.push("Template columns: "+TPL_COLS.map(esc).join(", ")+". Copy John Engelke (VVG) and Gavin Kennedy (Brown & Brown)");if(t.prop)notes.push("Pending Michelle and Megan's review");
         for(const l of t.links||[])notes.push(l.url?`${esc(l.label)}${l.kind==="intranet"?" (SVT network)":""}`:`See ${esc(l.label)}`);
         return `<tr class="${t.na?"na":""}${t.prop?" prop":""}"><td>${esc(t.num)}</td><td>${badges(t,1)}${esc(ls[0])}${ls.length>1?`<ul>${ls.slice(1).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</td><td>${notes.join(" · ")}</td></tr>`}).join("")}</tbody></table></div>`}
     h+=`</section>`});
