@@ -325,7 +325,7 @@ const LINKED={"Company Name":"customer","Target Start Date":"goLive"};
 const INS=[["loc","LOC #","Location number"],["bldg","BLDG #","Building number"],["street","Street Name & Number","Street name and number"],["city","CITY","City"],["st","ST","State"],["zip","ZIP CODE","ZIP code"],["occ","OCCUPANCY","Occupancy"],["stories","# of STORIES","Number of stories"],["const","CONST TYPE","Construction type"],["own","OWNED/LEASED","Owned or leased"],["year","YEAR BUILT","Year built"],["sprink","AUTO SPRINKLER SYSTEM? What %?","Auto sprinkler system? What %?"],["alarm","CENTRAL STATION FIRE ALARM","Central station fire alarm"],["cost","COST/ SQ FT","Cost per sq ft"],["sqft","TOTAL BLDG SQ. FT.","Total building sq ft"],["value","BUILDING Value","Building value"]];
 const INS_TO=[["John Engelke","VVG","john.engelke@vvg.com"],["Gavin Kennedy","Brown & Brown","gavin.kennedy@bbrown.com"]];
 /* The insurance tasks were added by the team as data, so match on wording and number rather than a fixed key. */
-const isIns=t=>/insur|engelke|location template/i.test(t.text||"")||(t.num==="3.10"&&/pre start/i.test(t.cat||""));
+const isIns=t=>/insur|engelke|gavin|location template|confirm coverage/i.test(t.text||"")||(t.num==="3.10"&&/pre start/i.test(t.cat||""));
 const num=v=>{const n=parseFloat(String(v||"").replace(/[$,\s]/g,""));return isFinite(n)?n:null};
 const insVals=(m=site())=>{const v={...(m.ins||{})};if(!v.loc&&m.location)v.loc=m.location;if(!v.value){const c=num(v.cost),q=num(v.sqft);if(c!==null&&q!==null)v.value=money(c*q)}return v};
 let goIns=false;

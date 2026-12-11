@@ -22,5 +22,8 @@ Cloudflare Access emails to approved addresses. There is no account and no passw
 ## Local test
 `npx wrangler dev --var DEV_EMAIL:you@example.com` then open http://localhost:8787. DEV_EMAIL only works on localhost.
 
+End-to-end test of the insurance flow against the real Worker and store (start from an empty `--persist-to` folder):
+`npx wrangler dev --local --port 8787 --var DEV_EMAIL:tester@example.com --persist-to /tmp/hub-test` then, from the repo root, `node tools/transition_insurance_e2e.js`.
+
 ## Backup
 `curl` the /api/db endpoint with a signed-in session, or use Cloudflare's Durable Object point-in-time recovery (30 days).
