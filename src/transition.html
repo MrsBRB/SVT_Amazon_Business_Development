@@ -71,6 +71,21 @@
 .sitepick{padding:14px 0 4px;display:grid;gap:6px}.sitepick label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--side-muted)}.sitepick select{padding:8px;font-weight:600}
 .check{display:flex!important;gap:8px;align-items:flex-start;font-size:13.5px;margin-top:12px}.check input{width:auto;margin-top:3px}
 .chip.shared{background:#fdf0dc;color:#8a5300}.fillown{display:inline-flex;gap:6px;align-items:center}.fillown input{width:120px;padding:6px}.ghost.sm{padding:5px 10px;min-height:0;font-size:12.5px}
+.insmodal{width:900px}.insprev{overflow:hidden;background:var(--gray);border-radius:6px}#ins-host{width:816px;transform-origin:0 0}
+.insdoc{color:#1d2733;font-size:12.5px;line-height:1.4}.insdoc header{background:#1c365e;color:#fff;padding:26px 44px 22px;border-bottom:5px solid #e01e2e;display:flex;gap:18px;align-items:center}
+.insdoc header img{height:48px;background:#fff;border-radius:6px;padding:5px 8px}.insdoc .eb{font:700 11px var(--f-head);letter-spacing:.08em;text-transform:uppercase;color:#d6dee8}
+.insdoc header h2{font:700 30px/1.05 var(--f-head);color:#fff;margin:3px 0}.insdoc header p{margin:0;color:#d6dee8;font-size:14px}
+.insdoc .ib{padding:20px 44px 0;flex:1 1 auto;min-height:0}.insdoc header{flex:none}.insdoc .meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;padding-bottom:14px;border-bottom:1px solid #dde3ea}.insdoc .meta span,.insdoc .ask span{display:block;font-size:10.5px;color:#5b6b7f;font-weight:600}
+.insdoc .ask{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:12px;margin:16px 0 12px}.insdoc .ask>div{background:#f1f4f8;border-radius:6px;padding:10px 14px}.insdoc .ask b{font-size:15px;color:#1c365e;display:block}.insdoc .ask small{display:block;color:#5b6b7f;font-size:10.5px}
+.insdoc .ask .big{background:#1c365e}.insdoc .ask .big span,.insdoc .ask .big small{color:#d6dee8}.insdoc .ask .big b{color:#fff;font:700 24px/1.1 var(--f-head)}
+.insdoc .lead{margin:0 0 12px;font-size:13px}.insdoc h3{font:700 15px var(--f-head);color:#1c365e;border-bottom:2px solid #1c365e;padding-bottom:3px;margin:0 0 6px}
+.insdoc .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px}.insdoc dl{display:grid;grid-template-columns:150px 1fr;gap:4px 10px;margin:0}.insdoc dt{color:#5b6b7f}.insdoc dd{margin:0;font-weight:600;color:#1c365e}
+.insdoc .tbc{color:#a0121c;font-weight:400}.insdoc .notes{margin-top:12px}.insdoc .notes p{margin:0}.insdoc section+section{margin-top:0}.insdoc .ib>section{margin-top:22px}.insdoc .cols{margin-top:6px}.insdoc dl{row-gap:7px}
+.insdoc table{width:100%;border-collapse:collapse;font-size:8px}.insdoc th,.insdoc td{border:1px solid #1d2733;padding:3px 2px;text-align:center;vertical-align:middle;overflow-wrap:normal;word-break:normal}.insdoc th{background:#e8eef6;font-weight:700;color:#1d2733}
+.insdoc .ft{flex:none;padding:10px 0 22px;font-size:10.5px;color:#5b6b7f;border-top:1px solid #dde3ea;margin:0 44px}
+.insbox{border:1px solid var(--line);border-radius:8px;padding:12px 14px 14px;margin:14px 0 0}.insbox legend{font:700 16px var(--f-head);color:var(--ink);padding:0 6px}.modal .insbox .insgrid label{margin:0}.modal .insbox .insgrid input{margin-top:4px}
+.insview{display:grid;grid-template-columns:repeat(2,minmax(0,190px) minmax(0,1fr));gap:4px 12px;margin:0 0 6px;font-size:14px}.insview dt{color:var(--muted)}.insview dd{margin:0;font-weight:600}
+@media(max-width:700px){.insview{grid-template-columns:minmax(0,150px) minmax(0,1fr)}}
 .insgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px 14px}.insgrid label{display:grid;gap:4px;font-size:13px}
 .tt tr[data-site]{cursor:pointer}.cd-sum{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:6px 0 4px;font-size:14px}.cd-sum dt{color:#d6dee8}.cd-sum dd{margin:0;color:#fff;font-weight:600}.cd-btn{background:var(--red);color:#fff;font-weight:700;border-radius:4px;min-height:40px;display:grid;place-items:center;text-decoration:none;margin-top:6px}.wblinks{margin-top:12px;font-size:13.5px;background:var(--gray);border-radius:6px;padding:10px 12px;display:grid;gap:6px;overflow-wrap:anywhere}.wblinks code{font-size:12px}
 .filters input[type=checkbox]{flex:none;min-width:0;width:auto}.filters .check{white-space:nowrap;align-items:center}.cksec{border-top:1px solid var(--line-2)}.cksec>summary{padding:10px 18px;color:var(--ink)}.ck td{padding:7px 12px}.ck select,.ck input{padding:6px;width:100%}
@@ -313,6 +328,29 @@ const isIns=t=>/insurance/i.test(t.text||"");
 const num=v=>{const n=parseFloat(String(v||"").replace(/[$,\s]/g,""));return isFinite(n)?n:null};
 const insVals=(m=site())=>{const v={...(m.ins||{})};if(!v.loc&&m.location)v.loc=m.location;if(!v.value){const c=num(v.cost),q=num(v.sqft);if(c!==null&&q!==null)v.value=money(c*q)}return v};
 let goIns=false;
+/* Current template values, including edits not yet saved. */
+const insForm=()=>{const d=$("#f"),f=d&&d.querySelector('[name="ins_loc"]')?d:$('#view form[data-form="ins"]'),m=site();if(!f)return insVals(m);const fv={};for(const[k,x]of new FormData(f)){const n=k.replace(/^ins_/,"");if(f===d&&!k.startsWith("ins_"))continue;fv[n]=x}const ins={...(m.ins||{})};Object.entries(fv).forEach(([k,x])=>{x=String(x).trim();if(x)ins[k]=x;else delete ins[k]});return insVals({...m,ins})};
+/* One-page summary for the insurance broker (letter size, same 816x1056 page as the progress report so SVTReport can save it). */
+function insDoc(v,m=site()){const tbc='<i class="tbc">To be confirmed</i>',val=k=>String(v[k]||"").trim()?esc(v[k]):tbc;
+  const addr=[v.street,[v.city,[v.st,v.zip].filter(Boolean).join(" ")].filter(Boolean).join(", ")].filter(Boolean).join(", ");
+  const grp=(h,ks)=>`<section><h3>${h}</h3><dl>${ks.map(k=>{const f=INS.find(x=>x[0]===k);return `<dt>${esc(f[2])}</dt><dd>${val(k)}</dd>`}).join("")}</dl></section>`;
+  const blank=INS.filter(([k])=>!String(v[k]||"").trim()).length;
+  return `<div class="rp insdoc"><header><img src="${$(".brand img").src}" alt="SVT Fleet Solutions"><div><div class="eb">New location · property information</div><h2>Insurance Location Submission</h2><p>${v.loc?`LOC ${esc(v.loc)} · `:""}${addr?esc(addr):"Address to be confirmed"}</p></div></header>
+  <div class="ib"><div class="meta"><div><span>To</span><b>${esc(INS_TO[1][0])}</b>, ${esc(INS_TO[1][1])}</div><div><span>Copy</span><b>${esc(INS_TO[0][0])}</b>, ${esc(INS_TO[0][1])}</div><div><span>From</span><b>SVT Fleet Solutions</b>${ctx.me&&ctx.me.name?`, ${esc(ctx.me.name)}`:""}</div><div><span>Date</span><b>${fmt(today())}</b></div></div>
+  <div class="ask"><div><span>Location</span><b>${esc(sname(m))}</b>${m.customer?`<small>Customer: ${esc(m.customer)}</small>`:""}</div><div><span>Coverage needed from</span><b>${m.goLive?fmt(m.goLive):"To be confirmed"}</b><small>SVT start date at this location</small></div><div class="big"><span>Building value</span><b>${String(v.value||"").trim()?esc(v.value):"To be confirmed"}</b>${v.cost&&v.sqft?`<small>${num(v.cost)!==null?money(num(v.cost)):esc(v.cost)} per sq ft × ${esc(v.sqft)} sq ft</small>`:""}</div></div>
+  <p class="lead">Please add this location to SVT Fleet Solutions' coverage, effective before SVT occupies the building, and confirm once coverage is in place.${blank?` Items marked to be confirmed will follow.`:""}</p>
+  <div class="cols">${grp("Location",["loc","bldg","street","city","st","zip"])}${grp("Building",["occ","stories","const","own","year"])}${grp("Fire protection",["sprink","alarm"])}${grp("Values",["cost","sqft","value"])}</div>
+  ${v.notes?`<section class="notes"><h3>Notes</h3><p>${esc(v.notes)}</p></section>`:""}
+  <section><h3>Template row</h3><table><thead><tr>${INS.map(([,h])=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody><tr>${INS.map(([k])=>`<td>${esc(v[k]||"")}</td>`).join("")}</tr></tbody></table></section></div>
+  <div class="ft">SVT Fleet Solutions · Insurance Location Template · Prepared ${fmt(today())}</div></div>`}
+function openInsDoc(){const v=insForm(),m=site(),blank=INS.filter(([k])=>!String(v[k]||"").trim()).length;
+  let root=$("#ins-root");if(!root){root=document.createElement("div");root.id="ins-root";document.body.appendChild(root)}
+  root.innerHTML=`<div class="overlay" data-act="insclose" style="z-index:60"><section class="modal insmodal" role="dialog" aria-modal="true" aria-labelledby="ih"><div class="between"><h2 id="ih" tabindex="-1">One-page summary for insurance</h2><button type="button" data-act="insclose">Close</button></div>
+  <p class="sub">${blank?`<b>${blank} of ${INS.length} fields are still blank</b> and show as "To be confirmed". `:"All fields filled. "}Built from the Insurance Location Template for ${esc(sname(m))}. Attach the PDF to the email to Gavin and John.</p>
+  <div class="actions" style="margin:0 0 12px"><button class="primary" data-act="ins-dl">Download PDF</button><button class="ghost" data-act="ins-print">Print</button></div>
+  <div class="insprev"><div id="ins-host">${insDoc(v,m)}</div></div></section></div>`;
+  const fitPrev=()=>{const w=$(".insprev"),h=$("#ins-host");if(!w||!h)return;const k=Math.min(1,w.clientWidth/816);h.style.transform=`scale(${k})`;w.style.height=(1056*k)+"px"};fitPrev();$("#ih").focus()}
+const insFile=()=>{const v=insForm();return `Insurance-Location-${(v.loc||sname(site())).replace(/[^A-Za-z0-9]+/g,"-")}.pdf`};
 function vDetails(){const m=site(),I=m.info||{},val=fl=>LINKED[fl]?(m[LINKED[fl]]||I[fl]||""):(I[fl]||"");
   const flds=PLAN.info.flatMap(x=>x.fields),n=flds.length+3,f=flds.filter(fl=>String(val(fl)).trim()).length+[m.name,m.location,m.group].filter(Boolean).length;
   const inp=(fl,v,name)=>{const long=/Address|Requirements|Equipment|explain|Scope/i.test(fl);return `<label>${esc(fl)}${long?`<textarea name="${esc(name||fl)}" rows="2">${esc(v)}</textarea>`:`<input name="${esc(name||fl)}" value="${esc(v)}"${/Date$/.test(fl)?' type="date"':""}${name==="group"?' list="groups" placeholder="e.g. Arizona"':""}>`}${fl==="Target Start Date"?`<small>This is the go-live date. The countdown and suggested dates count from it.</small>`:""}</label>`};
@@ -320,10 +358,16 @@ function vDetails(){const m=site(),I=m.info||{},val=fl=>LINKED[fl]?(m[LINKED[fl]
   `<form data-form="info"><div class="grid2 even"><div class="panel"><h2>Location</h2><div class="stack">${inp("Location name",m.name||"","name")}<div class="twocol">${inp("Location code",m.location||"","location")}${inp("Rollout",m.group||"","group")}</div>${inp("Target Start Date",val("Target Start Date"),"goLive")}</div></div>
   ${PLAN.info.map(sec=>`<div class="panel"><h2>${esc(sec.section)}</h2><div class="stack">${sec.fields.filter(fl=>fl!=="Target Start Date").map(fl=>inp(fl,val(fl),LINKED[fl])).join("")}</div></div>`).join("")}</div>
   <div class="actions"><button class="primary">Save site details</button>${sites().length>1&&!m.virtual?`<button type="button" class="lnk" style="margin-left:auto" data-rmsite="${m.id}">Remove this location</button>`:""}</div></form>
-  ${(()=>{const v=insVals(m),done=INS.filter(([k])=>String(v[k]||"").trim()).length;return `<div class="panel" style="margin-top:18px" id="insurance"><div class="between"><h2>Insurance Location Template</h2><span class="sub" style="margin:0">${done} of ${INS.length} filled${m.ins&&m.ins.sent?` · sent ${fmt(m.ins.sent)}`:""}</span></div>
+  ${(()=>{const v=insVals(m),done=INS.filter(([k])=>String(v[k]||"").trim()).length,it=(build(),ALL.find(t=>isIns(t)&&!t.removed&&/template/i.test(t.text)))||ALL.find(t=>isIns(t)&&!t.removed);
+  const head=`<div class="between"><h2>Insurance Location Template</h2><span class="sub" style="margin:0">${done} of ${INS.length} filled${m.ins&&m.ins.sent?` · sent ${fmt(m.ins.sent)}`:""}</span></div>`;
+  if(it)return `<div class="panel" style="margin-top:18px" id="insurance">${head}<p class="sub">Filled in on task ${esc(it.num)} and copied here when the task is saved.${done?"":" Nothing entered yet."}</p>
+  ${done?`<dl class="insview">${INS.map(([k,h,l])=>`<dt>${esc(l)}</dt><dd>${String(v[k]||"").trim()?esc(v[k]):'<span class="sub">blank</span>'}</dd>`).join("")}${(m.ins||{}).notes?`<dt>Notes</dt><dd>${esc(m.ins.notes)}</dd>`:""}</dl>`:""}
+  <div class="actions"><button type="button" class="ghost" data-opentask="${it.key}">Open task ${esc(it.num)}</button>${done?`<button type="button" class="ghost" data-act="copyins">Copy for email</button><button type="button" class="ghost" data-act="insdoc">One-page summary (PDF)</button>`:""}</div></div>`;
+  return `<div class="panel" style="margin-top:18px" id="insurance">${head}
   <p class="sub">A required step for every new location (Mike, Dec 10). Fill this in, then email it with ${INS_TO.map(([n,o,e])=>`${esc(n)} (${esc(o)}, ${esc(e)})`).join(" and ")} copied. Insurance needs it before SVT occupies the building. Building value fills itself from cost per sq ft times total sq ft.</p>
   <form data-form="ins"><div class="insgrid">${INS.map(([k,h,l])=>`<label>${esc(l)}<input name="${k}" value="${esc(v[k]||"")}"${k==="own"?' placeholder="e.g. Customer owned / SVT occupied"':k==="loc"?' placeholder="From the location code"':""}></label>`).join("")}<label>Date sent to insurance<input type="date" name="sent" value="${esc((m.ins||{}).sent||"")}"></label></div>
-  <div class="actions"><button class="primary">Save template</button><button type="button" class="ghost" data-act="copyins">Copy for email</button></div></form></div>`})()}
+  <label style="display:grid;gap:4px;font-size:13px;margin-top:10px">Notes for insurance (optional)<textarea name="notes" rows="2" placeholder="Anything the broker should know, such as a second building or a planned move-in date">${esc((m.ins||{}).notes||"")}</textarea></label>
+  <div class="actions"><button class="primary">Save template</button><button type="button" class="ghost" data-act="copyins">Copy for email</button><button type="button" class="ghost" data-act="insdoc">One-page summary (PDF)</button></div></form></div>`})()}
   <div class="panel" style="margin-top:18px" id="closeout"><h2>After go-live: close-out</h2>${m.closedAt?`<p>Closed out on <b>${fmt(m.closedAt)}</b>${m.closedBy?` by ${esc(m.closedBy)}`:""}. The location keeps the checklist as it was that day.</p>${m.lessons?`<p><b>Lessons learned:</b> ${esc(m.lessons)}</p>`:""}${m.changes?`<p><b>Suggested changes to the master checklist:</b> ${esc(m.changes)}</p>`:""}<div class="actions"><button class="ghost" data-act="reopen">Reopen this transition</button></div>`:
   `<p class="sub">The location stays active through the post-go-live tasks (the 90-day review in 16.14 and the RCE close in 16.13). When those are done, close it out here. Closing out moves it to the Closed out list on All locations, keeps its checklist exactly as it was, and sends the lessons below to the master checklist's owner on Brooke's initial feedback.</p>
   ${(()=>{const o=T.filter(t=>open(t)).length;return o?`<p class="sub"><b>${plural(o,"task")} still open.</b> Mark them Completed or N/A first, or close out anyway.</p>`:""})()}
@@ -463,7 +507,10 @@ function openTask(key,newCat){build();const isNew=!key,cat0=newCat||F.cat||CATS[
   <label>Waiting on<input name="waitingOn" value="${esc(r.waitingOn||"")}" placeholder="e.g. customer fleet list"></label>
   <label>Conference call notes<textarea name="notes" rows="3" placeholder="Current state, decisions, next step">${esc(r.notes||"")}</textarea></label>
   ${t.links&&t.links.length||t.wbNote?`<div class="wblinks"><b>From the workbook</b>${(t.links||[]).map(l=>l.kind==="tab"?`<div>See the <a href="#checks" data-close="1">${esc(l.label)}</a> (Site checklists). <span class="sub">${esc(l.note)}</span></div>`:l.kind==="intranet"?`<div><span class="sub">Link to the original template company's intranet (“infocenter”). It won't open for SVT, so it's worth replacing with SVT's own document:</span><br><code>${esc(clip(l.url,90))}</code></div>`:`<div><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.url)}</a></div>`).join("")}${t.wbNote?`<div>Note in the workbook: “${esc(t.wbNote)}”</div>`:""}</div>`:""}
-  ${!isNew&&isIns(t)?`<div class="wblinks"><b>Insurance Location Template</b><div>Fill it in on <a href="#details" data-close="1" data-ins="1">Site details</a>, then use Copy for email and send it with ${INS_TO.map(([n,o])=>`${esc(n)} (${esc(o)})`).join(" and ")} copied.${S0.ins&&S0.ins.sent?` <span class="sub">Sent ${fmt(S0.ins.sent)}.</span>`:""}</div></div>`:""}
+  ${!isNew&&isIns(t)?(()=>{const v=insVals(S0);return `<fieldset class="insbox"><legend>Insurance Location Template</legend><p class="sub" style="margin:0 0 10px">Required for every new location (Mike, Dec 10). Fill it in here and email it with ${INS_TO.map(([n,o])=>`${esc(n)} (${esc(o)})`).join(" and ")} copied. Saving the task fills in Site details for ${esc(sname(S0))}. Building value works itself out from cost per sq ft times total sq ft.</p>
+  <div class="insgrid">${INS.map(([k,h,l])=>`<label>${esc(l)}<input name="ins_${k}" value="${esc(v[k]||"")}"${k==="own"?' placeholder="e.g. Customer owned / SVT occupied"':""}></label>`).join("")}<label>Date sent to insurance<input type="date" name="ins_sent" value="${esc((S0.ins||{}).sent||"")}"></label></div>
+  <label>Notes for insurance (optional)<textarea name="ins_notes" rows="2" placeholder="Anything the broker should know">${esc((S0.ins||{}).notes||"")}</textarea></label>
+  <div class="actions" style="margin-top:10px"><button type="button" class="ghost" data-act="copyins">Copy for email</button><button type="button" class="ghost" data-act="insdoc">One-page summary (PDF)</button></div></fieldset>`})():""}
   <label>Add an update<input name="update" placeholder="Logged with your name and today's date"></label>
   ${isNew?`<label class="check"><input type="checkbox" name="only"> For ${esc(sname(S0))} only (leave unticked to add it to the master checklist for every location)</label>`:""}
   ${grp&&!t.siteOnly&&!frozen?`<label class="check"><input type="checkbox" name="shared"${t.shared?" checked":""}> Done once for the whole ${esc(grp)} rollout (owner, date and status are shared by every ${esc(grp)} location)</label>`:""}
@@ -474,8 +521,15 @@ function openTask(key,newCat){build();const isNew=!key,cat0=newCat||F.cat||CATS[
   (isNew?$("#f textarea"):$("#dh")).focus();
   $("#f").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f));const text=v.text.trim(),cat=v.cat.trim()||t.cat,upd=v.update.trim(),shared=!!v.shared;
     if(!text)return toast("Add the task wording first.");
+    let insChanged=false;if(!isNew&&isIns(t)&&"ins_loc" in v){const ins={};for(const[k,x]of Object.entries(v))if(k.startsWith("ins_")&&String(x).trim())ins[k.slice(4)]=String(x).trim();
+      if(v.status==="Completed"&&!ins.sent)ins.sent=today();
+      const cur=S.sites.find(x=>x.id===sid)||null,base=cur||(S0.virtual?{}:{}),info={...(base.info||S0.info||{})},patch={ins};
+      if(ins.loc&&!(base.location||S0.location))patch.location=ins.loc;
+      const addr=[ins.street,[ins.city,[ins.st,ins.zip].filter(Boolean).join(" ")].filter(Boolean).join(", ")].filter(Boolean).join(", ");
+      if(addr&&!info["Company address"]){info["Company address"]=addr;patch.info=info}
+      if(JSON.stringify(ins)!==JSON.stringify(S0.ins||{})||patch.location||patch.info){if(!await ctx.save("sites",sid,cur,{...(cur||{}),...patch}))return;insChanged=true}}
     const fields={owner:v.owner.trim(),status:v.status,due:v.due,waitingOn:v.waitingOn.trim(),notes:v.notes.trim()};
-    const pch=[];if(fields.status!==(isNew?"Not started":status(t)))pch.push("status "+fields.status);if(fields.owner!==(r.owner||""))pch.push("owner "+(fields.owner||"none"));if(fields.due!==(r.due||""))pch.push("target "+(fmt(fields.due)||"none"));if(fields.waitingOn!==(r.waitingOn||""))pch.push("waiting on "+(fields.waitingOn||"nothing"));if(fields.notes!==(r.notes||""))pch.push("notes updated");if(upd)pch.push(`“${upd}”`);
+    const pch=[];if(fields.status!==(isNew?"Not started":status(t)))pch.push("status "+fields.status);if(fields.owner!==(r.owner||""))pch.push("owner "+(fields.owner||"none"));if(fields.due!==(r.due||""))pch.push("target "+(fmt(fields.due)||"none"));if(fields.waitingOn!==(r.waitingOn||""))pch.push("waiting on "+(fields.waitingOn||"nothing"));if(fields.notes!==(r.notes||""))pch.push("notes updated");if(upd)pch.push(`“${upd}”`);if(insChanged)pch.push("Insurance Location Template updated");
     if(isNew){const id="c"+nid(),only=!!v.only;if(!await ctx.save("tasks",id,null,{custom:true,num:nextNum(cat),text,cat,siteOnly:only?sid:"",shared:shared&&!only,history:[ctx.hist(`added the task${only?" for "+sname(S0)+" only":""}`)]}))return;
       if(pch.length){const tt={key:id,shared:shared&&!only};await ctx.save("progress",pid(scope(tt,sid),id),null,{...fields,history:[ctx.hist(pch.join(", "))]})}
       $("#drawer-root").innerHTML="";toast(only?`Task added for ${sname(S0)}.`:"Task added to the master checklist for every location.");return}
@@ -524,12 +578,13 @@ document.addEventListener("click",async e=>{
   const stt=e.target.closest("[data-site-task]");if(stt){const [s,k]=stt.dataset.siteTask.split("|");SITE=s;try{localStorage.setItem(SITEKEY,s)}catch(_){}build();return openTask(k)}
   if(e.target.closest("a[data-ins]")){goIns=true;setTimeout(()=>{const el=$("#insurance");if(el)el.scrollIntoView({block:"start"})},350)}
   if(e.target.closest("a[data-close]"))$("#drawer-root").innerHTML="";
-  if(e.target.closest('[data-act="copyins"]')){const f=$('#view form[data-form="ins"]'),fv=Object.fromEntries(new FormData(f));const m0={...site(),ins:{...(site().ins||{}),...Object.fromEntries(Object.entries(fv).filter(([k,x])=>String(x).trim()))}};if(!fv.value)delete m0.ins.value;const v=insVals(m0);
+  if(e.target.closest('[data-act="copyins"]')){const v=insForm();
     const td='style="border:1px solid #000;padding:2px 6px;text-align:center"';const html=`<table style="border-collapse:collapse;font-family:Calibri,Arial,sans-serif;font-size:11pt"><tr>${INS.map(([,h])=>`<th ${td}>${esc(h)}</th>`).join("")}</tr><tr>${INS.map(([k])=>`<td ${td}>${esc(v[k]||"")}</td>`).join("")}</tr></table>`;
     const text=INS.map(([,h])=>h).join("\t")+"\n"+INS.map(([k])=>v[k]||"").join("\t");
     (async()=>{try{await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([html],{type:"text/html"}),"text/plain":new Blob([text],{type:"text/plain"})})]);toast("Copied. Paste it into the email to John and Gavin.")}catch(_){try{await navigator.clipboard.writeText(text);toast("Copied as text. Paste it into the email to John and Gavin.")}catch(__){toast("Copy was blocked by the browser. Select the fields and copy them by hand.")}}})();return}
   const jp=e.target.closest("[data-jump]");if(jp){e.preventDefault();const n=document.getElementById(jp.dataset.jump);if(n){n.scrollIntoView({block:"start"});const i=n.querySelector("input");if(i)i.focus()}return}
   const tr=e.target.closest("[data-task]");if(tr&&!e.target.closest("a,button,select,input,form"))return openTask(tr.dataset.task);
+  const ot=e.target.closest("[data-opentask]");if(ot)return openTask(ot.dataset.opentask);
   const tn=e.target.closest("[data-tasknum]");if(tn){build();const t=ALL.find(x=>x.num===tn.dataset.tasknum);return t?openTask(t.key):toast("Task "+tn.dataset.tasknum+" isn't in the checklist.")}
   const ad=e.target.closest("[data-add]");if(ad)return openTask(null,ad.dataset.add);
   const fo=e.target.closest("[data-fillown]");if(fo){const c=fo.dataset.fillown,inp=document.querySelector(`input[data-ownfor="${CSS.escape(c)}"]`),o=inp&&inp.value.trim();if(!o)return toast("Type or pick an owner first.");
@@ -542,6 +597,10 @@ document.addEventListener("click",async e=>{
   const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
   if(a==="scrim"&&e.target===b||a==="close"){$("#drawer-root").innerHTML="";return}
   if(a==="add")return openTask(null);
+  if(a==="insclose"&&(e.target===b||b.tagName==="BUTTON")){$("#ins-root").innerHTML="";return}
+  if(a==="insdoc")return openInsDoc();
+  if(a==="ins-dl")return SVTReport.download($("#ins-host"),insFile(),toast);
+  if(a==="ins-print")return SVTReport.print($("#ins-host"),insFile(),toast);
   if(a==="rp-dl")return SVTReport.download($("#rp-host"),rpFile(site().id),toast);
   if(a==="rp-print")return SVTReport.print($("#rp-host"),rpFile(site().id),toast);
   if(a==="rp-all"){const keep=site().id;b.disabled=true;for(const s of activeSites()){goSite(s.id);await SVTReport.download($("#rp-host"),rpFile(s.id),toast)}goSite(keep);return}
@@ -555,7 +614,7 @@ document.addEventListener("click",async e=>{
     b.disabled=true;let n=0;for(const t of L)if(await setProg(t,site().id,{due:suggested(t)},"target "+fmt(suggested(t))+" (from suggested timeline)"))n++;toast(`${n} tasks dated from the suggested timeline. Adjust any that don't fit.`);return}
   if(a==="copy"){const rows=[["Location","Category","Task #","Task","Individual Responsible","Target Completion Date","Status","Conference Call Notes"],...T.map(t=>[sname(site()),t.cat,t.num,one(t.text),owner(t),due(t),status(t),one(rec(t).notes)])];
     try{await navigator.clipboard.writeText(rows.map(r=>r.map(x=>String(x||"").replace(/\t/g," ")).join("\t")).join("\n"));toast("Copied. Paste into the Summary Checklist tab in Excel.")}catch(_){toast("Copy was blocked by the browser.")}}});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#drawer-root").innerHTML="";if(e.key==="Enter"&&e.target.matches("tr[data-task]"))openTask(e.target.dataset.task);if(e.key==="Enter"&&e.target.matches("tr[data-site]"))goSite(e.target.dataset.site,"overview")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const ir=$("#ins-root");if(ir&&ir.innerHTML){ir.innerHTML="";return}$("#drawer-root").innerHTML=""}if(e.key==="Enter"&&e.target.matches("tr[data-task]"))openTask(e.target.dataset.task);if(e.key==="Enter"&&e.target.matches("tr[data-site]"))goSite(e.target.dataset.site,"overview")});
 function route(){let h=location.hash.slice(1);h=ALIAS[h]||h;view=VIEWS.some(v=>v[0]===h)?h:(ready&&sites().length>1?"locations":"overview");render();scrollTo(0,0)}
 addEventListener("hashchange",route);
 $("#srcnote").textContent=`Source: ${PLAN.source}`;

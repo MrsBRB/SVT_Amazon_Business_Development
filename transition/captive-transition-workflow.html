@@ -214,7 +214,7 @@ function stepLi(t){
   if(LONG.includes(t.num))det.push(`<p>Long lead: permits, agreements, hiring or orders that take weeks. Worth starting early.</p>`);
   if(t.moved)det.push(`<p>Grouped here from ${esc(t.origCat)} in the workbook.</p>`);
   if(t.na)det.push(`<p>Marked N/A in the template.</p>`);
-  if(t.tpl)det.push(`<p><b>Insurance Location Template</b> (from Mike's Dec 10 email). One row per building, ${TPL_COLS.length} columns:</p><ul>${TPL_COLS.map(c=>`<li>${esc(c)}</li>`).join("")}</ul><p>Fill it in on the Hub's Site details page, then send it with John Engelke (VVG) and Gavin Kennedy (Brown & Brown) copied. The first one was LOC 792, 343 Axminister Dr., Fenton, MO 63026.</p>`);
+  if(t.tpl)det.push(`<p><b>Insurance Location Template</b> (from Mike's Dec 10 email). One row per building, ${TPL_COLS.length} columns:</p><ul>${TPL_COLS.map(c=>`<li>${esc(c)}</li>`).join("")}</ul><p>Fill it in on the task itself in the Hub (saving fills in Site details), then send it, or attach the one-page summary PDF, with John Engelke (VVG) and Gavin Kennedy (Brown & Brown) copied. The first one was LOC 792, 343 Axminister Dr., Fenton, MO 63026.</p>`);
   if(t.prop)det.push(`<p>Added to the Hub on Dec 10 at Mike's request. Pending Michelle and Megan's review of where it belongs, who owns it and the timing.</p>`);
   for(const l of t.links||[])det.push(l.url?`<p><b>Link:</b> <a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>${l.kind==="intranet"?" (SVT network only)":""}</p>`:`<p><b>See:</b> ${esc(l.label)}. ${esc(l.note||"")}</p>`);
   if(t.wbNote)det.push(`<p><b>Workbook note:</b> ${esc(t.wbNote)}</p>`);
