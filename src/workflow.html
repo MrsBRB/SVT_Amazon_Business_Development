@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Captive transition workflow</title>
+<meta name="claude:search" content="A visual workflow of a captive customer site transition plan: five phases and fifteen stages laid out on a timeline from 90 days before go-live to 120 days after. Click a stage to drill into its numbered steps, timing and hand-offs, or switch to a formatted document view for reading and printing. Looks like a Gantt chart with a step-by-step flow panel, in navy and red.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f8,#0f1a2b);--card:light-dark(#fff,#16243a);--ink:light-dark(#1c2a3d,#e6edf6);--navy:#1c365e;--head:light-dark(#1c365e,#e6edf6);--red:light-dark(#d01a2a,#ff5a66);--mut:light-dark(#5b6b7f,#a3b1c3);--line:light-dark(#dde3ea,#2a3a54);--tint:light-dark(#e8eef6,#22344f);--bar:light-dark(#1c365e,#6f95cf);--amber:light-dark(#8a5300,#f2b35c);--amberbg:light-dark(#fdf0dc,#3a2a12);--h:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Source Sans 3',Arial,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h1,h2,h3{font-family:var(--h);line-height:1.05;margin:0}
+.pad{padding-inline:max(4vw,16px)}
+.top{background:#1c365e;color:#fff;padding-block:22px 0}
+.brand{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.brand img{height:44px;background:#fff;border-radius:6px;padding:5px 8px}
+.top h1{font-size:clamp(32px,4.6vw,48px);color:#fff}
+.top p{margin:6px 0 0;color:#d6dee8;max-width:70ch}
+.tabs{display:flex;gap:4px;margin-top:18px}
+.tabs button{background:transparent;border:0;color:#d6dee8;padding:12px 18px;min-height:44px;font-weight:700;border-radius:6px 6px 0 0}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--head)}
+main{max-width:1320px;margin:0 auto;padding-block:22px 48px}
+.phases{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-bottom:18px}
+.ph{background:var(--card);border:0;text-align:left;padding:12px 22px 12px 16px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%,10px 50%);min-height:92px}
+.ph:first-child{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%)}
+.ph b{display:block;font:700 19px/1.1 var(--h);color:var(--head)}
+.ph span{font-size:13px;color:var(--mut)}
+.ph.on{background:var(--navy)}.ph.on b{color:#fff}.ph.on span{color:#d6dee8}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.card{background:var(--card);border-radius:10px;padding:18px 20px}
+.card>h2{font-size:24px;color:var(--head)}
+.sub{color:var(--mut);font-size:14px;margin:4px 0 12px}
+.axis,.row{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:10px;align-items:center}
+.axis .scale{position:relative;height:22px;font-size:13px;color:var(--mut)}
+.axis .scale i{position:absolute;transform:translateX(-50%);font-style:normal;white-space:nowrap}
+.axis .scale i.gl{color:var(--red);font-weight:700}
+.pgroup{margin-top:10px;font:700 13px var(--h);color:var(--mut);letter-spacing:.02em;border-top:1px solid var(--line);padding-top:6px}
+.row{width:100%;border:0;background:transparent;text-align:left;padding:4px 0;border-radius:6px;min-height:36px}
+.row:hover .nm,.row.on .nm{color:var(--red)}
+.row .nm{font-size:14px;font-weight:600;line-height:1.2}
+.track{position:relative;height:24px;background:repeating-linear-gradient(90deg,transparent 0 calc(14.2857% - 1px),var(--line) calc(14.2857% - 1px) 14.2857%)}
+.track .gl{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--red);left:42.857%}
+.track .b{position:absolute;top:3px;bottom:3px;background:var(--bar);border-radius:4px;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;padding-inline:6px;white-space:nowrap;overflow:hidden}
+.row.on .b{background:var(--red)}
+.track .out{position:absolute;top:50%;transform:translateY(-50%);font-size:12px;font-weight:700;color:var(--mut);padding-left:6px;white-space:nowrap}.doc .gantt .out{font-size:10px;color:#5b6b7f}
+.track .m{position:absolute;top:50%;width:10px;height:10px;background:var(--card);border:2px solid var(--red);transform:translate(-50%,-50%) rotate(45deg)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin-top:14px}
+.key i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.drill{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+.crumb{font-size:13px;color:var(--mut);font-weight:600}
+.drill h2{font-size:30px;color:var(--head);margin:4px 0 2px}
+.nav{display:flex;gap:8px;margin:10px 0 4px;flex-wrap:wrap}
+.nav button,.tool button{background:var(--tint);border:0;border-radius:6px;padding:8px 12px;min-height:40px;font-weight:600;font-size:14px}
+.steps{list-style:none;margin:12px 0 0;padding:0;position:relative}
+.steps:before{content:"";position:absolute;left:19px;top:14px;bottom:14px;width:2px;background:var(--line)}
+.st{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;padding:6px 0}
+.st .n{width:40px;height:28px;border-radius:14px;background:var(--navy);color:#fff;font:700 13px/28px var(--h);text-align:center;position:relative}
+.st.na .n{background:var(--mut)}.st.prop .n{background:var(--amber)}
+.st>div>button{border:0;background:transparent;text-align:left;padding:3px 0;font-weight:600;line-height:1.35;width:100%}
+.st.na>div>button{color:var(--mut);text-decoration:line-through}
+.bd{display:inline-block;font-size:12px;font-weight:700;border-radius:4px;padding:1px 7px;margin:3px 6px 0 0;background:var(--tint);color:var(--mut)}
+.bd.long{background:light-dark(#fbe3e5,#4a1d24);color:var(--red)}.bd.time{background:light-dark(#e3eaf4,#22344f);color:var(--head)}.bd.prop{background:var(--amberbg);color:var(--amber)}
+.more{font-size:14px;color:var(--mut);padding:6px 0 4px}
+.more ul{margin:0 0 6px;padding-left:18px}.more p{margin:0 0 6px}
+.more a,.lnk{color:var(--head);font-weight:600}
+.tool{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
+.tool input{flex:1 1 220px;font-size:16px;padding:9px 12px;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+.miles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:18px}
+.mile{background:var(--card);border-radius:8px;padding:12px 14px;border:0;text-align:left}
+.mile b{display:block;font:700 20px var(--h);color:var(--red)}
+.mile span{font-size:14px}
+.note{font-size:13px;color:var(--mut);margin-top:16px;max-width:90ch}
+/* document view */
+.doc{max-width:8.5in;margin:0 auto;background:#fff;color:#1d2733;box-shadow:0 2px 18px #0002;font-size:14px;line-height:1.45}
+.doc header{background:#1c365e;color:#fff;padding:28px 48px 24px;border-bottom:5px solid #e01e2e;display:flex;gap:18px;align-items:center}
+.doc header img{height:50px;background:#fff;border-radius:6px;padding:5px 8px}
+.doc header h1{font-size:34px;color:#fff}.doc header p{margin:4px 0 0;color:#d6dee8;font-size:14px}
+.doc section{padding:22px 48px}
+.doc h2{font-size:22px;color:#1c365e;border-bottom:2px solid #1c365e;padding-bottom:4px;margin:0 0 10px}
+.doc h3{font-size:17px;color:#1c365e;margin:16px 0 6px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.doc h3 small{font:600 13px 'Source Sans 3',Arial;color:#5b6b7f}
+.doc p{margin:0 0 8px}
+.doc .lead{font-size:15px}
+.doc .flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin:12px 0}
+.doc .flow div{background:#e8eef6;padding:10px 16px 10px 12px;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,8px 50%);font-size:12px}
+.doc .flow div:first-child{clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%)}
+.doc .flow b{display:block;font:700 14px/1.1 var(--h);color:#1c365e;margin-bottom:3px}
+.doc .tw{overflow-x:auto}
+.doc table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:6px}
+.doc th{background:#1c365e;color:#fff;text-align:left;padding:5px 8px;font-weight:600}
+.doc td{border-bottom:1px solid #dde3ea;padding:5px 8px;vertical-align:top}
+.doc td:first-child{white-space:nowrap;font-weight:700;color:#1c365e;width:52px}
+.doc td:last-child{width:34%;color:#3d4b5c}
+.doc tr.na td{color:#8a96a6}.doc tr.prop td{background:#fff8ec}
+.doc ul{margin:2px 0 0;padding-left:16px}
+.doc .tag{font-size:11px;font-weight:700;padding:0 5px;border-radius:3px;margin-right:4px;white-space:nowrap}
+.doc .tag.long{background:#fbe3e5;color:#a0121c}.doc .tag.prop{background:#fdf0dc;color:#8a5300}
+.doc .gantt .row{cursor:default;min-height:24px;padding:1px 0}.doc .gantt .nm{font-size:12px}.doc .gantt .track{height:16px;background:repeating-linear-gradient(90deg,transparent 0 calc(14.2857% - 1px),#dde3ea calc(14.2857% - 1px) 14.2857%)}
+.doc .gantt .b{top:2px;bottom:2px;background:#1c365e;font-size:10px}.doc .gantt .track .gl{background:#e01e2e}.doc .gantt .axis .scale{color:#5b6b7f;font-size:11px}.doc .gantt .axis .scale i.gl{color:#e01e2e}
+.doc .gantt .pgroup{color:#5b6b7f;border-color:#dde3ea}
+.doc footer{padding:14px 48px 24px;font-size:12px;color:#5b6b7f;border-top:1px solid #dde3ea}
+.pb{break-before:page}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.drill{position:static;max-height:none}.phases{grid-template-columns:minmax(0,1fr)}.ph,.ph:first-child{clip-path:none;min-height:0;border-radius:8px;padding:10px 14px}}
+@media(max-width:600px){.axis,.row{grid-template-columns:minmax(0,92px) minmax(0,1fr)}.row .nm{font-size:13px}.track .b{font-size:0}.doc header,.doc section,.doc footer{padding-inline:18px}.doc .flow{grid-template-columns:minmax(0,1fr)}.doc .flow div,.doc .flow div:first-child{clip-path:none}.axis .scale i:nth-child(even){display:none}}
+@media print{body{background:#fff}.doc{font-size:12.5px}.doc header{padding:18px 40px 16px}.doc section{padding:12px 40px}.doc .gantt .row{min-height:17px;padding:0}.doc .gantt .track{height:13px}.doc .gantt .pgroup{margin-top:4px;padding-top:2px}.doc table{font-size:12px}.doc td,.doc th{padding:3px 7px}.doc .flow div{padding:7px 14px 7px 10px}.doc h2{font-size:19px}.top,.screen{display:none!important}main{padding:0;max-width:none}.doc{box-shadow:none;max-width:none}}
+@media(prefers-reduced-motion:no-preference){.row .b{transition:background .15s}}
+</style>
+</head>
+<body>
+<div class="top pad screen">
+  <div class="brand"><img src="data:image/png;base64,__LOGO__" alt="SVT Fleet Solutions"><div><h1>Captive Transition Workflow</h1><p id="lede">Michelle and Megan's transition plan template, laid out in the order the work runs.</p></div></div>
+  <div class="tabs" role="tablist"><button id="t-workflow" role="tab" data-v="workflow">Workflow</button><button id="t-document" role="tab" data-v="document">Document</button></div>
+</div>
+<main class="pad">
+  <section id="v-workflow" class="screen">
+    <div class="phases" id="phases"></div>
+    <div class="grid">
+      <div>
+        <div class="card"><h2>Fifteen stages on one timeline</h2><p class="sub">Click a stage to see its steps. Windows count back from go-live. Diamonds mark steps the plan gives a set time.</p><div id="map"></div>
+          <div class="key"><span><i style="background:var(--bar);border-radius:2px"></i>Stage window</span><span><i style="border:2px solid var(--red);transform:rotate(45deg)"></i>Timed step</span><span><i style="background:var(--red)"></i>Go-live</span></div></div>
+        <h2 style="margin:24px 0 0;font-size:24px;color:var(--head)">Checkpoints the plan sets a time for</h2>
+        <div class="miles" id="miles"></div>
+        <p class="note" id="fine"></p>
+      </div>
+      <aside class="card drill" id="drill" aria-live="polite"></aside>
+    </div>
+  </section>
+  <section id="v-document" hidden><div class="tool screen"><span class="sub" style="margin:0">A formatted copy of the full workflow for reading, sharing or printing.</span></div><article class="doc" id="doc"></article></section>
+</main>
+<script>/*@TITLECASE_JS*/</script>
+<script>
+{
+const D=/*@TRANSITION*/null;
+const TEAM=[...D.team,{name:"Brooke Benkert",title:"Consulting Director, Business Development"}];
+const PH=[
+ {n:"Commit and Kick Off",cats:["Contract & Agreements","Pre Start Up","Environmental","Personnel"],d:"Sign the letter of intent and agreements, name both teams, hold the kick-off, and start the environmental review and recruiting."},
+ {n:"Set Up the Account",cats:["Account Setup","Financial","Maintenance Parameters"],d:"Open the customer in Decisiv and Excede, set up CapEx and the RCE, and agree the maintenance scope and PM intervals."},
+ {n:"Equip and Secure the Shop",cats:["Shop Tools & Equipment","Information Technology & Telecom","Fleet Buy Out","Safety & Security","Parts, Fluids & Fuel"],d:"Order tools, set up IT, inspect and buy out the fleet, put safety equipment and signage in place, and set up parts."},
+ {n:"Inspect and Train",cats:["Truck Equipment - RPM Only","Training & Tech Orientation"],d:"Complete takeover inspections and unit decals, then deliver SVT, software and maintenance training."},
+ {n:"Go Live and Follow Up",cats:["Final Preparation"],d:"Permits, orientation and the week-before call, then day one, first billing, the 90-day review and the 120-day RCE close."}];
+const WIN={"Contract & Agreements":[-90,-60],"Pre Start Up":[-90,-75],"Account Setup":[-75,-45],"Financial":[-75,-30],"Environmental":[-90,-30],"Information Technology & Telecom":[-45,-7],"Maintenance Parameters":[-75,-21],"Personnel":[-90,-14],"Shop Tools & Equipment":[-60,-7],"Truck Equipment - RPM Only":[-30,0],"Fleet Buy Out":[-45,-7],"Safety & Security":[-45,-1],"Parts, Fluids & Fuel":[-45,0],"Training & Tech Orientation":[-30,-1],"Final Preparation":[-14,120]};
+const FIX={"3.4":[-85,"Kick-off at the start of the 60 to 90 day window"],"3.6":[-85,"Plan: 60 to 90 days on average"],"10.3":[-30,"Plan: 30 days before go-live"],"16.4":[-7,"Plan: a week before go-live"],"16.5":[0,"Plan: by day one"],"14.4":[0,"Plan: on takeover day"],"11.10":[0,"Readings for initial billing at takeover"],"5.5":[30,"Plan: 30 days from project start"],"5.6":[60,"Plan: 60 days from project start"],"5.7":[90,"Plan: 90 days from project start"],"16.14":[90,"Plan: 90-day follow-up"],"16.13":[120,"Plan: RCE closes 120 days from target start"],"16.6":[30,"First customer billing"],"16.2":[-30,"Permit lead time"]};
+const LONG=["1.1","1.3","2","2.4","1.8","4.1","4.2","4.3","5.4","6.1","6.2","6.8","6.9","6.10","6.13","9.1","9.2","9.3","9.6","9.7","9.10","10.3","12.1","16.2"];
+const AFTER={"10.4":"6.4","10.9":"10.4","11.1":"1.8","14.4":"14.2","14.3":"14.4","12.2":"12.1","11.6":"11.2","6.3":"6.2","1.9":"6.3","10.3":"10.2","5.3":"5.2","16.13":"5.4","3.6":"3.5","12.5":"12.2"};
+const MILES=[["3.4","Kick-off call"],["10.3","Tool order to Grainger"],["16.4","Week-before call"],["16.5","Day one"],["16.6","First billing review"],["5.5","30, 60, 90-day expenses"],["16.14","90-day review"],["16.13","RCE close"]];
+const PROP=[{key:"p3_10",num:"3.10",cat:"Pre Start Up",after:"3.9",text:"Complete the Insurance Location Template for the new location and email it to John Engelke and Gavin Kennedy before SVT occupies the building."},{key:"p16_15",num:"16.15",cat:"Final Preparation",after:"16.14",text:"Send Gavin Kennedy the go-live date and confirm coverage is in place before day one."}];
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug=s=>"s-"+s.toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/-$/,"");
+const pos=d=>((d+90)/210*100);
+const days=d=>d===0?"go-live":d<0?`${-d} days before`:`${d} days after`;
+const T=D.tasks.map(t=>({...t}));
+for(const p of PROP){const i=T.findIndex(t=>t.num===p.after);T.splice(i+1,0,{...p,prop:true,links:[],moved:false,na:false,wbNote:"",origCat:p.cat})}
+const byCat=c=>T.filter(t=>t.cat===c);
+const lines=t=>String(t.text).split(/\n/).map(s=>s.trim().replace(/^-\s*/,"")).filter(Boolean);
+const STG=D.categories.map(c=>({c,id:slug(c),w:WIN[c],ph:PH.findIndex(p=>p.cats.includes(c))}));
+const ORDER=PH.flatMap(p=>p.cats);
+const stage=id=>STG.find(s=>s.id===id);
+const winTxt=w=>w[1]<=0?`${-w[0]} to ${w[1]===0?"0":-w[1]} days before go-live`.replace(" to 0 days"," days to"):`${-w[0]} days before to ${w[1]} days after go-live`;
+const phWin=p=>{const ws=p.cats.map(c=>WIN[c]);return [Math.min(...ws.map(w=>w[0])),Math.max(...ws.map(w=>w[1]))]};
+const badges=(t,doc)=>{const b=[];const k=doc?"tag":"bd";
+  if(t.prop)b.push(`<span class="${k} prop">Proposed addition</span>`);
+  if(t.na)b.push(`<span class="${k}">Not applicable</span>`);
+  if(LONG.includes(t.num))b.push(`<span class="${k} long">Long lead</span>`);
+  if(!doc&&FIX[t.num])b.push(`<span class="bd time">${esc(days(FIX[t.num][0]))}</span>`);
+  if(!doc&&t.links&&t.links.length)b.push(`<span class="bd">Link</span>`);
+  return b.join("")};
+const total=T.filter(t=>!t.prop).length;
+document.getElementById("lede").textContent=`Michelle and Megan's transition plan template, laid out in the order the work runs: ${PH.length} phases, ${STG.length} stages and ${total} steps, from 90 days before go-live to the 120-day close-out.`;
+
+function gantt(sel){
+  const ticks=[-90,-60,-30,0,30,60,90,120];
+  let h=`<div class="axis"><span></span><div class="scale">${ticks.map(d=>`<i class="${d===0?"gl":""}" style="left:${pos(d)}%">${d===0?"Go-live":d>0?"+"+d:d}</i>`).join("")}</div></div>`;
+  PH.forEach((p,i)=>{h+=`<div class="pgroup">Phase ${i+1} · ${esc(p.n)}</div>`;
+    for(const c of p.cats){const s=STG.find(x=>x.c===c),w=s.w,n=byCat(c).length;
+      const ms=byCat(c).filter(t=>FIX[t.num]).map(t=>`<span class="m" style="left:${pos(FIX[t.num][0])}%" title="${esc(t.num+" · "+days(FIX[t.num][0]))}"></span>`).join("");
+      const tag=sel===undefined?"div":"button";
+      h+=`<${tag} class="row${s.id===sel?" on":""}" data-s="${s.id}"${tag==="button"?` aria-label="${esc(c)}, ${n} steps, ${esc(winTxt(w))}"`:""}><span class="nm">${esc(c)}</span><span class="track"><span class="gl"></span>${pos(w[1])-pos(w[0])<12?`<span class="b" style="left:${pos(w[0])}%;width:${pos(w[1])-pos(w[0])}%"></span><span class="out" style="left:${pos(w[1])}%">${n} steps</span>`:`<span class="b" style="left:${pos(w[0])}%;width:${pos(w[1])-pos(w[0])}%">${n} steps</span>`}${ms}</span></${tag}>`}});
+  return h}
+
+let cur=null,open=new Set(),q="";
+function stepLi(t){
+  const L=lines(t),first=L[0],rest=L.slice(1),isOpen=open.has(t.key);
+  const det=[];
+  if(rest.length)det.push(`<ul>${rest.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`);
+  if(FIX[t.num])det.push(`<p><b>Timing:</b> ${esc(FIX[t.num][1])} (${esc(days(FIX[t.num][0]))}).</p>`);
+  if(AFTER[t.num]){const a=T.find(x=>x.num===AFTER[t.num]);if(a)det.push(`<p><b>Follows:</b> <a href="#${stage(slug(a.cat)).id}" data-go="${a.key}">${esc(a.num)} ${esc(lines(a)[0])}</a></p>`)}
+  const nx=Object.entries(AFTER).filter(([k,v])=>v===t.num).map(([k])=>T.find(x=>x.num===k)).filter(Boolean);
+  if(nx.length)det.push(`<p><b>Leads to:</b> ${nx.map(a=>`<a href="#${slug(a.cat)}" data-go="${a.key}">${esc(a.num)} ${esc(lines(a)[0])}</a>`).join(", ")}</p>`);
+  if(LONG.includes(t.num))det.push(`<p>Long lead: permits, agreements, hiring or orders that take weeks. Worth starting early.</p>`);
+  if(t.moved)det.push(`<p>Grouped here from ${esc(t.origCat)} in the workbook.</p>`);
+  if(t.na)det.push(`<p>Marked N/A in the template.</p>`);
+  if(t.prop)det.push(`<p>Added to the Hub on Dec 10 at Mike's request. Pending Michelle and Megan's review of where it belongs, who owns it and the timing.</p>`);
+  for(const l of t.links||[])det.push(l.url?`<p><b>Link:</b> <a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>${l.kind==="intranet"?" (SVT network only)":""}</p>`:`<p><b>See:</b> ${esc(l.label)}. ${esc(l.note||"")}</p>`);
+  if(t.wbNote)det.push(`<p><b>Workbook note:</b> ${esc(t.wbNote)}</p>`);
+  return `<li class="st${t.na?" na":""}${t.prop?" prop":""}" id="k-${t.key}"><span class="n">${esc(t.num)}</span><div><button aria-expanded="${isOpen}" data-k="${t.key}">${esc(first)}</button>${badges(t)}${isOpen&&det.length?`<div class="more">${det.join("")}</div>`:""}</div></li>`}
+
+function drill(){
+  const el=document.getElementById("drill");
+  if(q){const ql=q.toLowerCase(),hits=T.filter(t=>(t.num+" "+t.text+" "+t.cat).toLowerCase().includes(ql));
+    el.innerHTML=`<div class="tool"><input id="q" type="search" placeholder="Search all steps" value="${esc(q)}" aria-label="Search all steps"><button id="qx">Clear</button></div><p class="crumb">${hits.length} step${hits.length===1?"":"s"} match</p>`+
+      ORDER.map(c=>{const h=hits.filter(t=>t.cat===c);return h.length?`<h3 style="margin-top:14px;font-size:18px"><a class="lnk" href="#${slug(c)}">${esc(c)}</a></h3><ol class="steps">${h.map(stepLi).join("")}</ol>`:""}).join("");
+    bindQ();return}
+  const s=cur?stage(cur):null;
+  if(!s){el.innerHTML=`<div class="tool"><input id="q" type="search" placeholder="Search all steps" aria-label="Search all steps"></div><p class="crumb">How to read this</p><h2>Pick a Stage</h2><p>Each bar on the timeline is one stage of the template. Click it to see its steps in order. Click a step for its details, timing and hand-offs.</p>${PH.map((p,i)=>{const w=phWin(p);return `<p><b>Phase ${i+1}: ${esc(p.n)}.</b> ${esc(p.d)} <a class="lnk" href="#${slug(p.cats[0])}">Open</a></p>`}).join("")}`;bindQ();return}
+  const i=ORDER.indexOf(s.c),L=byCat(s.c),p=PH[s.ph];
+  const prev=ORDER[i-1],next=ORDER[i+1];
+  el.innerHTML=`<div class="tool"><input id="q" type="search" placeholder="Search all steps" aria-label="Search all steps"></div><p class="crumb">Phase ${s.ph+1} · ${esc(p.n)} · stage ${i+1} of ${ORDER.length}</p><h2>${esc(s.c)}</h2><p class="sub" style="margin:0">${esc(winTxt(s.w))} · ${L.length} steps${L.filter(t=>LONG.includes(t.num)).length?` · ${L.filter(t=>LONG.includes(t.num)).length} long lead`:""}</p>
+  <div class="nav">${prev?`<a class="lnk" href="#${slug(prev)}"><button tabindex="-1">← ${esc(prev)}</button></a>`:""}${next?`<a class="lnk" href="#${slug(next)}"><button tabindex="-1">${esc(next)} →</button></a>`:""}<button id="all">${L.every(t=>open.has(t.key))?"Collapse all":"Expand all"}</button></div>
+  <ol class="steps">${L.map(stepLi).join("")}</ol>`;
+  bindQ();
+  document.getElementById("all").onclick=()=>{const ex=L.every(t=>open.has(t.key));L.forEach(t=>ex?open.delete(t.key):open.add(t.key));drill()}}
+function bindQ(){const i=document.getElementById("q");if(!i)return;i.oninput=()=>{q=i.value.trim();drill();const n=document.getElementById("q");n.focus();n.setSelectionRange(n.value.length,n.value.length)};const x=document.getElementById("qx");if(x)x.onclick=()=>{q="";drill()}}
+
+function renderMap(){document.getElementById("map").innerHTML=gantt(cur||"");
+  document.getElementById("phases").innerHTML=PH.map((p,i)=>{const w=phWin(p),on=cur&&stage(cur).ph===i;return `<button class="ph${on?" on":""}" data-p="${i}"><b>${i+1}. ${esc(p.n)}</b><span>${p.cats.length} stage${p.cats.length>1?"s":""} · from ${-w[0]} days out</span></button>`}).join("")}
+
+document.getElementById("miles").innerHTML=MILES.map(([n,l])=>{const t=T.find(x=>x.num===n);return `<button class="mile" data-go="${t.key}"><b>${esc(days(FIX[n][0]).replace(/^go-live$/,"Go-live"))}</b><span>${esc(l)} · ${esc(n)}</span></button>`}).join("");
+document.getElementById("fine").textContent=`Stage windows are the Hub's suggested timeline, counted back from go-live. Where the template itself gives a time (the kick-off, the 30-day tool order, the week-before call, day one, the 30, 60 and 90-day expense reports and the 120-day RCE close), the step says "Plan". Hand-offs come from the plan's own wording, such as "after scoping" or "from 14.2". The two insurance steps (3.10 and 16.15) are proposed additions from Dec 10 and are not yet part of the template.`;
+
+function documentView(){
+  const longN=T.filter(t=>LONG.includes(t.num)).length;
+  let h=`<header><img src="data:image/png;base64,__LOGO__" alt="SVT Fleet Solutions"><div><h1>Captive Transition Workflow</h1><p>Transition plan for a captive customer · ${PH.length} phases · ${STG.length} stages · ${total} steps</p></div></header>
+  <section><h2>Overview</h2><p class="lead">This document follows Michelle and Megan's transition plan template and lays its steps out in the order the work runs, from about 90 days before go-live to the RCE close 120 days after. Every step in the template is included, grouped into five phases.</p>
+  <div class="flow">${PH.map((p,i)=>{const w=phWin(p);return `<div><b>${i+1}. ${esc(p.n)}</b>From ${-w[0]} days out · ${p.cats.length} stage${p.cats.length>1?"s":""}</div>`}).join("")}</div>
+  <div class="gantt">${gantt()}</div>
+  <p style="margin-top:12px;font-size:12px;color:#5b6b7f">Stage windows are a suggested timeline counted back from go-live. Where the template gives a set time, it is quoted in the Timing column. ${longN} steps are marked long lead (permits, agreements, hiring and orders that take weeks). Steps marked Proposed addition are not yet part of the template.</p>
+  </section><section class="pb"><h2>Checkpoints the plan sets a time for</h2>
+  <div class="tw"><table><thead><tr><th>Step</th><th>Checkpoint</th><th>When</th></tr></thead><tbody>${MILES.map(([n,l])=>`<tr><td>${esc(n)}</td><td>${esc(l)}</td><td>${esc(FIX[n][1])}</td></tr>`).join("")}</tbody></table></div>
+  <h2 style="margin-top:18px">Implementation team</h2><p>${TEAM.map(m=>`<b style="color:#1c365e">${esc(m.name)}</b>, ${esc(m.title)}`).join(" · ")}</p></section>`;
+  PH.forEach((p,i)=>{const w=phWin(p);
+    h+=`<section class="${i?"pb":""}"><h2>Phase ${i+1}: ${esc(p.n)}</h2><p class="lead">${esc(p.d)}</p><p style="color:#5b6b7f;font-size:13px">${esc(winTxt(w))}</p>`;
+    for(const c of p.cats){const L=byCat(c);
+      h+=`<h3>${esc(c)} <small>${esc(winTxt(WIN[c]))} · ${L.length} steps</small></h3><div class="tw"><table><thead><tr><th>No.</th><th>Step</th><th>Timing and notes</th></tr></thead><tbody>${L.map(t=>{const ls=lines(t);const notes=[];
+        if(FIX[t.num])notes.push(esc(FIX[t.num][1]));if(AFTER[t.num])notes.push("After "+esc(AFTER[t.num]));if(t.moved)notes.push("From "+esc(t.origCat));if(t.na)notes.push("N/A in the template");if(t.prop)notes.push("Pending Michelle and Megan's review");
+        for(const l of t.links||[])notes.push(l.url?`${esc(l.label)}${l.kind==="intranet"?" (SVT network)":""}`:`See ${esc(l.label)}`);
+        return `<tr class="${t.na?"na":""}${t.prop?" prop":""}"><td>${esc(t.num)}</td><td>${badges(t,1)}${esc(ls[0])}${ls.length>1?`<ul>${ls.slice(1).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</td><td>${notes.join(" · ")}</td></tr>`}).join("")}</tbody></table></div>`}
+    h+=`</section>`});
+  h+=`<footer>Based on ${esc(D.title)}, template as of ${esc(D.asOf)}. Owned by Michelle Davis and Megan Cook. Formatted from the Captive Transition Hub.</footer>`;
+  document.getElementById("doc").innerHTML=h;SVTTitle.apply(document.getElementById("doc"))}
+
+function route(){
+  const hsh=location.hash.slice(1);
+  const docv=hsh==="document";
+  document.getElementById("v-document").hidden=!docv;document.getElementById("v-workflow").hidden=docv;
+  for(const b of document.querySelectorAll(".tabs button"))b.setAttribute("aria-selected",String(b.dataset.v===(docv?"document":"workflow")));
+  if(docv){if(!document.getElementById("doc").innerHTML)documentView();return}
+  cur=stage(hsh)?hsh:null;renderMap();drill();SVTTitle.apply(document)}
+
+document.addEventListener("click",e=>{
+  const v=e.target.closest(".tabs button");if(v){location.hash=v.dataset.v;return}
+  const r=e.target.closest("button.row");if(r){location.hash=r.dataset.s;if(innerWidth<=900)document.getElementById("drill").scrollIntoView({block:"start"});return}
+  const p=e.target.closest(".ph");if(p){location.hash=slug(PH[+p.dataset.p].cats[0]);return}
+  const g=e.target.closest("[data-go]");if(g){e.preventDefault();const t=T.find(x=>x.key===g.dataset.go);open.add(t.key);q="";const id=slug(t.cat);if(location.hash.slice(1)!==id)location.hash=id;else drill();setTimeout(()=>{const li=document.getElementById("k-"+t.key);if(li)li.scrollIntoView({block:"center"})},30);return}
+  const k=e.target.closest("button[data-k]");if(k){open.has(k.dataset.k)?open.delete(k.dataset.k):open.add(k.dataset.k);drill();const b=document.querySelector(`button[data-k="${k.dataset.k}"]`);if(b)b.focus()}});
+addEventListener("hashchange",route);
+route();
+}
+</script>
+</body>
+</html>

@@ -25,13 +25,15 @@ OUT = {"amazon.html": "amazon/ont-pilot-amazon-status.html",
        "pilot.html": "pilot/ont42-pilot-launch.html",
        "hub.html": "hub/exhibit-a-priority-hub.html",
        "ops.html": "ops/svt-operations-hub.html",
-       "transition.html": "transition/captive-customer-transition.html"}
+       "transition.html": "transition/captive-customer-transition.html",
+       "workflow.html": "transition/captive-transition-workflow.html"}
 parts = {
     "/*@SHELL_CSS*/": (SH / "shell.css").read_text(),
     "/*@REPORT_CSS*/": (SH / "report.css").read_text(),
     "/*@REPORT_JS*/": (SH / "report.js").read_text(),
     "/*@LIVE_JS*/": (SH / "live.js").read_text(),
     "/*@STORE_JS*/": (SH / "store.js").read_text(),
+    "/*@TITLECASE_JS*/": (SH / "titlecase.js").read_text(),
     "/*@TRANSITION*/null": json.dumps(json.loads((SH / "transition-plan.json").read_text()), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
     "/*@SITEPROG_JS*/": (SH / "siteprog.js").read_text(),
     "/*@SITECONTACTS_JS*/": (SH / "sitecontacts.js").read_text(),
