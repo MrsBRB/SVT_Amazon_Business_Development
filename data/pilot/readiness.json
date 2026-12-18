@@ -727,7 +727,7 @@
     "amazon": "Hide",
     "area": "Scope & success measures",
     "due": "2026-12-18",
-    "evidence": "Evan, Nov 20: \"If you can share your proposed best fit of capability and capacity against our demand in the Inland Empire market, I'd like to review it ahead of the meeting so we can move forward quickly.\" Mike (Nov 20): working on a brief plan to share with him. Nov 23, Evan narrowed it to: when VTC Fontana could start accepting units and how many per week, who at VTC Fontana coordinates scheduling day to day, expected turnaround on transmission repairs, pickup and delivery capacity, and coverage over the holiday week. Demand he gave: ONT43 has at least 7 transmissions out of service, and he expects transmission and engine work out of ONT42 at roughly 4 to 5 units a week. Not answered in any source seen today. Dec 17, 4:08 PM CT: the draft ONT42 to ONT45 proposed solution went to Mike (cc Lon, Mark) for internal review. VTC Fontana and VTC Ventura County capabilities are still to confirm. Not sent to Evan yet.",
+    "evidence": "Evan, Nov 20: \"If you can share your proposed best fit of capability and capacity against our demand in the Inland Empire market, I'd like to review it ahead of the meeting so we can move forward quickly.\" Mike (Nov 20): working on a brief plan to share with him. Nov 23, Evan narrowed it to: when VTC Fontana could start accepting units and how many per week, who at VTC Fontana coordinates scheduling day to day, expected turnaround on transmission repairs, pickup and delivery capacity, and coverage over the holiday week. Demand he gave: ONT43 has at least 7 transmissions out of service, and he expects transmission and engine work out of ONT42 at roughly 4 to 5 units a week. Not answered in any source seen today. Dec 17, 4:08 PM CT: the draft ONT42 to ONT45 proposed solution went to Mike (cc Lon, Mark) for internal review. VTC Fontana and VTC Ventura County capabilities are still to confirm. Not sent to Evan yet. Dec 18, 3:54 PM CT: Brooke sent Mike (cc Lon, Mark) an executive summary for the proposal packet on the same thread. Still internal, not sent to Evan yet.",
     "gate": "Gate",
     "id": "rd46",
     "item": "SVT capability and capacity plan for the Inland Empire sent to Evan before the next-steps call",
@@ -736,7 +736,7 @@
     "ref": "",
     "site": "ONT42 to ONT45",
     "status": "In progress",
-    "updatedAt": "2026-12-17T22:22:58Z",
+    "updatedAt": "2026-12-18T22:22:00Z",
     "updatedBy": "Automatic close-out"
   },
   {
