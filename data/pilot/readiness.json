@@ -440,7 +440,7 @@
     "amazon": "Hide",
     "area": "Communication",
     "due": "2026-12-08",
-    "evidence": "Status sent Nov 16 (10:27 AM). Go-live date still to confirm. Nov 30, 2:57 PM CT: Brooke told Evan and Phil Hines the Reach agreement was approved by SVT legal and is waiting on e-sign. The Dec 7 go-live date was not in that email. Re-sent Nov 30, 3:02 PM CT to Phil and Evan, cc Edmund Park and Mack Al Karam; this is the copy that went out. No reply yet. Phil is out through Dec 5. Dec 4, 12:43 PM CT: Brooke's email on the Reach legal review told Evan the review is done and SVT will sign once Reach answers a few items, and asked Amazon two questions (vendor data security responsibility, indemnity). Dec 8, 3:56 PM CT: Evan replied on the legal review thread. Amazon is not a party to the Reach agreement and is not taking responsibility for Reach's platform or giving an indemnity. Amazon's role is a customer routing work to SVT through Relay Garage. He did not give or ask about a go-live date.",
+    "evidence": "Status sent Nov 16 (10:27 AM). Go-live date still to confirm. Nov 30, 2:57 PM CT: Brooke told Evan and Phil Hines the Reach agreement was approved by SVT legal and is waiting on e-sign. The Dec 7 go-live date was not in that email. Re-sent Nov 30, 3:02 PM CT to Phil and Evan, cc Edmund Park and Mack Al Karam; this is the copy that went out. No reply yet. Phil is out through Dec 5. Dec 4, 12:43 PM CT: Brooke's email on the Reach legal review told Evan the review is done and SVT will sign once Reach answers a few items, and asked Amazon two questions (vendor data security responsibility, indemnity). Dec 8, 3:56 PM CT: Evan replied on the legal review thread. Amazon is not a party to the Reach agreement and is not taking responsibility for Reach's platform or giving an indemnity. Amazon's role is a customer routing work to SVT through Relay Garage. He did not give or ask about a go-live date. Dec 18, 10:00 PM CT: Evan wrote to Brooke and Phil Hines: \"For ONT, the remaining step is the REACH agreement and setup.\" Go-live date still not discussed.",
     "gate": "Gate",
     "id": "rd28",
     "item": "Evan told the Reach status, contacts and go-live date",
@@ -449,8 +449,8 @@
     "ref": "p1-cg-04",
     "site": "ONT42 + ONT43",
     "status": "In progress",
-    "updatedAt": "2026-12-08T22:25:00Z",
-    "updatedBy": "Automatic close-out"
+    "updatedAt": "2026-12-21T14:57:00Z",
+    "updatedBy": "Automatic morning check"
   },
   {
     "amazon": "Hide",
