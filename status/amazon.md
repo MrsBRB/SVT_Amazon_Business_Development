@@ -1,9 +1,9 @@
 # ONT Pilot · Amazon View
 
-_Snapshot 2026-12-28. Live version: https://claude.ai/artifact/FVQgNvfAAnkuC6uZiwc668. Edit the live page, not this file._
+_Snapshot 2026-12-29. Live version: https://claude.ai/artifact/FVQgNvfAAnkuC6uZiwc668. Edit the live page, not this file._
 
 **Go-live target:**  (unconfirmed)  
-**Last synced:** 2026-12-28T22:25:00Z
+**Last synced:** 2026-12-29T16:04:39Z
 
 **Launch gates complete:** 6 of 25
 
